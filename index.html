@@ -1240,10 +1240,10 @@
 <span>全部</span><span class="nav-count">633</span>
 </button>
 <button class="lc-btn side-lc-btn" data-filter="new" data-kind="new" type="button">
-<span>新品 / 即将发布</span><span class="nav-count">288</span>
+<span>新品 / 即将发布</span><span class="nav-count">285</span>
 </button>
 <button class="lc-btn side-lc-btn" data-filter="old" data-kind="old" type="button">
-<span>老产品 / 现有产品</span><span class="nav-count">179</span>
+<span>老产品 / 现有产品</span><span class="nav-count">182</span>
 </button>
 <button class="lc-btn side-lc-btn" data-filter="other" data-kind="other" type="button">
 <span>非硬件 / 其他</span><span class="nav-count">166</span>
@@ -1295,11 +1295,11 @@
 </button>
 <button class="lc-btn top-lc-btn" data-filter="new" data-kind="new" type="button">
 <span class="top-lc-name">新品 / 即将发布</span>
-<span class="top-lc-num">288</span>
+<span class="top-lc-num">285</span>
 </button>
 <button class="lc-btn top-lc-btn" data-filter="old" data-kind="old" type="button">
 <span class="top-lc-name">老产品 / 现有产品</span>
-<span class="top-lc-num">179</span>
+<span class="top-lc-num">182</span>
 </button>
 <button class="lc-btn top-lc-btn" data-filter="other" data-kind="other" type="button">
 <span class="top-lc-name">非硬件 / 其他</span>
@@ -1415,16 +1415,17 @@
 </div><div class="basis-card lc-basis-card" id="lifecycle-basis">
 <h3>新品 / 老产品判断依据</h3>
 <div class="lc-summary-strip">
-<span class="lc-stat"><span class="lc-pill lc-upcoming">新品 / 即将发布</span><strong>288 篇</strong>（45.5%）</span>
-<span class="lc-stat"><span class="lc-pill lc-existing">老产品 / 现有产品</span><strong>179 篇</strong>（28.3%）</span>
+<span class="lc-stat"><span class="lc-pill lc-upcoming">新品 / 即将发布</span><strong>285 篇</strong>（45.0%）</span>
+<span class="lc-stat"><span class="lc-pill lc-existing">老产品 / 现有产品</span><strong>182 篇</strong>（28.8%）</span>
 <span class="lc-stat"><span class="lc-pill lc-other">非硬件 / 其他</span><strong>166 篇</strong>（26.2%）</span>
 </div>
 <ul class="lc-criteria-list">
-<li><strong>新品 / 即将发布</strong>：命中爆料/传闻/渲染图/认证/海关现身（<code>leak / rumor / teaser / filing / spotted</code>）、新品发布或即将上市表述，或属于尚未全面上市的下一代机型（如 Galaxy S27/S28/S29、Z Fold 9 / Flip 9 / TriFold 2 / Z Flex、iPhone 20 / Duo 2、Razr Flex 27、OnePlus Turbo 7、Oppo Reno 17 / A7 Ultra、Vivo S70、Polar H12 及 OpenAI Dots 便携 AI 电脑等）。</li>
-<li><strong>老产品 / 现有产品</strong>：命中在售机型促销/折扣/立减、固件或稳定版系统更新、评测/拆解/维修度报告、召回/故障修复，以及明确面向已上市机型（如 Galaxy S25/S26/Z Fold 8、Galaxy Tab S10/S11、Watch 8、Buds 4、Pixel 9–11、iPhone 16–18、Bose/JBL/Marshall/Beats、ThinkBook 14、Galaxy Book6 Pro 等）的内容。</li>
-<li><strong>非硬件 / 其他</strong>：运营商与监管（FCC、T-Mobile、Verizon、AT&amp;T、断网/频谱/固话）、AI 大模型与软件应用、操作系统版本特性、游戏作品/DLC/模拟器、网络安全与行业诉讼/问卷调查等非单一硬件产品资讯。</li>
+<li><strong>优先级 1 — 排除误判（固件/更新/促销/拆解/修复）</strong>：针对已上市设备的软件或固件更新（<code>update / firmware / patch / stable / beta / 推送…更新 / 稳定版</code>）、折扣促销（<code>deal / off / price drop / 促销 / 直降 / 折扣</code>）、召回/安全警告及评测拆解，优先判为 <strong>老产品 / 现有产品</strong>，避免被 <code>releases new update</code> 等表述误触为新品。</li>
+<li><strong>优先级 2 — 新品爆料与即将发布硬件</strong>：命中传闻/曝光/现身/认证/预购/换代/首发新硬件（<code>rumor / leak / spotted / surfaces / may launch / pre-order / refreshed / to be called / 现身 / 曝光 / 传闻 / 换代 / 即将登陆</code>），优先判为 <strong>新品 / 即将发布</strong>，不被对比竞品名（如 <code>AirPods</code>、<code>WH-1000XM6</code>、<code>Galaxy Z Fold 8</code>）干扰。</li>
+<li><strong>优先级 3 — 非硬件 / 其他</strong>：运营商与监管、AI 大模型与软件应用、操作系统版本特性、游戏作品/DLC/模拟器、网络安全与行业诉讼/问卷调查等非单一硬件资讯。</li>
+<li><strong>优先级 4 — 其余现售/老款产品</strong>：其余明确指向已上市老款或现售硬件产品的内容归为 <strong>老产品 / 现有产品</strong>。</li>
 </ul>
-<p class="basis-note">边界说明：以上状态标签基于每篇文章的中英文标题、摘要关键词与机型代数规则自动推断，未逐篇打开原文核实官方开售日期；涉及多机型横向对比或同时提及新旧款的报道（如「对标 Galaxy Z Fold 8 的 Razr Flex 27 新机」）按报道主体归类。</p>
+<p class="basis-note">边界说明：以上状态标签基于每篇文章的中英文标题、摘要关键词与机型代数优先级规则自动归类并经人工抽检复核，未逐篇打开原文核实官方开售日期；涉及多机型横向对比或提及竞品的报道按报道主体归类。</p>
 </div></div></details>
 
 </section>
@@ -1774,13 +1775,13 @@
 <span class="meta-date">2026-12-20 CET</span>
 </div>
 </li>
-<li class="row-item" data-lifecycle="old">
+<li class="row-item" data-lifecycle="new">
 <img alt="平价安卓手机现身：6GB 内存、120Hz 屏幕与 6800 mAh 电池" class="row-thumb" loading="lazy" referrerpolicy="no-referrer" src="https://www.notebookcheck.net/fileadmin/_processed_/3/a/csm_htc_wildfire_e9_smartphone_affordable_image_034faef17f.jpg"/>
 <div class="row-main">
 <a class="row-title" href="https://www.notebookcheck.net/Affordable-Android-smartphone-surfaces-with-6-GB-RAM-120-Hz-display-and-6800-mAh-battery.1483760.0.html" rel="noopener noreferrer" target="_blank">平价安卓手机现身：6GB 内存、120Hz 屏幕与 6800 mAh 电池</a>
 <div class="row-en">Affordable Android smartphone surfaces with 6 GB RAM, 120 Hz display, and 6800 mAh battery</div>
 </div>
-<div class="row-meta"><span class="lc-pill lc-existing">老产品 / 现有产品</span>
+<div class="row-meta"><span class="lc-pill lc-upcoming">新品 / 即将发布</span>
 <span class="site-pill site-nc">Notebookcheck</span>
 <span class="meta-date">2026-12-20 CET</span>
 </div>
@@ -1961,13 +1962,13 @@
 <span class="meta-date">2026-12-18 CET</span>
 </div>
 </li>
-<li class="row-item" data-lifecycle="old">
+<li class="row-item" data-lifecycle="new">
 <img alt="更新 | 固件代码泄露骁龙 7 Gen 6 与下一代骁龙旗舰代号" class="row-thumb" loading="lazy" referrerpolicy="no-referrer" src="https://www.notebookcheck.net/fileadmin/_processed_/5/8/csm_Snapdragon-7-Gen-6-chip_1ff10023e4.png"/>
 <div class="row-main">
 <a class="row-title" href="https://www.notebookcheck.net/Firmware-reveals-the-Snapdragon-7-Gen-6-and-the-codename-of-the-next-Snapdragon-flagship.1482046.0.html" rel="noopener noreferrer" target="_blank">更新 | 固件代码泄露骁龙 7 Gen 6 与下一代骁龙旗舰代号</a>
 <div class="row-en">Update | Firmware reveals the Snapdragon 7 Gen 6 and the codename of the next Snapdragon flagship</div>
 </div>
-<div class="row-meta"><span class="lc-pill lc-existing">老产品 / 现有产品</span>
+<div class="row-meta"><span class="lc-pill lc-upcoming">新品 / 即将发布</span>
 <span class="site-pill site-nc">Notebookcheck</span>
 <span class="meta-date">2026-12-18 CET</span>
 </div>
@@ -2027,13 +2028,13 @@
 <span class="meta-date">2026-12-18</span>
 </div>
 </li>
-<li class="row-item" data-lifecycle="old">
+<li class="row-item" data-lifecycle="new">
 <img alt="摩托罗拉对标 Galaxy Z Fold 8 的新机或搭载旧款芯片但另有玄机" class="row-thumb" loading="lazy" referrerpolicy="no-referrer" src="https://m-cdn.phonearena.com/images/article/185677-wide-two_800/Motorolas-Galaxy-Z-Fold-8-competitor-may-launch-with-a-year-old-chip-but-with-a-twist.webp?1797603112"/>
 <div class="row-main">
 <a class="row-title" href="https://www.phonearena.com/news/motorolas-galaxy-z-fold-8-competitor-may-launch-with-a-year-old-chip-but-with-a-twist_id185677" rel="noopener noreferrer" target="_blank">摩托罗拉对标 Galaxy Z Fold 8 的新机或搭载旧款芯片但另有玄机</a>
 <div class="row-en">Motorola's Galaxy Z Fold 8 competitor may launch with a year-old chip, but with a twist</div>
 </div>
-<div class="row-meta"><span class="lc-pill lc-existing">老产品 / 现有产品</span>
+<div class="row-meta"><span class="lc-pill lc-upcoming">新品 / 即将发布</span>
 <span class="site-pill site-pa">PhoneArena</span>
 <span class="meta-date">2026-12-18</span>
 </div>
@@ -2940,13 +2941,13 @@
 <span class="meta-date">2026-12-14 CET</span>
 </div>
 </li>
-<li class="row-item" data-lifecycle="new">
+<li class="row-item" data-lifecycle="old">
 <img alt="摩托罗拉 Signature 27 拆解：揭秘 12,000 尼特屏昂贵旗舰内部构造" class="row-thumb" loading="lazy" referrerpolicy="no-referrer" src="https://www.notebookcheck.net/fileadmin/_processed_/e/9/csm_Motorola-Signature-2750_2a6d863c8f.jpg"/>
 <div class="row-main">
 <a class="row-title" href="https://www.notebookcheck.net/Motorola-Signature-27-Teardown-reveals-internals-of-pricey-flagship-with-12-000-nit-display.1478723.0.html" rel="noopener noreferrer" target="_blank">摩托罗拉 Signature 27 拆解：揭秘 12,000 尼特屏昂贵旗舰内部构造</a>
 <div class="row-en">Motorola Signature 27: Teardown reveals internals of pricey flagship with 12,000-nit display</div>
 </div>
-<div class="row-meta"><span class="lc-pill lc-upcoming">新品 / 即将发布</span>
+<div class="row-meta"><span class="lc-pill lc-existing">老产品 / 现有产品</span>
 <span class="site-pill site-nc">Notebookcheck</span>
 <span class="meta-date">2026-12-14 CET</span>
 </div>
@@ -2962,13 +2963,13 @@
 <span class="meta-date">2026-12-14 CET</span>
 </div>
 </li>
-<li class="row-item" data-lifecycle="old">
+<li class="row-item" data-lifecycle="new">
 <img alt="全金属机身 2 亿像素与 9,000 mAh 真我 17 Ultra 真机图现身" class="row-thumb" loading="lazy" referrerpolicy="no-referrer" src="https://www.notebookcheck.net/fileadmin/_processed_/6/9/csm_Realme-17-Ultra_4664d93121.jpg"/>
 <div class="row-main">
 <a class="row-title" href="https://www.notebookcheck.net/Realme-17-Ultra-with-200-MP-and-9-000-mAh-in-all-metal-body-appears-in-pictures.1478624.0.html" rel="noopener noreferrer" target="_blank">全金属机身 2 亿像素与 9,000 mAh 真我 17 Ultra 真机图现身</a>
 <div class="row-en">Realme 17 Ultra with 200 MP and 9,000 mAh in all-metal body appears in pictures</div>
 </div>
-<div class="row-meta"><span class="lc-pill lc-existing">老产品 / 现有产品</span>
+<div class="row-meta"><span class="lc-pill lc-upcoming">新品 / 即将发布</span>
 <span class="site-pill site-nc">Notebookcheck</span>
 <span class="meta-date">2026-12-14 CET</span>
 </div>
@@ -3176,11 +3177,11 @@
 <div class="feat-foot"><a class="read-more" href="https://www.phonearena.com/news/Polar-H12-could-finally-replace-the-legendary-H10-and-it-brings-welcome-upgrades_id185676" rel="noopener noreferrer" target="_blank">原文 ↗</a></div>
 </div>
 </article>
-<article class="feat-card" data-lifecycle="new">
+<article class="feat-card" data-lifecycle="old">
 <div class="feat-media"><img alt="佳明为 Fenix 9 系列旗舰手表推送 8.26 稳定版大更新" class="feat-img" loading="lazy" referrerpolicy="no-referrer" src="https://www.notebookcheck.net/fileadmin/_processed_/8/d/csm_system-software-826-fenix-9-release-kv_844474cc1e.jpg"/></div>
 <div class="feat-body">
 <div class="meta-row">
-<span class="pill-featured">详稿</span><span class="lc-pill lc-upcoming">新品 / 即将发布</span>
+<span class="pill-featured">详稿</span><span class="lc-pill lc-existing">老产品 / 现有产品</span>
 <span class="site-pill site-nc">Notebookcheck</span>
 <span class="meta-date">2026-12-18</span>
 </div>
@@ -3202,13 +3203,13 @@
 <span class="meta-date">2026-12-20 CET</span>
 </div>
 </li>
-<li class="row-item" data-lifecycle="old">
+<li class="row-item" data-lifecycle="new">
 <img alt="卡西欧吸睛绿盘小方块手表即将登陆欧洲" class="row-thumb" loading="lazy" referrerpolicy="no-referrer" src="https://www.notebookcheck.net/fileadmin/_processed_/1/5/csm_Casio-ECB-2300HTR-1A-coming-to-Europe_4bdc826de8.png"/>
 <div class="row-main">
 <a class="row-title" href="https://www.notebookcheck.net/Casio-s-striking-green-dial-square-watch-is-coming-to-Europe.1484531.0.html" rel="noopener noreferrer" target="_blank">卡西欧吸睛绿盘小方块手表即将登陆欧洲</a>
 <div class="row-en">Casio's striking green-dial square watch is coming to Europe</div>
 </div>
-<div class="row-meta"><span class="lc-pill lc-existing">老产品 / 现有产品</span>
+<div class="row-meta"><span class="lc-pill lc-upcoming">新品 / 即将发布</span>
 <span class="site-pill site-nc">Notebookcheck</span>
 <span class="meta-date">2026-12-20 CET</span>
 </div>
@@ -3257,13 +3258,13 @@
 <span class="meta-date">2026-12-20 CET</span>
 </div>
 </li>
-<li class="row-item" data-lifecycle="new">
+<li class="row-item" data-lifecycle="old">
 <img alt="佳明为旧款旗舰智能手表推送更新，优化息屏显示" class="row-thumb" loading="lazy" referrerpolicy="no-referrer" src="https://www.notebookcheck.net/fileadmin/_processed_/a/a/csm_fenix-8-2426-update-release-kv_0f247cf8da.jpg"/>
 <div class="row-main">
 <a class="row-title" href="https://www.notebookcheck.net/Garmin-releases-new-update-to-older-flagship-smartwatches-with-Always-On-Display-improvement.1483604.0.html" rel="noopener noreferrer" target="_blank">佳明为旧款旗舰智能手表推送更新，优化息屏显示</a>
 <div class="row-en">Garmin releases new update to older flagship smartwatches with Always On Display improvement</div>
 </div>
-<div class="row-meta"><span class="lc-pill lc-upcoming">新品 / 即将发布</span>
+<div class="row-meta"><span class="lc-pill lc-existing">老产品 / 现有产品</span>
 <span class="site-pill site-nc">Notebookcheck</span>
 <span class="meta-date">2026-12-20 CET</span>
 </div>
@@ -3290,13 +3291,13 @@
 <span class="meta-date">2026-12-19 CET</span>
 </div>
 </li>
-<li class="row-item" data-lifecycle="new">
+<li class="row-item" data-lifecycle="old">
 <img alt="佳明新款跑步手表更新修复校准问题" class="row-thumb" loading="lazy" referrerpolicy="no-referrer" src="https://www.notebookcheck.net/fileadmin/_processed_/0/1/csm_Garmin-Forerunner-970-version-19.28-update-_1566e2397d.jpg"/>
 <div class="row-main">
 <a class="row-title" href="https://www.notebookcheck.net/New-Garmin-running-smartwatch-update-fixes-calibration-issue.1482447.0.html" rel="noopener noreferrer" target="_blank">佳明新款跑步手表更新修复校准问题</a>
 <div class="row-en">New Garmin running smartwatch update fixes calibration issue</div>
 </div>
-<div class="row-meta"><span class="lc-pill lc-upcoming">新品 / 即将发布</span>
+<div class="row-meta"><span class="lc-pill lc-existing">老产品 / 现有产品</span>
 <span class="site-pill site-nc">Notebookcheck</span>
 <span class="meta-date">2026-12-18 CET</span>
 </div>
@@ -3356,13 +3357,13 @@
 <span class="meta-date">2026-12-18 CET</span>
 </div>
 </li>
-<li class="row-item" data-lifecycle="new">
+<li class="row-item" data-lifecycle="old">
 <img alt="佳明为旗舰智能手表推送包含十余项改进的重磅更新" class="row-thumb" loading="lazy" referrerpolicy="no-referrer" src="https://www.notebookcheck.net/fileadmin/_processed_/8/d/csm_system-software-826-fenix-9-release-kv_844474cc1e.jpg"/>
 <div class="row-main">
 <a class="row-title" href="https://www.notebookcheck.net/Garmin-releases-major-new-update-for-flagship-smartwatches-with-over-a-dozen-new-features-and-changes.1481893.0.html" rel="noopener noreferrer" target="_blank">佳明为旗舰智能手表推送包含十余项改进的重磅更新</a>
 <div class="row-en">Garmin releases major new update for flagship smartwatches with over a dozen new features and changes</div>
 </div>
-<div class="row-meta"><span class="lc-pill lc-upcoming">新品 / 即将发布</span>
+<div class="row-meta"><span class="lc-pill lc-existing">老产品 / 现有产品</span>
 <span class="site-pill site-nc">Notebookcheck</span>
 <span class="meta-date">2026-12-18 CET</span>
 </div>
@@ -3378,13 +3379,13 @@
 <span class="meta-date">2026-12-18</span>
 </div>
 </li>
-<li class="row-item" data-lifecycle="old">
+<li class="row-item" data-lifecycle="new">
 <img alt="卡西欧八角表圈平价腕表 MTP-B195 即将登陆欧洲" class="row-thumb" loading="lazy" referrerpolicy="no-referrer" src="https://www.notebookcheck.net/fileadmin/_processed_/5/3/csm_Casio-MTP-B195D-watches-Europe_aa1905f63a.jpg"/>
 <div class="row-main">
 <a class="row-title" href="https://www.notebookcheck.net/Casio-s-affordable-MTP-B195-watches-with-octagonal-bezels-are-coming-to-Europe.1481499.0.html" rel="noopener noreferrer" target="_blank">卡西欧八角表圈平价腕表 MTP-B195 即将登陆欧洲</a>
 <div class="row-en">Casio's affordable MTP-B195 watches with octagonal bezels are coming to Europe</div>
 </div>
-<div class="row-meta"><span class="lc-pill lc-existing">老产品 / 现有产品</span>
+<div class="row-meta"><span class="lc-pill lc-upcoming">新品 / 即将发布</span>
 <span class="site-pill site-nc">Notebookcheck</span>
 <span class="meta-date">2026-12-17 CET</span>
 </div>
@@ -3400,13 +3401,13 @@
 <span class="meta-date">2026-12-17 CET</span>
 </div>
 </li>
-<li class="row-item" data-lifecycle="new">
+<li class="row-item" data-lifecycle="old">
 <img alt="佳明高端智能手表新更新现已开始推送" class="row-thumb" loading="lazy" referrerpolicy="no-referrer" src="https://www.notebookcheck.net/fileadmin/_processed_/d/a/csm_Garmin-Fenix-8-software-version-24.25_53ce650850.jpg"/>
 <div class="row-main">
 <a class="row-title" href="https://www.notebookcheck.net/New-Garmin-high-end-smartwatch-update-now-rolling-out.1481503.0.html" rel="noopener noreferrer" target="_blank">佳明高端智能手表新更新现已开始推送</a>
 <div class="row-en">New Garmin high-end smartwatch update now rolling out</div>
 </div>
-<div class="row-meta"><span class="lc-pill lc-upcoming">新品 / 即将发布</span>
+<div class="row-meta"><span class="lc-pill lc-existing">老产品 / 现有产品</span>
 <span class="site-pill site-nc">Notebookcheck</span>
 <span class="meta-date">2026-12-17 CET</span>
 </div>
@@ -3422,13 +3423,13 @@
 <span class="meta-date">2026-12-17 CET</span>
 </div>
 </li>
-<li class="row-item" data-lifecycle="new">
+<li class="row-item" data-lifecycle="old">
 <img alt="佳明向全球旗舰智能手表推送新版本更新" class="row-thumb" loading="lazy" referrerpolicy="no-referrer" src="https://www.notebookcheck.net/fileadmin/_processed_/1/8/csm_fenix-9-beta-826-update-kv_1a40de10dc.jpg"/>
 <div class="row-main">
 <a class="row-title" href="https://www.notebookcheck.net/Garmin-New-update-released-globally-for-flagship-smartwatches.1481504.0.html" rel="noopener noreferrer" target="_blank">佳明向全球旗舰智能手表推送新版本更新</a>
 <div class="row-en">Garmin: New update released globally for flagship smartwatches</div>
 </div>
-<div class="row-meta"><span class="lc-pill lc-upcoming">新品 / 即将发布</span>
+<div class="row-meta"><span class="lc-pill lc-existing">老产品 / 现有产品</span>
 <span class="site-pill site-nc">Notebookcheck</span>
 <span class="meta-date">2026-12-17 CET</span>
 </div>
@@ -3554,24 +3555,24 @@
 <span class="meta-date">2026-12-16 CET</span>
 </div>
 </li>
-<li class="row-item" data-lifecycle="new">
+<li class="row-item" data-lifecycle="old">
 <img alt="佳明为平价 LTE 智能手表推送新版本更新" class="row-thumb" loading="lazy" referrerpolicy="no-referrer" src="https://www.notebookcheck.net/fileadmin/_processed_/e/f/csm_Garmin-Bounce-2-software-version-19.22_186abf293c.jpg"/>
 <div class="row-main">
 <a class="row-title" href="https://www.notebookcheck.net/Garmin-rolls-out-new-update-for-budget-LTE-smartwatch.1480654.0.html" rel="noopener noreferrer" target="_blank">佳明为平价 LTE 智能手表推送新版本更新</a>
 <div class="row-en">Garmin rolls out new update for budget LTE smartwatch</div>
 </div>
-<div class="row-meta"><span class="lc-pill lc-upcoming">新品 / 即将发布</span>
+<div class="row-meta"><span class="lc-pill lc-existing">老产品 / 现有产品</span>
 <span class="site-pill site-nc">Notebookcheck</span>
 <span class="meta-date">2026-12-16 CET</span>
 </div>
 </li>
-<li class="row-item" data-lifecycle="new">
+<li class="row-item" data-lifecycle="old">
 <img alt="佳明智能手表将在下个版本迎来数千款新表盘" class="row-thumb" loading="lazy" referrerpolicy="no-referrer" src="https://www.notebookcheck.net/fileadmin/_processed_/9/e/csm_garmin-facer-collab-announcement-kv_14a0288732.jpg"/>
 <div class="row-main">
 <a class="row-title" href="https://www.notebookcheck.net/Garmin-smartwatches-to-receive-thousands-of-new-watch-faces-with-upcoming-release.1480039.0.html" rel="noopener noreferrer" target="_blank">佳明智能手表将在下个版本迎来数千款新表盘</a>
 <div class="row-en">Garmin smartwatches to receive thousands of new watch faces with upcoming release</div>
 </div>
-<div class="row-meta"><span class="lc-pill lc-upcoming">新品 / 即将发布</span>
+<div class="row-meta"><span class="lc-pill lc-existing">老产品 / 现有产品</span>
 <span class="site-pill site-nc">Notebookcheck</span>
 <span class="meta-date">2026-12-16 CET</span>
 </div>
@@ -3620,35 +3621,35 @@
 <span class="meta-date">2026-12-16 CET</span>
 </div>
 </li>
-<li class="row-item" data-lifecycle="new">
+<li class="row-item" data-lifecycle="old">
 <img alt="佳明为中端智能手表推送新更新，修复触控屏问题" class="row-thumb" loading="lazy" referrerpolicy="no-referrer" src="https://www.notebookcheck.net/fileadmin/_processed_/a/1/csm_Garmin-Venu-3_3s-Beta-17.57_42f7930124.jpg"/>
 <div class="row-main">
 <a class="row-title" href="https://www.notebookcheck.net/Garmin-releases-new-update-for-mid-range-smartwatches-with-touchscreen-fix.1479562.0.html" rel="noopener noreferrer" target="_blank">佳明为中端智能手表推送新更新，修复触控屏问题</a>
 <div class="row-en">Garmin releases new update for mid-range smartwatches with touchscreen fix</div>
 </div>
-<div class="row-meta"><span class="lc-pill lc-upcoming">新品 / 即将发布</span>
+<div class="row-meta"><span class="lc-pill lc-existing">老产品 / 现有产品</span>
 <span class="site-pill site-nc">Notebookcheck</span>
 <span class="meta-date">2026-12-15 CET</span>
 </div>
 </li>
-<li class="row-item" data-lifecycle="new">
+<li class="row-item" data-lifecycle="old">
 <img alt="佳明旗舰智能手表通过新更新获得更多改进" class="row-thumb" loading="lazy" referrerpolicy="no-referrer" src="https://www.notebookcheck.net/fileadmin/_processed_/9/1/csm_fenix-9-824-update-release-kv_617b7ca503.jpg"/>
 <div class="row-main">
 <a class="row-title" href="https://www.notebookcheck.net/Garmin-s-flagship-smartwatches-receive-more-improvements-with-new-update.1479834.0.html" rel="noopener noreferrer" target="_blank">佳明旗舰智能手表通过新更新获得更多改进</a>
 <div class="row-en">Garmin's flagship smartwatches receive more improvements with new update</div>
 </div>
-<div class="row-meta"><span class="lc-pill lc-upcoming">新品 / 即将发布</span>
+<div class="row-meta"><span class="lc-pill lc-existing">老产品 / 现有产品</span>
 <span class="site-pill site-nc">Notebookcheck</span>
 <span class="meta-date">2026-12-15 CET</span>
 </div>
 </li>
-<li class="row-item" data-lifecycle="new">
+<li class="row-item" data-lifecycle="old">
 <img alt="佳明为高端智能手表推送期待已久的新版改进更新" class="row-thumb" loading="lazy" referrerpolicy="no-referrer" src="https://www.notebookcheck.net/fileadmin/_processed_/7/f/csm_fenix-8-2424-beta-release-kv_2e2a27e2b6.jpg"/>
 <div class="row-main">
 <a class="row-title" href="https://www.notebookcheck.net/Garmin-releases-new-update-to-high-end-smartwatches-with-long-awaited-improvements.1479836.0.html" rel="noopener noreferrer" target="_blank">佳明为高端智能手表推送期待已久的新版改进更新</a>
 <div class="row-en">Garmin releases new update to high-end smartwatches with long-awaited improvements</div>
 </div>
-<div class="row-meta"><span class="lc-pill lc-upcoming">新品 / 即将发布</span>
+<div class="row-meta"><span class="lc-pill lc-existing">老产品 / 现有产品</span>
 <span class="site-pill site-nc">Notebookcheck</span>
 <span class="meta-date">2026-12-15 CET</span>
 </div>
@@ -3664,13 +3665,13 @@
 <span class="meta-date">2026-12-15 CET</span>
 </div>
 </li>
-<li class="row-item" data-lifecycle="new">
+<li class="row-item" data-lifecycle="old">
 <img alt="佳明为热门跑步手表推送含安全修复的新更新" class="row-thumb" loading="lazy" referrerpolicy="no-referrer" src="https://www.notebookcheck.net/fileadmin/_processed_/2/7/csm_Garmin-Forerunner-55-smartwatch-11.20_a9d7594af6.jpg"/>
 <div class="row-main">
 <a class="row-title" href="https://www.notebookcheck.net/Garmin-releases-new-update-for-popular-running-watch-with-security-fix.1479564.0.html" rel="noopener noreferrer" target="_blank">佳明为热门跑步手表推送含安全修复的新更新</a>
 <div class="row-en">Garmin releases new update for popular running watch with security fix</div>
 </div>
-<div class="row-meta"><span class="lc-pill lc-upcoming">新品 / 即将发布</span>
+<div class="row-meta"><span class="lc-pill lc-existing">老产品 / 现有产品</span>
 <span class="site-pill site-nc">Notebookcheck</span>
 <span class="meta-date">2026-12-15 CET</span>
 </div>
@@ -3920,13 +3921,13 @@
 <span class="meta-date">2026-12-19 CET</span>
 </div>
 </li>
-<li class="row-item" data-lifecycle="old">
+<li class="row-item" data-lifecycle="new">
 <img alt="配备 165Hz 屏与天玑 8300 的联想小尺寸 5G 平板开启预购" class="row-thumb" loading="lazy" referrerpolicy="no-referrer" src="https://www.notebookcheck.net/fileadmin/_processed_/4/a/csm_Lenovo-Mini-800-5G-tablet_675c107c21.jpg"/>
 <div class="row-main">
 <a class="row-title" href="https://www.notebookcheck.net/Compact-Lenovo-5G-tablet-with-165-Hz-display-and-Dimensity-8300-opens-for-pre-order.1482735.0.html" rel="noopener noreferrer" target="_blank">配备 165Hz 屏与天玑 8300 的联想小尺寸 5G 平板开启预购</a>
 <div class="row-en">Compact Lenovo 5G tablet with 165 Hz display and Dimensity 8300 opens for pre-order</div>
 </div>
-<div class="row-meta"><span class="lc-pill lc-existing">老产品 / 现有产品</span>
+<div class="row-meta"><span class="lc-pill lc-upcoming">新品 / 即将发布</span>
 <span class="site-pill site-nc">Notebookcheck</span>
 <span class="meta-date">2026-12-19 CET</span>
 </div>
@@ -3975,13 +3976,13 @@
 <span class="meta-date">2026-12-18</span>
 </div>
 </li>
-<li class="row-item" data-lifecycle="old">
+<li class="row-item" data-lifecycle="new">
 <img alt="三星第二款三折叠平板预计将跟随紧凑折叠屏趋势" class="row-thumb" loading="lazy" referrerpolicy="no-referrer" src="https://www.notebookcheck.net/fileadmin/_processed_/5/8/csm_Zweites-doppelt-faltbares-Samsung-Tablet-soll-Kompakt-Foldable-Trend-folgen_472d57d97a.jpg"/>
 <div class="row-main">
 <a class="row-title" href="https://www.notebookcheck.net/Samsung-s-second-tri-fold-tablet-is-expected-to-follow-the-compact-foldable-trend.1481749.0.html" rel="noopener noreferrer" target="_blank">三星第二款三折叠平板预计将跟随紧凑折叠屏趋势</a>
 <div class="row-en">Samsung's second tri-fold tablet is expected to follow the compact foldable trend</div>
 </div>
-<div class="row-meta"><span class="lc-pill lc-existing">老产品 / 现有产品</span>
+<div class="row-meta"><span class="lc-pill lc-upcoming">新品 / 即将发布</span>
 <span class="site-pill site-nc">Notebookcheck</span>
 <span class="meta-date">2026-12-17 CET</span>
 </div>
@@ -4162,24 +4163,24 @@
 <span class="meta-date">2026-12-16</span>
 </div>
 </li>
-<li class="row-item" data-lifecycle="old">
+<li class="row-item" data-lifecycle="new">
 <img alt="vivo 对标索尼 WH-1000XM6 的 75 小时续航降噪耳机迎来换代" class="row-thumb" loading="lazy" referrerpolicy="no-referrer" src="https://www.notebookcheck.net/fileadmin/_processed_/f/7/csm_Vivo-Headphones-Studio-Black-featured_524b1616cd.jpg"/>
 <div class="row-main">
 <a class="row-title" href="https://www.notebookcheck.net/Vivo-s-Sony-WH-1000XM6-rival-with-a-75-hr-battery-gets-refreshed.1479494.0.html" rel="noopener noreferrer" target="_blank">vivo 对标索尼 WH-1000XM6 的 75 小时续航降噪耳机迎来换代</a>
 <div class="row-en">Vivo's Sony WH-1000XM6 rival with a 75-hr battery gets refreshed</div>
 </div>
-<div class="row-meta"><span class="lc-pill lc-existing">老产品 / 现有产品</span>
+<div class="row-meta"><span class="lc-pill lc-upcoming">新品 / 即将发布</span>
 <span class="site-pill site-nc">Notebookcheck</span>
 <span class="meta-date">2026-12-15 CET</span>
 </div>
 </li>
-<li class="row-item" data-lifecycle="old">
+<li class="row-item" data-lifecycle="new">
 <img alt="摩托罗拉带摄像头对标 AirPods 的耳机将命名为 Vision Buds Pro" class="row-thumb" loading="lazy" referrerpolicy="no-referrer" src="https://www.notebookcheck.net/fileadmin/_processed_/b/b/csm_Motorola-Moto-Vision-Buds-Pro-with-camera_16194db413.jpg"/>
 <div class="row-main">
 <a class="row-title" href="https://www.notebookcheck.net/Motorola-s-camera-laden-AirPods-competitor-to-be-called-Vision-Buds-Pro.1479706.0.html" rel="noopener noreferrer" target="_blank">摩托罗拉带摄像头对标 AirPods 的耳机将命名为 Vision Buds Pro</a>
 <div class="row-en">Motorola's camera-laden AirPods competitor to be called Vision Buds Pro</div>
 </div>
-<div class="row-meta"><span class="lc-pill lc-existing">老产品 / 现有产品</span>
+<div class="row-meta"><span class="lc-pill lc-upcoming">新品 / 即将发布</span>
 <span class="site-pill site-nc">Notebookcheck</span>
 <span class="meta-date">2026-12-15 CET</span>
 </div>
@@ -4347,13 +4348,13 @@
 <span class="meta-date">2026-12-20 CET</span>
 </div>
 </li>
-<li class="row-item" data-lifecycle="new">
+<li class="row-item" data-lifecycle="old">
 <img alt="某知名键盘品牌因官方下载链接遭劫持发布恶意软件警示" class="row-thumb" loading="lazy" referrerpolicy="no-referrer" src="https://www.notebookcheck.net/fileadmin/_processed_/6/3/csm_Keychron-K3-HE-ISO_8cfd66766c.jpg"/>
 <div class="row-main">
 <a class="row-title" href="https://www.notebookcheck.net/Popular-keyboard-brand-issues-malware-warning-over-hijacked-official-download-links.1484078.0.html" rel="noopener noreferrer" target="_blank">某知名键盘品牌因官方下载链接遭劫持发布恶意软件警示</a>
 <div class="row-en">Popular keyboard brand issues malware warning over hijacked official download links</div>
 </div>
-<div class="row-meta"><span class="lc-pill lc-upcoming">新品 / 即将发布</span>
+<div class="row-meta"><span class="lc-pill lc-existing">老产品 / 现有产品</span>
 <span class="site-pill site-nc">Notebookcheck</span>
 <span class="meta-date">2026-12-20 CET</span>
 </div>
@@ -5194,13 +5195,13 @@
 <span class="meta-date">2026-12-14 CET</span>
 </div>
 </li>
-<li class="row-item" data-lifecycle="old">
+<li class="row-item" data-lifecycle="new">
 <img alt="搭载 Lunar Lake CPU 与 2.8K 120Hz 屏的轻薄本开启预购" class="row-thumb" loading="lazy" referrerpolicy="no-referrer" src="https://www.notebookcheck.net/fileadmin/_processed_/3/0/csm_yuan-air-14-pro-header-4x3_cb687a9930.png"/>
 <div class="row-main">
 <a class="row-title" href="https://www.notebookcheck.net/Preorders-open-for-lightweight-laptop-with-Lunar-Lake-CPU-and-2.8K-120-Hz-display.1477303.0.html" rel="noopener noreferrer" target="_blank">搭载 Lunar Lake CPU 与 2.8K 120Hz 屏的轻薄本开启预购</a>
 <div class="row-en">Preorders open for lightweight laptop with Lunar Lake CPU and 2.8K, 120 Hz display</div>
 </div>
-<div class="row-meta"><span class="lc-pill lc-existing">老产品 / 现有产品</span>
+<div class="row-meta"><span class="lc-pill lc-upcoming">新品 / 即将发布</span>
 <span class="site-pill site-nc">Notebookcheck</span>
 <span class="meta-date">2026-12-14 CET</span>
 </div>

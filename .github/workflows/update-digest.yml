@@ -1,0 +1,67 @@
+name: Update Tech News Digest
+
+on:
+  # 支持在 GitHub Actions 页面随时手动点击 Run workflow 立即更新
+  workflow_dispatch:
+    inputs:
+      force_bump:
+        description: "即使没有新增文章也强制将版本号 +1"
+        required: false
+        type: boolean
+        default: false
+
+  # 每两天运行一次（UTC 02:30 ≈ 北京时间 10:30，美西冬令时前一日 18:30 / 夏令时 19:30）
+  # 说明：标准 5 字段 cron 的 */2 在月末/月初切换时可能出现间隔 1 天或 3 天的情况，属正常现象。
+  schedule:
+    - cron: "30 2 */2 * *"
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: "pip"
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Run digest updater (RSS priority + incremental cache)
+        env:
+          # 可选：在 Settings -> Secrets and variables -> Actions 中配置 GEMINI_API_KEY
+          # 未配置时脚本仍可正常运行（保留缓存中文标题，新文章用英文标题 + 规则式分类）
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          TZ: "America/Los_Angeles"
+        run: |
+          ARGS=""
+          if [ "${{ github.event.inputs.force_bump }}" = "true" ]; then
+            ARGS="--force-bump"
+          fi
+          python scripts/update_digest.py $ARGS
+
+      - name: Commit and push updated files
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          if git diff --quiet index.html data/cache.json data/version.txt; then
+            echo "No changes detected in index.html / data/cache.json / data/version.txt. Skipping commit."
+            exit 0
+          fi
+
+          VER="$(tr -d '[:space:]' < data/version.txt)"
+          git add index.html data/cache.json data/version.txt
+          git commit -m "chore: auto update tech news digest to V${VER}"
+          git push origin main

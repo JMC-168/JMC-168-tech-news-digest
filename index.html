@@ -2023,6 +2023,662 @@ section, .cat-section, .overview, .fold-panel, #overview, #search-empty {
   font-weight: 500;
   letter-spacing: 0.02em;
 }
+
+/* === V12 Upgrades === */
+.nowrap-phrase { white-space: nowrap; }
+.sidebar {
+  width: 272px !important;
+  flex: 0 0 272px !important;
+  overflow-x: hidden !important;
+}
+@media (max-width: 960px) {
+  .sidebar {
+    width: 100% !important;
+    flex: none !important;
+  }
+}
+.side-search-meta {
+  flex-wrap: wrap !important;
+  row-gap: 4px !important;
+}
+.side-search-hint {
+  white-space: nowrap;
+}
+.geo-label, .nav-link span:first-child {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.fab-top {
+  width: 40px !important;
+  height: 40px !important;
+  padding: 0 !important;
+  border-radius: 50% !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  font-size: 18px !important;
+  font-weight: 700 !important;
+  line-height: 1 !important;
+  bottom: 76px !important;
+  right: 18px !important;
+  box-shadow: 0 6px 18px rgba(15, 23, 42, 0.14) !important;
+}
+@media (max-width: 640px) {
+  .fab-top {
+    width: 38px !important;
+    height: 38px !important;
+    bottom: 72px !important;
+    right: 14px !important;
+  }
+}
+
+/* Home quick dashboard (non-sticky, inside #overview) */
+.home-quick-board {
+  margin: 0 0 18px;
+  padding: 14px;
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 14px;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.03);
+}
+.hq-search-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+.hq-search-field {
+  position: relative;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.hq-search-icon {
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 15px;
+  height: 15px;
+  color: #94a3b8;
+  pointer-events: none;
+}
+.hq-search-input {
+  width: 100%;
+  height: 38px;
+  padding: 0 12px 0 36px;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  background: #f8fafc;
+  color: #0f172a;
+  font-size: 13.5px;
+  outline: none;
+  transition: border-color 0.15s ease, background 0.15s ease, box-shadow 0.15s ease;
+}
+.hq-search-input:focus {
+  background: #ffffff;
+  border-color: #60a5fa;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.12);
+}
+.hq-count-pill {
+  flex: 0 0 auto;
+  white-space: nowrap;
+  padding: 0 12px;
+  height: 34px;
+  display: inline-flex;
+  align-items: center;
+  border-radius: 10px;
+  background: #f1f5f9;
+  border: 1px solid #e2e8f0;
+  color: #334155;
+  font-size: 12.5px;
+  font-weight: 600;
+}
+.hq-lc-row {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.hq-lc-btn {
+  appearance: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 12px;
+  border-radius: 10px;
+  border: 1px solid #e2e8f0;
+  background: #ffffff;
+  color: #1e293b;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+.hq-lc-btn:hover {
+  background: #f8fafc;
+  border-color: #cbd5e1;
+}
+.hq-lc-btn.is-active {
+  background: #0f172a;
+  border-color: #0f172a;
+  color: #ffffff;
+}
+.hq-lc-num {
+  font-size: 12px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.hq-lc-btn:not(.is-active) .hq-num-new {
+  color: #059669;
+}
+.home-cat-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 8px;
+}
+.home-cat-tile {
+  appearance: none;
+  text-align: left;
+  padding: 10px 11px;
+  border-radius: 10px;
+  border: 1px solid #e2e8f0;
+  background: #f8fafc;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease, transform 0.12s ease;
+}
+.home-cat-tile:hover {
+  background: #ffffff;
+  border-color: #93c5fd;
+  transform: translateY(-1px);
+}
+.home-cat-top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px;
+  margin-bottom: 4px;
+}
+.home-cat-name {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #0f172a;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.home-cat-num {
+  font-size: 13px;
+  font-weight: 700;
+  color: #2563eb;
+  font-variant-numeric: tabular-nums;
+}
+.home-cat-meta {
+  font-size: 11px;
+  color: #64748b;
+  white-space: nowrap;
+}
+@media (max-width: 1120px) {
+  .home-cat-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 680px) {
+  .hq-lc-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .home-cat-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* === V13 Upgrades: Home Brief & Hot Topics View === */
+.home-brief-card {
+  margin: 0 0 16px;
+  padding: 14px 16px;
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 14px;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.03);
+}
+.hb-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+.hb-title {
+  font-size: 14.5px;
+  font-weight: 700;
+  color: #0f172a;
+}
+.hb-all-hot-btn {
+  appearance: none;
+  border: 1px solid #c7d2fe;
+  background: #eef2ff;
+  color: #3730a3;
+  border-radius: 999px;
+  padding: 4px 11px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+.hb-all-hot-btn:hover {
+  background: #e0e7ff;
+  border-color: #a5b4fc;
+}
+.hb-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+  gap: 16px;
+}
+.hb-subhead {
+  font-size: 12px;
+  font-weight: 700;
+  color: #475569;
+  margin-bottom: 8px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px;
+}
+.hb-subhead-meta {
+  font-size: 11px;
+  font-weight: 500;
+  color: #64748b;
+}
+.hb-stat-row {
+  appearance: none;
+  width: 100%;
+  text-align: left;
+  padding: 8px 10px;
+  margin-bottom: 6px;
+  border: 1px solid #eef2f7;
+  border-radius: 10px;
+  background: #f8fafc;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+.hb-stat-row:last-child { margin-bottom: 0; }
+.hb-stat-row:hover {
+  background: #ffffff;
+  border-color: #cbd5e1;
+}
+.hb-stat-top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 5px;
+}
+.hb-stat-name {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #1e293b;
+}
+.hb-stat-val {
+  font-size: 12px;
+  font-weight: 700;
+  color: #334155;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.hb-val-new { color: #059669; }
+.hb-bar {
+  height: 6px;
+  background: #e2e8f0;
+  border-radius: 999px;
+  overflow: hidden;
+}
+.hb-bar-fill {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+}
+.hb-fill-new { background: #10b981; }
+.hb-fill-old { background: #64748b; }
+.hb-fill-other { background: #3b82f6; }
+.hb-stat-note {
+  margin-top: 5px;
+  font-size: 11px;
+  color: #64748b;
+  line-height: 1.4;
+}
+.hb-latest-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  background: #eff6ff;
+  border-color: #dbeafe;
+}
+.hb-latest-row:hover {
+  background: #dbeafe;
+  border-color: #93c5fd;
+}
+.hb-latest-val {
+  font-size: 12px;
+  font-weight: 700;
+  color: #1d4ed8;
+  white-space: nowrap;
+}
+.hb-topic-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.hb-topic-item {
+  appearance: none;
+  width: 100%;
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  text-align: left;
+  padding: 7px 9px;
+  border: 1px solid #eef2f7;
+  border-radius: 10px;
+  background: #f8fafc;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+.hb-topic-item:hover {
+  background: #ffffff;
+  border-color: #93c5fd;
+}
+.hb-kind {
+  flex: 0 0 auto;
+  margin-top: 1px;
+  padding: 1px 6px;
+  border-radius: 999px;
+  font-size: 10.5px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.hb-kind-cross { background: #eef2ff; color: #3730a3; border: 1px solid #c7d2fe; }
+.hb-kind-same { background: #fff7ed; color: #9a3412; border: 1px solid #fed7aa; }
+.hb-topic-main {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.hb-topic-title {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #0f172a;
+  line-height: 1.35;
+  display: -webkit-box;
+  -webkit-line-clamp: 1;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.hb-topic-sub {
+  font-size: 11px;
+  color: #64748b;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.hb-topic-count {
+  flex: 0 0 auto;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: #2563eb;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+@media (max-width: 860px) {
+  .hb-grid { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* Sidebar Hot Topics button */
+.side-hot-btn {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  width: 100%;
+  margin-top: 6px;
+  padding: 7px 10px;
+  background: #f5f3ff;
+  border: 1px solid #ddd6fe;
+  color: #4338ca;
+  font-weight: 600;
+}
+.side-hot-btn:hover {
+  background: #ede9fe;
+  border-color: #c4b5fd;
+}
+.side-hot-btn.is-active {
+  background: #4338ca;
+  border-color: #4338ca;
+  color: #ffffff;
+}
+.side-hot-pill {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.78);
+  color: #4338ca;
+  white-space: nowrap;
+}
+.side-hot-btn.is-active .side-hot-pill {
+  background: rgba(255, 255, 255, 0.22);
+  color: #ffffff;
+}
+
+/* Hot topics view */
+.hot-section {
+  margin: 0 0 24px;
+}
+.hot-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 12px 14px;
+  margin-bottom: 14px;
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+}
+.hot-toolbar-left {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.hot-heading {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 700;
+  color: #0f172a;
+}
+.hot-summary {
+  font-size: 12.5px;
+  color: #64748b;
+}
+.hot-tabs {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.hot-tab {
+  appearance: none;
+  border: 1px solid #cbd5e1;
+  background: #f8fafc;
+  color: #334155;
+  border-radius: 8px;
+  padding: 5px 11px;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.hot-tab:hover {
+  background: #eef2ff;
+  border-color: #a5b4fc;
+  color: #3730a3;
+}
+.hot-tab.is-active {
+  background: #3730a3;
+  border-color: #3730a3;
+  color: #ffffff;
+}
+.hot-clusters {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.hot-cluster-card {
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 14px;
+  overflow: hidden;
+}
+.hot-cluster-card.is-highlighted {
+  border-color: #4f46e5;
+  box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.16);
+}
+.hot-cluster-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 10px 14px;
+  background: #f8fafc;
+  border-bottom: 1px solid #eef2f7;
+}
+.hot-cluster-title-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  flex: 1 1 auto;
+}
+.hot-cluster-title {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: #0f172a;
+}
+.hot-cluster-meta {
+  font-size: 12px;
+  color: #64748b;
+  white-space: nowrap;
+}
+.hot-cluster-card .row-list {
+  margin: 0;
+  padding: 6px 12px 10px;
+}
+
+/* === V14 Upgrades: Collapsible Hot Clusters & Brief Header Overlap Fix === */
+.home-brief-card {
+  overflow: hidden;
+}
+.hb-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px !important;
+  padding-bottom: 10px;
+  border-bottom: 1px solid #f1f5f9;
+}
+.hb-all-hot-btn {
+  flex: 0 0 auto;
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  line-height: 1.2;
+}
+.hot-cluster-fold {
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  overflow: hidden;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+.hot-cluster-fold:hover {
+  border-color: #cbd5e1;
+}
+.hot-cluster-fold.is-highlighted {
+  border-color: #4f46e5;
+  box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.15);
+}
+.hot-cluster-summary {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 14px;
+  background: #f8fafc;
+  cursor: pointer;
+  user-select: none;
+  transition: background 0.15s ease;
+}
+.hot-cluster-summary::-webkit-details-marker {
+  display: none;
+}
+.hot-cluster-summary:hover {
+  background: #f1f5f9;
+}
+.hot-cluster-fold[open] > .hot-cluster-summary {
+  border-bottom: 1px solid #e5e7eb;
+  background: #f8fafc;
+}
+.hot-sum-main {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.hot-sum-title {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: #0f172a;
+  line-height: 1.35;
+}
+.hot-sum-sub {
+  font-size: 11.5px;
+  color: #64748b;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.hot-sum-right {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.hot-sum-count {
+  font-size: 12px;
+  font-weight: 700;
+  color: #2563eb;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.hot-chevron {
+  display: inline-block;
+  font-size: 12px;
+  color: #64748b;
+  transition: transform 0.18s ease;
+}
+.hot-cluster-fold[open] > .hot-cluster-summary .hot-chevron {
+  transform: rotate(90deg);
+  color: #334155;
+}
+.hot-cluster-body {
+  padding: 6px 12px 10px;
+}
+.hot-cluster-body .row-list {
+  margin: 0;
+  padding: 0;
+}
 </style>
 </head>
 <body id="top">
@@ -2046,6 +2702,7 @@ section, .cat-section, .overview, .fold-panel, #overview, #search-empty {
 <button aria-pressed="true" class="side-action-btn side-home-btn is-active" id="side-home-btn" type="button">主页</button>
 <button aria-pressed="false" class="side-action-btn side-fav-btn" id="side-fav-filter" title="查看当前与往期收藏（完整快照保留 60 天自动清理）" type="button">★ 我的收藏 (<span id="side-fav-count">0</span>)</button>
 </div>
+<button aria-pressed="false" class="side-action-btn side-hot-btn" id="side-hot-btn" title="查看跨站多报与同款热点话题簇" type="button"><span>热点 / 多站报道</span><span class="side-hot-pill" id="side-hot-count">31 簇</span></button>
 <button class="side-action-btn side-export-btn" id="side-export-csv" title="导出当前筛选结果（UTF-8 BOM CSV）" type="button">导出 CSV</button>
 <button class="side-action-btn side-reset-btn is-hidden" id="side-reset-btn" type="button">重置筛选</button>
 <div class="side-fav-ttl-note">收藏自动保存快照，保留 60 天到期清理</div>
@@ -2091,7 +2748,7 @@ section, .cat-section, .overview, .fold-panel, #overview, #search-empty {
 <header class="hero">
 <div class="hero-kicker">2026-12-15 至 2026-12-21 · 含 12-22 CET 边界</div>
 <h1>近7天网站数据拉取</h1>
-<p class="hero-sub">共 778 篇（PhoneArena 136 篇 · Notebookcheck 464 篇 · Android Headlines 175 篇 · Tech Advisor 3 篇） · 10 大产品/主题类目 · 实图 752 张（96.7%）</p>
+<p class="hero-sub">共 778 篇（PhoneArena 136 篇 · Notebookcheck 464 篇 · Android Headlines 175 篇 · Tech Advisor 3 篇） · 10 大产品/主题类目 · <span class="nowrap-phrase">实图 752 张（96.7%）</span></p>
 <div class="stats-strip">
 <div class="stat-item"><span class="stat-num">778</span><span class="stat-label">总篇数</span></div>
 <div class="stat-item"><span class="stat-num">47</span><span class="stat-label">详稿</span></div>
@@ -2101,6 +2758,8 @@ section, .cat-section, .overview, .fold-panel, #overview, #search-empty {
 </div>
 </header>
 <section class="overview-sec" id="overview">
+<div class="home-brief-card" id="home-brief-card" aria-label="重点数据简报"><div class="hb-header"><span class="hb-title">重点数据简报</span><button type="button" class="hb-all-hot-btn" id="hb-all-hot-btn">查看全部热点 →</button></div><div class="hb-grid"><div class="hb-col hb-col-lc"><div class="hb-subhead">产品阶段占比与最新动态</div><button type="button" class="hb-stat-row" data-brief-lc="new"><div class="hb-stat-top"><span class="hb-stat-name">新品 / 即将发布</span><span class="hb-stat-val hb-val-new">325 篇 · 41.8%</span></div><div class="hb-bar"><span class="hb-bar-fill hb-fill-new" style="width:41.8%"></span></div><div class="hb-stat-note">新品前三类目：手机 146、笔记本与 PC 硬件 62、手表与穿戴 42</div></button><button type="button" class="hb-stat-row" data-brief-lc="old"><div class="hb-stat-top"><span class="hb-stat-name">老产品 / 现有产品</span><span class="hb-stat-val">198 篇 · 25.4%</span></div><div class="hb-bar"><span class="hb-bar-fill hb-fill-old" style="width:25.4%"></span></div></button><button type="button" class="hb-stat-row" data-brief-lc="other"><div class="hb-stat-top"><span class="hb-stat-name">非硬件 / 其他</span><span class="hb-stat-val">255 篇 · 32.8%</span></div><div class="hb-bar"><span class="hb-bar-fill hb-fill-other" style="width:32.8%"></span></div></button><button type="button" class="hb-stat-row hb-latest-row" data-brief-date="2026-12-21"><span class="hb-stat-name">最新一日动态（2026-12-21）</span><span class="hb-latest-val">130 篇（新品 56）→</span></button></div><div class="hb-col hb-col-hot"><div class="hb-subhead">多站/多次报道热点 Top 5 <span class="hb-subhead-meta">共 31 簇 · 79 条（跨站 3 簇 / 去重 18 篇）</span></div><div class="hb-topic-list"><button type="button" class="hb-topic-item" data-hot-idx="0"><span class="hb-kind hb-kind-cross">跨站</span><span class="hb-topic-main"><span class="hb-topic-title">Razr Flex 27 欧洲定价曝光：或比 iPhone Duo 便宜超 500 欧元</span><span class="hb-topic-sub">Android Headlines · Notebookcheck · PhoneArena</span></span><span class="hb-topic-count">11 篇（13 条）</span></button><button type="button" class="hb-topic-item" data-hot-idx="1"><span class="hb-kind hb-kind-cross">跨站</span><span class="hb-topic-main"><span class="hb-topic-title">摩托罗拉 Razr Flex 27 更多泄露实拍图与视频现身网络</span><span class="hb-topic-sub">Android Headlines · PhoneArena</span></span><span class="hb-topic-count">4 篇</span></button><button type="button" class="hb-topic-item" data-hot-idx="2"><span class="hb-kind hb-kind-cross">跨站</span><span class="hb-topic-main"><span class="hb-topic-title">三星 Galaxy S27 Ultra 将搭载更快的骁龙 8 Elite Extreme Gen 6</span><span class="hb-topic-sub">Android Headlines · Notebookcheck</span></span><span class="hb-topic-count">3 篇</span></button><button type="button" class="hb-topic-item" data-hot-idx="3"><span class="hb-kind hb-kind-same">同站</span><span class="hb-topic-main"><span class="hb-topic-title">更新 | Epic Games 商店 2026 假日季第五款神秘免费游戏提前泄露</span><span class="hb-topic-sub">Notebookcheck</span></span><span class="hb-topic-count">5 篇</span></button><button type="button" class="hb-topic-item" data-hot-idx="4"><span class="hb-kind hb-kind-same">同站</span><span class="hb-topic-main"><span class="hb-topic-title">优惠 | Humble Bundle 推出价值 145 美元的 Steam Deck 适配游戏包仅售 15 美元</span><span class="hb-topic-sub">Notebookcheck</span></span><span class="hb-topic-count">2 篇</span></button></div></div></div></div>
+<div class="home-quick-board" id="home-quick-board" aria-label="快捷总览看板"><div class="hq-search-row"><div class="hq-search-field"><svg aria-hidden="true" class="hq-search-icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.1" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"></circle><line x1="20" x2="16.2" y1="20" y2="16.2"></line></svg><input type="search" id="home-search-input" class="hq-search-input" placeholder="搜索中英文标题、摘要、品牌、来源或日期..." autocomplete="off" spellcheck="false"/></div><span class="hq-count-pill" id="home-search-count">共 778 篇</span></div><div class="hq-lc-row" role="group" aria-label="按产品阶段快捷筛选"><button type="button" class="hq-lc-btn is-active" data-home-lc="all"><span>全部资讯</span><span class="hq-lc-num">778</span></button><button type="button" class="hq-lc-btn" data-home-lc="new"><span>新品 / 即将发布</span><span class="hq-lc-num hq-num-new">325</span></button><button type="button" class="hq-lc-btn" data-home-lc="old"><span>老产品 / 现有产品</span><span class="hq-lc-num">198</span></button><button type="button" class="hq-lc-btn" data-home-lc="other"><span>非硬件 / 其他</span><span class="hq-lc-num">255</span></button></div><div class="home-cat-grid" aria-label="10 大类目快捷入口"><button type="button" class="home-cat-tile" data-cat-target="cat-phone"><div class="home-cat-top"><span class="home-cat-name">手机</span><span class="home-cat-num">194</span></div><div class="home-cat-meta">18 篇详稿 · 193 图</div></button><button type="button" class="home-cat-tile" data-cat-target="cat-wearable"><div class="home-cat-top"><span class="home-cat-name">手表与穿戴</span><span class="home-cat-num">80</span></div><div class="home-cat-meta">3 篇详稿 · 79 图</div></button><button type="button" class="home-cat-tile" data-cat-target="cat-tablet"><div class="home-cat-top"><span class="home-cat-name">平板与阅读器</span><span class="home-cat-num">28</span></div><div class="home-cat-meta">4 篇详稿 · 28 图</div></button><button type="button" class="home-cat-tile" data-cat-target="cat-audio"><div class="home-cat-top"><span class="home-cat-name">音频与耳机</span><span class="home-cat-num">9</span></div><div class="home-cat-meta">9 张实图</div></button><button type="button" class="home-cat-tile" data-cat-target="cat-pc"><div class="home-cat-top"><span class="home-cat-name">笔记本与 PC 硬件</span><span class="home-cat-num">90</span></div><div class="home-cat-meta">6 篇详稿 · 90 图</div></button><button type="button" class="home-cat-tile" data-cat-target="cat-gaming"><div class="home-cat-top"><span class="home-cat-name">游戏与主机</span><span class="home-cat-num">104</span></div><div class="home-cat-meta">4 篇详稿 · 104 图</div></button><button type="button" class="home-cat-tile" data-cat-target="cat-ai-soft"><div class="home-cat-top"><span class="home-cat-name">AI、系统与软件</span><span class="home-cat-num">90</span></div><div class="home-cat-meta">4 篇详稿 · 90 图</div></button><button type="button" class="home-cat-tile" data-cat-target="cat-deals-carrier"><div class="home-cat-top"><span class="home-cat-name">促销与运营商</span><span class="home-cat-num">110</span></div><div class="home-cat-meta">5 篇详稿 · 86 图</div></button><button type="button" class="home-cat-tile" data-cat-target="cat-home-mobility"><div class="home-cat-top"><span class="home-cat-name">电视、影像与智能硬件</span><span class="home-cat-num">33</span></div><div class="home-cat-meta">1 篇详稿 · 33 图</div></button><button type="button" class="home-cat-tile" data-cat-target="cat-other"><div class="home-cat-top"><span class="home-cat-name">其他科技资讯</span><span class="home-cat-num">40</span></div><div class="home-cat-meta">2 篇详稿 · 40 图</div></button></div></div>
 <details class="fold-panel" id="fold-stats"><summary class="fold-summary"><span class="fold-title">查看按日收录统计表（PhoneArena、Notebookcheck、Android Headlines &amp; Tech Advisor）</span><span class="fold-hint">点击展开</span></summary><div class="fold-body"><div class="daily-wrap">
 <div class="table-card">
 <h3>PhoneArena 按日收录统计</h3>
@@ -2164,7 +2823,7 @@ section, .cat-section, .overview, .fold-panel, #overview, #search-empty {
 </ul>
 </div>
 </details>
-<div class="home-version-wrap"><span class="home-version-tag" id="home-version-tag">当前版本：V11</span></div>
+<div class="home-version-wrap"><span class="home-version-tag" id="home-version-tag">当前版本：V14</span></div>
 </section>
 <div aria-live="polite" class="search-empty is-hidden" id="search-empty" role="status">
 <svg aria-hidden="true" class="search-empty-icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewbox="0 0 24 24">
@@ -2177,6 +2836,7 @@ section, .cat-section, .overview, .fold-panel, #overview, #search-empty {
 <div class="search-empty-actions"><button class="search-empty-btn" id="empty-clear-btn" type="button">清空搜索</button><button class="search-empty-btn search-empty-btn-secondary is-hidden" id="empty-reset-filter-btn" type="button">重置产品阶段</button><button class="search-empty-btn search-empty-btn-secondary is-hidden" id="empty-reset-date-btn" type="button">重置时间筛选</button><button class="search-empty-btn search-empty-btn-secondary is-hidden" id="empty-reset-geo-btn" type="button">重置地区/网站</button><button class="search-empty-btn search-empty-btn-secondary is-hidden" id="empty-reset-all-btn" type="button">全部重置</button></div>
 </div>
 <div aria-live="polite" class="browse-context-bar is-view-hidden" id="browse-context-bar"><span class="browse-context-label" id="browse-context-label">当前浏览：全部类目</span><div class="browse-context-actions"><button class="browse-ctx-btn is-hidden" id="browse-all-cats-btn" type="button">查看全部类目</button><button class="browse-ctx-btn browse-ctx-home" id="browse-back-home-btn" type="button">返回主页</button></div></div>
+<section aria-label="热点与多站报道" class="hot-section is-view-hidden" id="hot-section"><div class="hot-toolbar"><div class="hot-toolbar-left"><h2 class="hot-heading">热点 / 多站报道</h2><span class="hot-summary" id="hot-summary">共 31 簇 · 79 条标记（跨站 3 簇 / 去重 18 篇）</span></div><div class="hot-tabs" role="group" aria-label="热点筛选模式"><button type="button" class="hot-tab is-active" data-hot-scope="all" aria-pressed="true">全部同款热点</button><button type="button" class="hot-tab" data-hot-scope="cross" aria-pressed="false">跨站多报</button><button type="button" class="browse-ctx-btn" id="hot-toggle-all-btn">展开全部</button><button type="button" class="browse-ctx-btn browse-ctx-home" id="hot-back-home-btn">返回主页</button></div></div><div class="hot-clusters" id="hot-clusters"></div></section>
 <div aria-label="按国家筛选收藏" class="fav-country-bar is-hidden" id="fav-country-bar" role="group">
 <span class="fav-country-label">收藏按国家分类：</span>
 <div class="fav-country-tabs" id="fav-country-tabs"></div>
@@ -8940,7 +9600,7 @@ section, .cat-section, .overview, .fold-panel, #overview, #search-empty {
 </li>
 </ul>
 </section>
-<footer class="site-footer">PhoneArena · Notebookcheck · Android Headlines · Tech Advisor · 2026-12-15 至 2026-12-21（含 12-22 CET 边界） · 极简分类图文版（离线纯静态 HTML） · 当前版本：V11</footer>
+<footer class="site-footer">PhoneArena · Notebookcheck · Android Headlines · Tech Advisor · 2026-12-15 至 2026-12-21（含 12-22 CET 边界） · 极简分类图文版（离线纯静态 HTML） · <span class="nowrap-phrase" id="footer-version-tag">当前版本：V14</span></footer>
 <section aria-label="历史收藏" class="cat-section history-favs-section is-hidden" id="history-favs-section">
 <div class="sec-head">
 <h2>历史收藏 <span class="sec-en">超过近 7 天，满 60 天自动删除</span></h2>
@@ -8950,7 +9610,7 @@ section, .cat-section, .overview, .fold-panel, #overview, #search-empty {
 </section>
 </main>
 </div>
-<a aria-label="一键置顶，返回页面顶部" class="fab-top" href="#top">↑ 置顶</a><script>
+<a aria-label="返回顶部" class="fab-top" href="#top" title="返回顶部">↑</a><script>
 (function () {
   try {
     var FAV_V1_KEY = "tech_news_digest_favs_v1";
@@ -8958,7 +9618,9 @@ section, .cat-section, .overview, .fold-panel, #overview, #search-empty {
     var TTL_DAYS = 60;
     var TTL_MS = TTL_DAYS * 24 * 60 * 60 * 1000;
 
-    // Explicit 3-view state machine: "home" | "browse" | "fav"
+    // Explicit 4-view state machine: "home" | "browse" | "fav" | "hot"
+    var hotScope = "all";
+    var hotHighlightIdx = -1;
     var viewMode = "home";
     var selectedCatId = "all";
     var currentFilter = "all";
@@ -8989,11 +9651,27 @@ section, .cat-section, .overview, .fold-panel, #overview, #search-empty {
 
     var sideHomeBtn = document.getElementById("side-home-btn");
     var sideFavBtn = document.getElementById("side-fav-filter");
+    var sideHotBtn = document.getElementById("side-hot-btn");
+    var sideHotCount = document.getElementById("side-hot-count");
+    var hotSection = document.getElementById("hot-section");
+    var hotClustersEl = document.getElementById("hot-clusters");
+    var hotSummaryEl = document.getElementById("hot-summary");
+    var hotBackHomeBtn = document.getElementById("hot-back-home-btn");
+    var hotToggleAllBtn = document.getElementById("hot-toggle-all-btn");
+    var hotTabs = Array.prototype.slice.call(document.querySelectorAll(".hot-tab[data-hot-scope]"));
+    var hbAllHotBtn = document.getElementById("hb-all-hot-btn");
+    var hbLcBtns = Array.prototype.slice.call(document.querySelectorAll(".hb-stat-row[data-brief-lc]"));
+    var hbDateBtns = Array.prototype.slice.call(document.querySelectorAll(".hb-stat-row[data-brief-date]"));
+    var hbTopicBtns = Array.prototype.slice.call(document.querySelectorAll(".hb-topic-item[data-hot-idx]"));
     var sideFavCount = document.getElementById("side-fav-count");
     var sideResetBtn = document.getElementById("side-reset-btn");
     var sideExportBtn = document.getElementById("side-export-csv");
 
     var searchInput = document.getElementById("search-input");
+    var homeSearchInput = document.getElementById("home-search-input");
+    var homeSearchCount = document.getElementById("home-search-count");
+    var homeLcButtons = Array.prototype.slice.call(document.querySelectorAll(".hq-lc-btn[data-home-lc]"));
+    var homeCatTiles = Array.prototype.slice.call(document.querySelectorAll(".home-cat-tile[data-cat-target]"));
     var searchClear = document.getElementById("search-clear");
     var searchCount = document.getElementById("search-count");
     var searchEmpty = document.getElementById("search-empty");
@@ -9091,10 +9769,16 @@ section, .cat-section, .overview, .fold-panel, #overview, #search-empty {
     }
 
     function scrollTopNow() {
-      try {
-        window.scrollTo({ top: 0, behavior: "auto" });
-      } catch (e) {
-        try { window.scrollTo(0, 0); } catch (e2) {}
+      function doScroll() {
+        try {
+          window.scrollTo({ top: 0, behavior: "auto" });
+        } catch (e) {
+          try { window.scrollTo(0, 0); } catch (e2) {}
+        }
+      }
+      doScroll();
+      if (window.requestAnimationFrame) {
+        window.requestAnimationFrame(doScroll);
       }
     }
 
@@ -9129,6 +9813,174 @@ section, .cat-section, .overview, .fold-panel, #overview, #search-empty {
       var key = el.getAttribute("data-fav-key") || "";
       if (key && !currentPageMap[key]) currentPageMap[key] = el;
     });
+
+    function normUrlKey(u) {
+      return String(u || "").trim().toLowerCase().replace(/\/+$/, "");
+    }
+
+    var hotClustersData = (function () {
+      var els = allItems.filter(function (el) {
+        return Boolean(el.getAttribute("data-dup-label"));
+      });
+      var byUrl = {};
+      els.forEach(function (el, i) {
+        var k = normUrlKey(el.getAttribute("data-fav-key"));
+        if (!byUrl[k]) byUrl[k] = [];
+        byUrl[k].push(i);
+      });
+      var adj = {};
+      function addEdge(a, b) {
+        if (a === b) return;
+        if (!adj[a]) adj[a] = {};
+        if (!adj[b]) adj[b] = {};
+        adj[a][b] = true;
+        adj[b][a] = true;
+      }
+      els.forEach(function (el, i) {
+        var k = normUrlKey(el.getAttribute("data-fav-key"));
+        (byUrl[k] || []).forEach(function (j) { addEdge(i, j); });
+        var links = el.querySelectorAll ? el.querySelectorAll(".dup-panel .dup-link") : [];
+        Array.prototype.forEach.call(links, function (lnk) {
+          var hk = normUrlKey(lnk.getAttribute("href"));
+          (byUrl[hk] || []).forEach(function (j) { addEdge(i, j); });
+        });
+      });
+      var visited = {};
+      var result = [];
+      for (var i = 0; i < els.length; i++) {
+        if (visited[i]) continue;
+        var comp = [];
+        var stack = [i];
+        visited[i] = true;
+        while (stack.length > 0) {
+          var x = stack.pop();
+          comp.push(x);
+          var nbrs = adj[x] || {};
+          Object.keys(nbrs).forEach(function (ns) {
+            var ni = Number(ns);
+            if (!visited[ni]) {
+              visited[ni] = true;
+              stack.push(ni);
+            }
+          });
+        }
+        var urlBest = {};
+        comp.forEach(function (idx) {
+          var el = els[idx];
+          var uk = normUrlKey(el.getAttribute("data-fav-key"));
+          var isFeat = el.classList && el.classList.contains("feat-card");
+          if (!urlBest[uk] || isFeat) urlBest[uk] = el;
+        });
+        var uniqSnaps = Object.keys(urlBest).map(function (uk) {
+          return extractSnapshot(urlBest[uk], Date.now());
+        }).sort(function (a, b) {
+          return (b.date || "").localeCompare(a.date || "");
+        });
+        var srcSet = {};
+        uniqSnaps.forEach(function (s) { if (s.source) srcSet[s.source] = true; });
+        var sources = Object.keys(srcSet).sort();
+        result.push({
+          cross: sources.length > 1,
+          uniqCount: uniqSnaps.length,
+          domCount: comp.length,
+          sources: sources,
+          title: uniqSnaps.length > 0 ? (uniqSnaps[0].titleZh || uniqSnaps[0].url) : "",
+          items: uniqSnaps
+        });
+      }
+      result.sort(function (a, b) {
+        if (a.cross !== b.cross) return a.cross ? -1 : 1;
+        if (b.uniqCount !== a.uniqCount) return b.uniqCount - a.uniqCount;
+        if (b.domCount !== a.domCount) return b.domCount - a.domCount;
+        return (a.title || "").localeCompare(b.title || "");
+      });
+      return result;
+    })();
+
+    function renderHotSection(tokens) {
+      if (!hotSection || !hotClustersEl) return 0;
+      if (viewMode !== "hot") {
+        hotSection.classList.add("is-view-hidden");
+        return 0;
+      }
+      hotSection.classList.remove("is-view-hidden");
+      hotTabs.forEach(function (btn) {
+        var act = btn.getAttribute("data-hot-scope") === hotScope;
+        btn.classList.toggle("is-active", act);
+        btn.setAttribute("aria-pressed", act ? "true" : "false");
+      });
+      var filteredClusters = [];
+      var matchedItems = 0;
+      hotClustersData.forEach(function (c, origIdx) {
+        if (hotScope === "cross" && !c.cross) return;
+        var visItems = c.items.filter(function (snap) {
+          return matchesSnapshotFilters(snap, tokens);
+        });
+        if (visItems.length === 0) return;
+        matchedItems += visItems.length;
+        filteredClusters.push({ c: c, origIdx: origIdx, items: visItems });
+      });
+      if (hotSummaryEl) {
+        var crossCnt = filteredClusters.filter(function (x) { return x.c.cross; }).length;
+        hotSummaryEl.textContent = (hotScope === "cross" ? "跨站多报 " : "显示 ") + filteredClusters.length + " 簇 · " + matchedItems + " 篇（含跨站 " + crossCnt + " 簇）";
+      }
+      if (filteredClusters.length === 0) {
+        hotClustersEl.innerHTML = "";
+        return 0;
+      }
+      var htmlParts = filteredClusters.map(function (entry) {
+        var c = entry.c;
+        var isHl = (hotHighlightIdx === entry.origIdx);
+        var kindCls = c.cross ? "hb-kind-cross" : "hb-kind-same";
+        var kindLbl = c.cross ? "跨站多报" : (c.uniqCount >= 2 ? "同站多篇" : "详稿+归档");
+        var rowsHtml = entry.items.map(function (s) {
+          var key = s.url;
+          var isFav = Boolean(favMap[key]);
+          var sc = siteClsMap[s.source] || "site-nc";
+          var lcc = lcClsMap[s.lifecycle] || "lc-other";
+          var media = s.img
+            ? '<img class="row-thumb" loading="lazy" referrerpolicy="no-referrer" alt="' + escHtml(s.titleZh) + '" src="' + escHtml(s.img) + '"/>'
+            : '<div class="hist-placeholder">无配图</div>';
+          return (
+            '<li class="row-item hot-row-item" data-fav-key="' + escHtml(key) + '">' +
+            media +
+            '<div class="row-main">' +
+            '<a class="row-title" href="' + escHtml(s.url) + '" target="_blank" rel="noopener noreferrer">' + escHtml(s.titleZh || s.url) + '</a>' +
+            (s.titleEn ? '<div class="row-en">' + escHtml(s.titleEn) + '</div>' : '') +
+            '</div>' +
+            '<div class="row-meta">' +
+            '<span class="lc-pill ' + lcc + '">' + escHtml(s.lifecycleLabel) + '</span>' +
+            (s.source ? '<span class="site-pill ' + sc + '">' + escHtml(s.source) + '</span>' : '') +
+            (s.date ? '<span class="meta-date">' + escHtml(s.date) + '</span>' : '') +
+            '<button type="button" class="fav-btn' + (isFav ? ' is-fav' : '') + '" data-fav-key="' + escHtml(key) + '" aria-pressed="' + (isFav ? 'true' : 'false') + '">' + (isFav ? '★ 已收藏' : '☆ 收藏') + '</button>' +
+            '<a class="dup-link" href="' + escHtml(s.url) + '" target="_blank" rel="noopener noreferrer">原文 ↗</a>' +
+            '</div>' +
+            '</li>'
+          );
+        }).join("");
+        var openAttr = isHl ? ' open' : '';
+        var shortKindLbl = c.cross ? "跨站" : "同站";
+        return (
+          '<details class="hot-cluster-card hot-cluster-fold' + (isHl ? ' is-highlighted' : '') + '" id="hot-cluster-' + entry.origIdx + '"' + openAttr + '>' +
+          '<summary class="hot-cluster-summary">' +
+          '<span class="hb-kind ' + kindCls + '">' + shortKindLbl + '</span>' +
+          '<span class="hot-sum-main">' +
+          '<span class="hot-sum-title">' + escHtml(c.title) + '</span>' +
+          '<span class="hot-sum-sub">' + escHtml(c.sources.join(" · ")) + '</span>' +
+          '</span>' +
+          '<span class="hot-sum-right">' +
+          '<span class="hot-sum-count">' + entry.items.length + ' 篇</span>' +
+          '<span class="hot-chevron" aria-hidden="true">▸</span>' +
+          '</span>' +
+          '</summary>' +
+          '<div class="hot-cluster-body"><ul class="row-list">' + rowsHtml + '</ul></div>' +
+          '</details>'
+        );
+      });
+      hotClustersEl.innerHTML = htmlParts.join("");
+      syncHotToggleBtn();
+      return matchedItems;
+    }
 
     function loadFavMap() {
       var map = {};
@@ -9352,6 +10204,7 @@ section, .cat-section, .overview, .fold-panel, #overview, #search-empty {
         currentSource !== "all" ||
         selectedCatId !== "all" ||
         viewMode === "fav" ||
+        viewMode === "hot" ||
         favCountry !== "all"
       );
     }
@@ -9373,6 +10226,13 @@ section, .cat-section, .overview, .fold-panel, #overview, #search-empty {
       if (sideFavBtn) {
         sideFavBtn.classList.toggle("is-active", viewMode === "fav");
         sideFavBtn.setAttribute("aria-pressed", viewMode === "fav" ? "true" : "false");
+      }
+      if (sideHotBtn) {
+        sideHotBtn.classList.toggle("is-active", viewMode === "hot");
+        sideHotBtn.setAttribute("aria-pressed", viewMode === "hot" ? "true" : "false");
+      }
+      if (sideHotCount) {
+        sideHotCount.textContent = String(hotClustersData.length) + " 簇";
       }
 
       // Overview visibility: ONLY visible in "home"
@@ -9468,7 +10328,11 @@ section, .cat-section, .overview, .fold-panel, #overview, #search-empty {
           item.el.style.display = "";
 
           var favBlocked = false;
-          if (viewMode === "fav") {
+          if (viewMode === "hot") {
+          searchCount.classList.toggle("is-filtered", visibleHotItems > 0);
+          searchCount.classList.toggle("is-zero", visibleHotItems === 0);
+          searchCount.textContent = (hotScope === "cross" ? "跨站热点 " : "热点 ") + visibleHotItems + " 篇";
+        } else if (viewMode === "fav") {
             favBlocked = !favMap[item.favKey] || (favCountry !== "all" && item.region !== favCountry);
           }
           item.el.classList.toggle("is-fav-hidden", favBlocked);
@@ -9541,6 +10405,7 @@ section, .cat-section, .overview, .fold-panel, #overview, #search-empty {
       // Favorites country bar & history snapshot group
       renderFavCountryBar();
       var visibleHist = renderHistoryFavs(tokens);
+      var visibleHotItems = renderHotSection(tokens);
 
       // Dynamic filter counts on buttons
       lcButtons.forEach(function (btn) {
@@ -9571,8 +10436,29 @@ section, .cat-section, .overview, .fold-panel, #overview, #search-empty {
         sideMetaRegion.textContent = gLabel + " · " + totalMatchingAllCats;
       }
       if (sideMetaCat) {
-        sideMetaCat.textContent = (selectedCatId !== "all" && viewMode === "browse" ? getCatLabel(selectedCatId) + " · " : visibleCatCount + " 类 · ") + totalMatchingAllCats;
+        if (selectedCatId !== "all" && viewMode === "browse") {
+          sideMetaCat.textContent = getCatLabel(selectedCatId) + " · " + displayedInViewCount;
+        } else {
+          sideMetaCat.textContent = visibleCatCount + " 类 · " + totalMatchingAllCats;
+        }
       }
+      if (homeSearchInput && homeSearchInput.value !== currentQuery) {
+        homeSearchInput.value = currentQuery;
+      }
+      if (searchInput && searchInput.value !== currentQuery) {
+        searchInput.value = currentQuery;
+      }
+      if (homeSearchCount) {
+        homeSearchCount.textContent = (isFiltered ? "匹配 " : "共 ") + totalMatchingAllCats + " 篇";
+      }
+      homeLcButtons.forEach(function (btn) {
+        var f = btn.getAttribute("data-home-lc");
+        var act = f === currentFilter;
+        btn.classList.toggle("is-active", act);
+        btn.setAttribute("aria-pressed", act ? "true" : "false");
+        var numSpan = btn.querySelector(".hq-lc-num");
+        if (numSpan && lcCounts[f] !== undefined) numSpan.textContent = String(lcCounts[f]);
+      });
 
       // Live result count pill
       if (searchCount) {
@@ -9598,6 +10484,7 @@ section, .cat-section, .overview, .fold-panel, #overview, #search-empty {
         var showEmpty = false;
         if (viewMode === "browse") showEmpty = (displayedInViewCount === 0);
         else if (viewMode === "fav") showEmpty = (displayedInViewCount + visibleHist === 0);
+        else if (viewMode === "hot") showEmpty = (visibleHotItems === 0);
         else showEmpty = false;
         searchEmpty.classList.toggle("is-hidden", !showEmpty);
         searchEmpty.classList.toggle("is-view-hidden", !showEmpty);
@@ -9903,12 +10790,162 @@ section, .cat-section, .overview, .fold-panel, #overview, #search-empty {
       });
     }
 
+    // Home quick dashboard events (two-way search sync, lifecycle shortcuts, category tiles)
+    if (homeSearchInput) {
+      homeSearchInput.addEventListener("input", function () {
+        currentQuery = homeSearchInput.value || "";
+        if (searchInput) searchInput.value = currentQuery;
+        if (currentQuery.trim().length > 0 && viewMode === "home") {
+          viewMode = "browse";
+          selectedCatId = "all";
+          scrollTopNow();
+        }
+        renderAll();
+      });
+      homeSearchInput.addEventListener("keydown", function (e) {
+        if (e.key === "Enter") {
+          e.preventDefault();
+          currentQuery = homeSearchInput.value || "";
+          if (searchInput) searchInput.value = currentQuery;
+          viewMode = "browse";
+          selectedCatId = "all";
+          renderAll();
+          scrollTopNow();
+        } else if (e.key === "Escape") {
+          homeSearchInput.value = "";
+          if (searchInput) searchInput.value = "";
+          currentQuery = "";
+          renderAll();
+        }
+      });
+    }
+
+    homeLcButtons.forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        currentFilter = btn.getAttribute("data-home-lc") || "all";
+        selectedCatId = "all";
+        viewMode = "browse";
+        renderAll();
+        scrollTopNow();
+      });
+    });
+
+    homeCatTiles.forEach(function (btn) {
+      btn.addEventListener("click", function (e) {
+        e.preventDefault();
+        selectedCatId = btn.getAttribute("data-cat-target") || "all";
+        viewMode = "browse";
+        renderAll();
+        scrollTopNow();
+      });
+    });
+
+    var fabTopEl = document.querySelector(".fab-top");
+    if (fabTopEl) {
+      fabTopEl.addEventListener("click", function (e) {
+        e.preventDefault();
+        scrollTopNow();
+      });
+    }
+    // Hot topics & Home Brief events
+    function openHotView(scope, highlightIdx) {
+      hotScope = scope || "all";
+      hotHighlightIdx = typeof highlightIdx === "number" ? highlightIdx : -1;
+      currentFilter = "all";
+      currentDate = "all";
+      currentRegion = "all";
+      currentSource = "all";
+      currentQuery = "";
+      if (searchInput) searchInput.value = "";
+      if (homeSearchInput) homeSearchInput.value = "";
+      viewMode = "hot";
+      renderAll();
+      if (hotHighlightIdx >= 0 && document.getElementById) {
+        var targetCard = document.getElementById("hot-cluster-" + hotHighlightIdx);
+        if (targetCard && targetCard.scrollIntoView) {
+          targetCard.scrollIntoView({ behavior: "auto", block: "start" });
+          return;
+        }
+      }
+      scrollTopNow();
+    }
+
+    if (sideHotBtn) {
+      sideHotBtn.addEventListener("click", function () { openHotView("all", -1); });
+    }
+    if (hbAllHotBtn) {
+      hbAllHotBtn.addEventListener("click", function () { openHotView("all", -1); });
+    }
+    if (hotBackHomeBtn) {
+      hotBackHomeBtn.addEventListener("click", function () {
+        hotHighlightIdx = -1;
+        viewMode = "home";
+        selectedCatId = "all";
+        renderAll();
+        scrollTopNow();
+      });
+    }
+    hotTabs.forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        hotScope = btn.getAttribute("data-hot-scope") || "all";
+        hotHighlightIdx = -1;
+        renderAll();
+      });
+    });
+    hbLcBtns.forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        currentFilter = btn.getAttribute("data-brief-lc") || "all";
+        selectedCatId = "all";
+        viewMode = "browse";
+        renderAll();
+        scrollTopNow();
+      });
+    });
+    hbDateBtns.forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        currentDate = btn.getAttribute("data-brief-date") || "all";
+        selectedCatId = "all";
+        viewMode = "browse";
+        renderAll();
+        scrollTopNow();
+      });
+    });
+    hbTopicBtns.forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var idx = parseInt(btn.getAttribute("data-hot-idx") || "-1", 10);
+        openHotView("all", isNaN(idx) ? -1 : idx);
+      });
+    });
+
+    function syncHotToggleBtn() {
+      if (!hotToggleAllBtn || !hotClustersEl) return;
+      var folds = Array.prototype.slice.call(hotClustersEl.querySelectorAll("details.hot-cluster-fold"));
+      var allOpen = folds.length > 0 && folds.every(function (d) { return Boolean(d.open || d.hasAttribute("open")); });
+      hotToggleAllBtn.textContent = allOpen ? "收起全部" : "展开全部";
+    }
+    if (hotToggleAllBtn) {
+      hotToggleAllBtn.addEventListener("click", function () {
+        if (!hotClustersEl) return;
+        var folds = Array.prototype.slice.call(hotClustersEl.querySelectorAll("details.hot-cluster-fold"));
+        var allOpen = folds.length > 0 && folds.every(function (d) { return Boolean(d.open || d.hasAttribute("open")); });
+        folds.forEach(function (d) {
+          if (allOpen) {
+            d.open = false;
+            d.removeAttribute("open");
+          } else {
+            d.open = true;
+            d.setAttribute("open", "");
+          }
+        });
+        syncHotToggleBtn();
+      });
+    }
     // Initialize in "home" view mode
     saveFavMap(favMap);
     renderAll();
 
     // Expose tiny test hook for automated state-machine checks (no side effects)
-    window.__v11State = function () {
+    window.__v14State = window.__v13State = window.__v12State = window.__v11State = function () {
       return {
         viewMode: viewMode,
         selectedCatId: selectedCatId,
@@ -9917,7 +10954,10 @@ section, .cat-section, .overview, .fold-panel, #overview, #search-empty {
         currentRegion: currentRegion,
         currentSource: currentSource,
         currentQuery: currentQuery,
-        favCountry: favCountry
+        favCountry: favCountry,
+        hotScope: hotScope,
+        hotClustersCount: hotClustersData.length,
+        hotCrossCount: hotClustersData.filter(function (c) { return c.cross; }).length
       };
     };
   } catch (e) {}

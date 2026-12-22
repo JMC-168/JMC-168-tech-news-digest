@@ -633,7 +633,7 @@
   .fab-top {
     position: fixed;
     right: 24px;
-    bottom: 24px;
+    bottom: 76px;
     z-index: 60;
     display: inline-flex;
     align-items: center;
@@ -661,7 +661,7 @@
   @media (max-width: 600px) {
     .fab-top {
       right: 16px;
-      bottom: 16px;
+      bottom: 72px;
       padding: 8px 13px;
       font-size: 12.5px;
     }
@@ -989,6 +989,242 @@
       scroll-margin-top: 16px;
     }
   }
+
+  /* Real-time search bar inside sticky header */
+  .search-bar-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+  .search-box {
+    position: relative;
+    flex: 1 1 auto;
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    background: #ffffff;
+    border: 1px solid #dde3ea;
+    border-radius: 9px;
+    padding: 0 8px 0 11px;
+    height: 36px;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  }
+  .search-box:focus-within {
+    border-color: #60a5fa;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+  }
+  .search-icon {
+    flex: 0 0 15px;
+    width: 15px;
+    height: 15px;
+    color: #94a3b8;
+    margin-right: 8px;
+    pointer-events: none;
+  }
+  .search-box:focus-within .search-icon {
+    color: #2563eb;
+  }
+  .search-input {
+    flex: 1 1 auto;
+    min-width: 0;
+    border: none;
+    outline: none;
+    background: transparent;
+    color: #0f172a;
+    font-family: inherit;
+    font-size: 13px;
+    line-height: 1.4;
+    padding: 0;
+    height: 100%;
+  }
+  .search-input::placeholder {
+    color: #94a3b8;
+  }
+  .search-input::-webkit-search-cancel-button,
+  .search-input::-webkit-search-decoration {
+    -webkit-appearance: none;
+    appearance: none;
+    display: none;
+  }
+  .search-clear {
+    appearance: none;
+    -webkit-appearance: none;
+    flex: 0 0 auto;
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    padding: 3px 8px;
+    margin-left: 6px;
+    border: 1px solid #e2e8f0;
+    border-radius: 6px;
+    background: #f8fafc;
+    color: #475569;
+    font-family: inherit;
+    font-size: 11.5px;
+    font-weight: 500;
+    line-height: 1.3;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+  }
+  .search-clear:hover {
+    background: #eff6ff;
+    color: #1d4ed8;
+    border-color: #bfdbfe;
+  }
+  .search-count {
+    flex: 0 0 auto;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 36px;
+    padding: 0 12px;
+    border-radius: 9px;
+    background: #ffffff;
+    border: 1px solid #e6ebf1;
+    color: #475569;
+    font-size: 12px;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+  .search-count.is-filtered {
+    background: #eff6ff;
+    border-color: #bfdbfe;
+    color: #1d4ed8;
+  }
+  .search-count.is-zero {
+    background: #fef2f2;
+    border-color: #fecaca;
+    color: #b91c1c;
+  }
+
+  /* Sidebar quick search shortcut */
+  .nav-link-search {
+    color: #1d4ed8;
+    background: #f8fbff;
+    border: 1px solid #dbeafe;
+    margin-bottom: 4px;
+    font-weight: 600;
+  }
+  .nav-link-search:hover {
+    background: #eff6ff;
+    border-color: #93c5fd;
+    color: #1d4ed8;
+  }
+  .nav-link-search .nav-search-icon {
+    width: 13px;
+    height: 13px;
+    flex: 0 0 13px;
+    margin-right: 6px;
+    vertical-align: -2px;
+  }
+  .nav-search-label {
+    display: inline-flex;
+    align-items: center;
+  }
+
+  /* Empty state card */
+  .search-empty {
+    margin: 12px 0 36px;
+    padding: 44px 20px;
+    background: #ffffff;
+    border: 1px dashed #cbd5e1;
+    border-radius: 14px;
+    text-align: center;
+  }
+  .search-empty-icon {
+    width: 34px;
+    height: 34px;
+    color: #94a3b8;
+    margin: 0 auto 10px;
+    display: block;
+  }
+  .search-empty-title {
+    margin: 0 0 6px;
+    font-size: 16px;
+    font-weight: 700;
+    color: #0f172a;
+  }
+  .search-empty-desc {
+    margin: 0 0 16px;
+    font-size: 13px;
+    color: #64748b;
+  }
+  .search-empty-actions {
+    display: inline-flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+  }
+  .search-empty-btn {
+    appearance: none;
+    -webkit-appearance: none;
+    padding: 7px 16px;
+    border-radius: 8px;
+    border: 1px solid #0f172a;
+    background: #0f172a;
+    color: #ffffff;
+    font-family: inherit;
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.15s ease, border-color 0.15s ease;
+  }
+  .search-empty-btn:hover {
+    background: #1d4ed8;
+    border-color: #1d4ed8;
+  }
+  .search-empty-btn-secondary {
+    background: #ffffff;
+    color: #334155;
+    border-color: #cbd5e1;
+  }
+  .search-empty-btn-secondary:hover {
+    background: #f8fafc;
+    color: #0f172a;
+    border-color: #94a3b8;
+  }
+
+  /* Adjusted scroll-margin-top for taller sticky bar (with search row) */
+  .overview-sec,
+  .cat-section {
+    scroll-margin-top: 258px;
+  }
+  @media (max-width: 1120px) {
+    .overview-sec,
+    .cat-section {
+      scroll-margin-top: 224px;
+    }
+  }
+  @media (max-width: 960px) {
+    .overview-sec,
+    .cat-section {
+      scroll-margin-top: 16px;
+    }
+    .nav-link-search {
+      margin-bottom: 0;
+    }
+  }
+  @media (max-width: 600px) {
+    .search-bar-row {
+      gap: 6px;
+    }
+    .search-box {
+      height: 35px;
+      padding: 0 6px 0 9px;
+    }
+    .search-input {
+      font-size: 12.5px;
+    }
+    .search-count {
+      height: 35px;
+      padding: 0 9px;
+      font-size: 11.5px;
+    }
+  }
+
 </style>
 </head>
 <body id="top">
@@ -996,6 +1232,7 @@
 <aside aria-label="产品分类导航" class="sidebar">
 <div class="brand">分类导航</div>
 <nav class="side-nav">
+<a class="nav-link nav-link-search" href="#search-bar" id="side-search-link"><span class="nav-search-label"><svg class="nav-search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><line x1="20" y1="20" x2="16.2" y2="16.2"></line></svg>搜索</span></a>
 <a class="nav-link nav-link-top" href="#overview"><span>总览与统计</span></a>
 <div class="nav-sep"></div>
 <div aria-label="按产品阶段筛选" class="side-lc-group" role="group">
@@ -1040,6 +1277,17 @@
 </div>
 </header>
 <div aria-label="分类置顶快捷导航" class="cat-sticky-bar">
+<div class="search-bar-row" id="search-bar" role="search" aria-label="全文实时搜索">
+<div class="search-box">
+<svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<circle cx="11" cy="11" r="7"></circle>
+<line x1="20" y1="20" x2="16.2" y2="16.2"></line>
+</svg>
+<input type="search" id="search-input" class="search-input" placeholder="搜索中英文标题、摘要、品牌、来源或日期…" autocomplete="off" spellcheck="false" aria-label="搜索中英文标题、摘要、品牌、来源或日期"/>
+<button type="button" id="search-clear" class="search-clear is-hidden" aria-label="清空搜索">× 清空</button>
+</div>
+<span class="search-count" id="search-count" aria-live="polite">共 633 篇</span>
+</div>
 <div aria-label="按产品阶段快速筛选" class="top-lc-row" role="group">
 <button class="lc-btn top-lc-btn is-active" data-filter="all" data-kind="all" type="button">
 <span class="top-lc-name">全部资讯</span>
@@ -1180,6 +1428,19 @@
 </div></div></details>
 
 </section>
+<div class="search-empty is-hidden" id="search-empty" role="status" aria-live="polite">
+<svg class="search-empty-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<circle cx="11" cy="11" r="7"></circle>
+<line x1="20" y1="20" x2="16.2" y2="16.2"></line>
+<line x1="8.5" y1="11" x2="13.5" y2="11"></line>
+</svg>
+<h3 class="search-empty-title">未找到匹配的内容</h3>
+<p class="search-empty-desc" id="search-empty-desc">尝试更换关键词，或清空搜索词与筛选条件。</p>
+<div class="search-empty-actions">
+<button type="button" class="search-empty-btn" id="empty-clear-btn">清空搜索</button>
+<button type="button" class="search-empty-btn search-empty-btn-secondary is-hidden" id="empty-reset-filter-btn">重置筛选为全部</button>
+</div>
+</div>
 <section class="cat-section" id="cat-phone">
 <div class="cat-header">
 <div>
@@ -8382,18 +8643,74 @@
 (function () {
   try {
     var currentFilter = "all";
+    var currentQuery = "";
     var currentActiveId = "overview";
+
     var buttons = Array.prototype.slice.call(document.querySelectorAll(".lc-btn[data-filter]"));
     var sections = Array.prototype.slice.call(document.querySelectorAll("section.cat-section"));
     var stickyBar = document.querySelector(".cat-sticky-bar");
     var activeCatNameEl = document.getElementById("active-cat-name");
 
+    var searchInput = document.getElementById("search-input");
+    var searchClear = document.getElementById("search-clear");
+    var searchCount = document.getElementById("search-count");
+    var searchEmpty = document.getElementById("search-empty");
+    var searchEmptyDesc = document.getElementById("search-empty-desc");
+    var emptyClearBtn = document.getElementById("empty-clear-btn");
+    var emptyResetFilterBtn = document.getElementById("empty-reset-filter-btn");
+    var sideSearchLink = document.getElementById("side-search-link");
+
+    // Precompute lowercase searchable text for every item once (fast O(N) filtering)
+    var sectionIndex = sections.map(function (sec) {
+      var h2 = sec.querySelector("h2");
+      var catName = h2 ? h2.textContent.trim() : "";
+
+      function indexItems(selector, isFeat) {
+        return Array.prototype.slice.call(sec.querySelectorAll(selector)).map(function (el) {
+          var titleEl = el.querySelector(isFeat ? ".feat-title" : ".row-title");
+          var enEl = el.querySelector(isFeat ? ".feat-en" : ".row-en");
+          var sumEl = isFeat ? el.querySelector(".feat-sum") : null;
+          var siteEl = el.querySelector(".site-pill");
+          var dateEl = el.querySelector(".meta-date");
+
+          var parts = [
+            titleEl ? titleEl.textContent : "",
+            enEl ? enEl.textContent : "",
+            sumEl ? sumEl.textContent : "",
+            siteEl ? siteEl.textContent : "",
+            dateEl ? dateEl.textContent : "",
+            catName
+          ];
+          return {
+            el: el,
+            lc: el.getAttribute("data-lifecycle") || "other",
+            hasImg: Boolean(el.querySelector("img")),
+            text: parts.join(" ").replace(/\s+/g, " ").toLowerCase()
+          };
+        });
+      }
+
+      return {
+        sec: sec,
+        id: sec.getAttribute("id"),
+        catName: catName,
+        feats: indexItems(".feat-card", true),
+        rows: indexItems(".row-item", false),
+        featList: sec.querySelector(".feat-list"),
+        subDiv: sec.querySelector(".sub-divider"),
+        rowList: sec.querySelector(".row-list"),
+        badge: sec.querySelector(".cat-badge"),
+        sideLink: document.querySelector('.sidebar a.nav-link[href="#' + sec.getAttribute("id") + '"]'),
+        tileLink: document.querySelector('.cat-sticky-bar a.cat-tile[href="#' + sec.getAttribute("id") + '"]')
+      };
+    });
+
     function getCatLabel(secId) {
       if (secId === "overview") return "总览与统计";
-      var sec = document.getElementById(secId);
-      if (!sec) return "总览与统计";
-      var h2 = sec.querySelector("h2");
-      return h2 ? h2.textContent.trim() : secId;
+      for (var i = 0; i < sectionIndex.length; i++) {
+        if (sectionIndex[i].id === secId) return sectionIndex[i].catName || secId;
+      }
+      return "总览与统计";
     }
 
     function setActiveCategory(secId) {
@@ -8402,6 +8719,7 @@
 
       var sideLinks = Array.prototype.slice.call(document.querySelectorAll(".sidebar a.nav-link[href^='#']"));
       sideLinks.forEach(function (a) {
+        if (a.id === "side-search-link") return;
         a.classList.toggle("is-current", a.getAttribute("href") === "#" + secId);
       });
 
@@ -8417,10 +8735,15 @@
 
     function updateScrollSpy() {
       var barH = stickyBar ? stickyBar.getBoundingClientRect().height : 0;
-      var triggerY = Math.max(120, barH + 56);
+      var triggerY = Math.max(140, barH + 56);
       var visibleSections = sections.filter(function (sec) {
         return !sec.classList.contains("is-hidden");
       });
+
+      if (visibleSections.length === 0) {
+        setActiveCategory("overview");
+        return;
+      }
 
       var chosen = "overview";
       for (var i = 0; i < visibleSections.length; i++) {
@@ -8450,8 +8773,29 @@
       }
     }
 
-    function applyFilter(nextFilter) {
-      currentFilter = nextFilter || "all";
+    function parseTokens(q) {
+      var trimmed = (q || "").trim().toLowerCase();
+      if (!trimmed) return [];
+      return trimmed.split(/\s+/).filter(Boolean);
+    }
+
+    function matchesTokens(text, tokens) {
+      for (var i = 0; i < tokens.length; i++) {
+        if (text.indexOf(tokens[i]) === -1) return false;
+      }
+      return true;
+    }
+
+    function applyState(nextFilter, nextQuery) {
+      if (typeof nextFilter === "string") currentFilter = nextFilter || "all";
+      if (typeof nextQuery === "string") currentQuery = nextQuery;
+
+      var tokens = parseTokens(currentQuery);
+      var hasQuery = tokens.length > 0;
+
+      if (searchClear) {
+        searchClear.classList.toggle("is-hidden", currentQuery.length === 0);
+      }
 
       buttons.forEach(function (btn) {
         var active = btn.getAttribute("data-filter") === currentFilter;
@@ -8459,94 +8803,206 @@
         btn.setAttribute("aria-pressed", active ? "true" : "false");
       });
 
-      sections.forEach(function (sec) {
-        var secId = sec.getAttribute("id");
-        var featCards = Array.prototype.slice.call(sec.querySelectorAll(".feat-card"));
-        var rowItems = Array.prototype.slice.call(sec.querySelectorAll(".row-item"));
+      var lcCounts = { all: 0, new: 0, old: 0, other: 0 };
+      var totalVisibleAll = 0;
 
+      sectionIndex.forEach(function (entry) {
         var visFeat = 0;
         var visRow = 0;
         var visImg = 0;
 
-        featCards.forEach(function (card) {
-          var match = currentFilter === "all" || card.getAttribute("data-lifecycle") === currentFilter;
-          card.classList.toggle("is-hidden", !match);
-          if (match) {
+        entry.feats.forEach(function (item) {
+          var qMatch = !hasQuery || matchesTokens(item.text, tokens);
+          if (qMatch) {
+            lcCounts.all++;
+            if (lcCounts[item.lc] !== undefined) lcCounts[item.lc]++;
+          }
+          var show = qMatch && (currentFilter === "all" || item.lc === currentFilter);
+          item.el.classList.toggle("is-hidden", !show);
+          if (show) {
             visFeat++;
-            if (card.querySelector("img")) visImg++;
+            if (item.hasImg) visImg++;
           }
         });
 
-        rowItems.forEach(function (row) {
-          var match = currentFilter === "all" || row.getAttribute("data-lifecycle") === currentFilter;
-          row.classList.toggle("is-hidden", !match);
-          if (match) {
+        entry.rows.forEach(function (item) {
+          var qMatch = !hasQuery || matchesTokens(item.text, tokens);
+          if (qMatch) {
+            lcCounts.all++;
+            if (lcCounts[item.lc] !== undefined) lcCounts[item.lc]++;
+          }
+          var show = qMatch && (currentFilter === "all" || item.lc === currentFilter);
+          item.el.classList.toggle("is-hidden", !show);
+          if (show) {
             visRow++;
-            if (row.querySelector("img")) visImg++;
+            if (item.hasImg) visImg++;
           }
         });
 
         var totalVis = visFeat + visRow;
-        sec.classList.toggle("is-hidden", totalVis === 0);
+        totalVisibleAll += totalVis;
+        entry.sec.classList.toggle("is-hidden", totalVis === 0);
 
-        var featList = sec.querySelector(".feat-list");
-        if (featList) featList.classList.toggle("is-hidden", visFeat === 0);
-
-        var subDiv = sec.querySelector(".sub-divider");
-        if (subDiv) {
-          subDiv.classList.toggle("is-hidden", visRow === 0 || visFeat === 0);
-          if (visRow > 0) subDiv.textContent = "归档条目 · " + visRow + " 篇";
+        if (entry.featList) entry.featList.classList.toggle("is-hidden", visFeat === 0);
+        if (entry.subDiv) {
+          entry.subDiv.classList.toggle("is-hidden", visRow === 0 || visFeat === 0);
+          if (visRow > 0) entry.subDiv.textContent = "归档条目 · " + visRow + " 篇";
         }
+        if (entry.rowList) entry.rowList.classList.toggle("is-hidden", visRow === 0);
 
-        var rowList = sec.querySelector(".row-list");
-        if (rowList) rowList.classList.toggle("is-hidden", visRow === 0);
-
-        var badge = sec.querySelector(".cat-badge");
-        if (badge) {
+        if (entry.badge) {
           var parts = [totalVis + " 篇"];
           if (visFeat > 0) parts.push(visFeat + " 篇详稿");
           parts.push(visImg + " 张实图");
-          badge.textContent = parts.join(" · ");
+          entry.badge.textContent = parts.join(" · ");
         }
 
-        var sideLink = document.querySelector('.sidebar a.nav-link[href="#' + secId + '"]');
-        if (sideLink) {
-          sideLink.classList.toggle("is-empty", totalVis === 0);
-          var cntEl = sideLink.querySelector(".nav-count");
+        if (entry.sideLink) {
+          entry.sideLink.classList.toggle("is-empty", totalVis === 0);
+          var cntEl = entry.sideLink.querySelector(".nav-count");
           if (cntEl) cntEl.textContent = String(totalVis);
         }
 
-        var tileLink = document.querySelector('.cat-sticky-bar a.cat-tile[href="#' + secId + '"]');
-        if (tileLink) {
-          tileLink.classList.toggle("is-empty", totalVis === 0);
-          var numEl = tileLink.querySelector(".cat-tile-num");
+        if (entry.tileLink) {
+          entry.tileLink.classList.toggle("is-empty", totalVis === 0);
+          var numEl = entry.tileLink.querySelector(".cat-tile-num");
           if (numEl) numEl.textContent = String(totalVis);
-          var metaEl = tileLink.querySelector(".cat-tile-meta");
+          var metaEl = entry.tileLink.querySelector(".cat-tile-meta");
           if (metaEl) {
             metaEl.textContent = visFeat > 0 ? (visFeat + " 篇详稿 · " + visImg + " 图") : (visImg + " 张实图");
           }
         }
       });
 
+      // Dynamically update lifecycle filter counts to reflect current search query
+      buttons.forEach(function (btn) {
+        var f = btn.getAttribute("data-filter");
+        var countSpan = btn.querySelector(".nav-count, .top-lc-num");
+        if (countSpan && lcCounts[f] !== undefined) {
+          countSpan.textContent = String(lcCounts[f]);
+        }
+      });
+
+      // Update live result count pill
+      if (searchCount) {
+        searchCount.classList.toggle("is-filtered", (hasQuery || currentFilter !== "all") && totalVisibleAll > 0);
+        searchCount.classList.toggle("is-zero", totalVisibleAll === 0);
+        if (hasQuery) {
+          searchCount.textContent = "匹配 " + totalVisibleAll + " 篇";
+        } else {
+          searchCount.textContent = "共 " + totalVisibleAll + " 篇";
+        }
+      }
+
+      // Toggle empty-state message
+      if (searchEmpty) {
+        searchEmpty.classList.toggle("is-hidden", totalVisibleAll > 0);
+        if (totalVisibleAll === 0) {
+          if (searchEmptyDesc) {
+            if (hasQuery && currentFilter !== "all") {
+              searchEmptyDesc.textContent = "当前关键词在所选产品阶段下没有匹配结果（全部分类共匹配 " + lcCounts.all + " 篇）。";
+            } else if (hasQuery) {
+              searchEmptyDesc.textContent = "未找到包含“" + currentQuery.trim() + "”的资讯，可尝试更换关键词或空格分隔多词组合。";
+            } else {
+              searchEmptyDesc.textContent = "当前筛选条件下暂无可显示的资讯。";
+            }
+          }
+          if (emptyClearBtn) emptyClearBtn.classList.toggle("is-hidden", !hasQuery && currentQuery.length === 0);
+          if (emptyResetFilterBtn) emptyResetFilterBtn.classList.toggle("is-hidden", currentFilter === "all");
+        }
+      }
+
       updateScrollSpy();
     }
 
+    function clearSearch(focusBack) {
+      if (searchInput) {
+        searchInput.value = "";
+        if (focusBack) searchInput.focus({ preventScroll: true });
+      }
+      applyState(currentFilter, "");
+    }
+
+    // Lifecycle button listeners
     buttons.forEach(function (btn) {
       btn.addEventListener("click", function () {
         var f = btn.getAttribute("data-filter");
         if (f !== "all" && f === currentFilter) {
-          applyFilter("all");
+          applyState("all", currentQuery);
         } else {
-          applyFilter(f);
+          applyState(f, currentQuery);
         }
       });
     });
+
+    // Real-time search listeners
+    if (searchInput) {
+      searchInput.addEventListener("input", function () {
+        applyState(currentFilter, searchInput.value);
+      });
+      searchInput.addEventListener("keydown", function (e) {
+        if (e.key === "Escape") {
+          if (searchInput.value.length > 0) {
+            e.preventDefault();
+            clearSearch(true);
+          } else {
+            searchInput.blur();
+          }
+        }
+      });
+    }
+
+    if (searchClear) {
+      searchClear.addEventListener("click", function () {
+        clearSearch(true);
+      });
+    }
+
+    if (emptyClearBtn) {
+      emptyClearBtn.addEventListener("click", function () {
+        clearSearch(true);
+      });
+    }
+
+    if (emptyResetFilterBtn) {
+      emptyResetFilterBtn.addEventListener("click", function () {
+        applyState("all", currentQuery);
+      });
+    }
+
+    // Global Escape clears active search even if focus moved
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && currentQuery.length > 0 && document.activeElement !== searchInput) {
+        clearSearch(false);
+      }
+    });
+
+    // Sidebar quick search shortcut: smooth scroll & focus
+    if (sideSearchLink && searchInput) {
+      sideSearchLink.addEventListener("click", function (e) {
+        e.preventDefault();
+        var bar = stickyBar || searchInput;
+        var rect = bar.getBoundingClientRect();
+        var targetTop = Math.max(0, window.scrollY + rect.top - 12);
+        if (Math.abs(window.scrollY - targetTop) > 40) {
+          window.scrollTo({ top: targetTop, behavior: "smooth" });
+          window.setTimeout(function () {
+            searchInput.focus({ preventScroll: true });
+            searchInput.select();
+          }, 260);
+        } else {
+          searchInput.focus({ preventScroll: true });
+          searchInput.select();
+        }
+      });
+    }
 
     // Immediately highlight category on click
     var navTargets = Array.prototype.slice.call(
       document.querySelectorAll(".sidebar a.nav-link[href^='#'], .cat-sticky-bar a.cat-tile[href^='#']")
     );
     navTargets.forEach(function (a) {
+      if (a.id === "side-search-link") return;
       a.addEventListener("click", function () {
         var href = a.getAttribute("href");
         if (href && href.length > 1) {
@@ -8558,7 +9014,7 @@
     window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("resize", onScroll, { passive: true });
 
-    applyFilter("all");
+    applyState("all", "");
     setActiveCategory("overview");
   } catch (e) {
     // Progressive enhancement: leave all content visible if anything fails

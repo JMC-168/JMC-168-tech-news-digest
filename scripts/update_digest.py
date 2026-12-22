@@ -1,0 +1,703 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""
+每两天科技资讯 HTML 汇总自动更新脚本（GitHub Actions 版）
+------------------------------------------------------
+- 抓取策略：RSS 优先 + data/cache.json 增量合并 + 优雅兜底
+  1. Notebookcheck : https://www.notebookcheck.net/News.152.100.html (RSS 2.0, ~500 条 / ~7.66 天)
+  2. PhoneArena    : https://www.phonearena.com/feed (RSS 2.0, ~50 条 / ~3.78 天)
+  3. Android Headlines: https://www.androidheadlines.com/feed (RSS 2.0, ~35 条 / ~1.13 天，含 content:encoded)
+  4. Tech Advisor  : https://www.techadvisor.com/news/tablets (HTML 列表兜底；若遇 403/拦截优雅跳过并保留缓存)
+- 零 Key 可用；若设置环境变量 GEMINI_API_KEY，仅对新增且无中文标题的文章调用 Gemini API 批量翻译。
+- 从 template.html 渲染生成根目录 index.html，并同步更新 data/cache.json 与 data/version.txt。
+"""
+
+from __future__ import annotations
+
+import argparse
+import email.utils
+import html
+import json
+import os
+import re
+import sys
+import xml.etree.ElementTree as ET
+from collections import Counter, defaultdict
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+from typing import Any
+
+import requests
+from bs4 import BeautifulSoup
+
+BASE_DIR = Path(__file__).resolve().parent.parent
+TEMPLATE_PATH = BASE_DIR / "template.html"
+CACHE_PATH = BASE_DIR / "data" / "cache.json"
+VERSION_PATH = BASE_DIR / "data" / "version.txt"
+DEFAULT_OUTPUT = BASE_DIR / "index.html"
+
+USER_AGENT = (
+    "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
+    "(KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36"
+)
+
+RSS_SOURCES = [
+    ("Notebookcheck", "https://www.notebookcheck.net/News.152.100.html"),
+    ("PhoneArena", "https://www.phonearena.com/feed"),
+    ("Android Headlines", "https://www.androidheadlines.com/feed"),
+]
+TECH_ADVISOR_URL = "https://www.techadvisor.com/news/tablets"
+
+CAT_ORDER = [
+    ("cat-phone", "手机", "Smartphones & Mobile"),
+    ("cat-wearable", "手表与穿戴", "Wearables & Smartwatches"),
+    ("cat-tablet", "平板与阅读器", "Tablets & E-Readers"),
+    ("cat-audio", "音频与耳机", "Audio & Headphones"),
+    ("cat-pc", "笔记本与 PC 硬件", "Laptops & PC Hardware"),
+    ("cat-gaming", "游戏与主机", "Gaming & Consoles"),
+    ("cat-ai-soft", "AI、系统与软件", "AI, OS & Software"),
+    ("cat-deals-carrier", "促销与运营商", "Deals & Carriers"),
+    ("cat-home-mobility", "电视、影像与智能硬件", "TV, Imaging & Smart Hardware"),
+    ("cat-other", "其他科技资讯", "Other Tech News"),
+]
+CAT_NAME_MAP = {cid: cname for cid, cname, _ in CAT_ORDER}
+
+SITE_CLASS_MAP = {
+    "PhoneArena": "site-pa",
+    "Notebookcheck": "site-nc",
+    "Android Headlines": "site-ah",
+    "Tech Advisor": "site-ta",
+}
+
+LC_META = {
+    "new": ("lc-upcoming", "新品 / 即将发布"),
+    "old": ("lc-existing", "老产品 / 现有产品"),
+    "other": ("lc-other", "非硬件 / 其他"),
+}
+
+SOURCES_ORDER = ["PhoneArena", "Notebookcheck", "Android Headlines", "Tech Advisor"]
+
+
+def norm_url(url: str) -> str:
+    return (url or "").strip().lower().rstrip("/")
+
+
+def clean_text(raw: str, max_len: int = 240) -> str:
+    if not raw:
+        return ""
+    txt = BeautifulSoup(html.unescape(raw), "html.parser").get_text(" ", strip=True)
+    txt = re.sub(r"\s+", " ", txt).strip()
+    if max_len and len(txt) > max_len:
+        txt = txt[: max_len - 1].rstrip() + "…"
+    return txt
+
+
+def parse_pubdate(raw: str) -> tuple[str, str, bool]:
+    """返回 (YYYY-MM-DD, display_date, is_cet_boundary)."""
+    if not raw:
+        today = datetime.now(timezone(timedelta(hours=-8))).strftime("%Y-%m-%d")
+        return today, today, False
+    try:
+        dt = email.utils.parsedate_to_datetime(raw.strip())
+        if dt.tzinfo is None:
+            dt = dt.replace(tzinfo=timezone.utc)
+        is_cet = dt.utcoffset() == timedelta(hours=1)
+        d_str = dt.strftime("%Y-%m-%d")
+        disp = f"{d_str} CET" if is_cet else d_str
+        return d_str, disp, is_cet
+    except Exception:
+        m = re.search(r"(\d{4}-\d{2}-\d{2})", raw)
+        d_str = m.group(1) if m else datetime.now().strftime("%Y-%m-%d")
+        return d_str, d_str, False
+
+
+def classify_category(title_en: str, summary: str = "", source: str = "") -> str:
+    text = f"{title_en} {summary}".lower()
+    if source == "Tech Advisor" and re.search(r"\b(tablet|ipad|tab|kindle|e-?reader)\b", text):
+        return "cat-tablet"
+    # 汽车/电动车明确归入其他科技资讯
+    if re.search(r"\b(ev|electric vehicle|tesla|byd|bmw|mercedes|audi|ford|rivian|car|suv|scooter|e-bike)\b", text):
+        return "cat-other"
+    if re.search(r"\b(deal|deals|discount|save \$|off at|sale|bundle|humble bundle|coupon|promo|carrier|t-mobile|verizon|at&t|mint mobile|plan)\b", text):
+        return "cat-deals-carrier"
+    if re.search(r"\b(game|gaming|gta|playstation|ps5|xbox|nintendo|switch|steam|epic games|free game|handheld|rpg|dlc)\b", text):
+        return "cat-gaming"
+    if re.search(r"\b(watch|garmin|fitbit|casio|g-shock|smartwatch|band|ring|wearable|whoop|amazfit|suunto)\b", text):
+        return "cat-wearable"
+    if re.search(r"\b(tablet|ipad|galaxy tab|kindle|kobo|boox|e-?reader|remarkable)\b", text):
+        return "cat-tablet"
+    if re.search(r"\b(earbud|headphone|airpods|buds|speaker|soundbar|anc|audio|wh-1000|wf-1000)\b", text):
+        return "cat-audio"
+    if re.search(r"\b(laptop|notebook|macbook|thinkpad|dell|lenovo|hp |asus|acer|ryzen|intel|nvidia|rtx|gpu|cpu|ssd|ram|monitor|mini pc|pc |desktop|keyboard|mouse)\b", text):
+        return "cat-pc"
+    if re.search(r"\b(tv|oled tv|projector|camera|drone|vacuum|robovac|robot|smart home|echo|router|nas|power station|anker|bluetti|ecoflow|3d printer)\b", text):
+        return "cat-home-mobility"
+    if re.search(r"\b(ios|android \d+|one ui|windows|macos|linux|chrome|safari|ai |gemini|chatgpt|openai|claude|llm|app |software|browser|security|breach|settlement|lawsuit|patent|privacy)\b", text):
+        return "cat-ai-soft"
+    if re.search(r"\b(phone|smartphone|iphone|galaxy|pixel|oneplus|xiaomi|redmi|oppo|vivo|motorola|razr|fold|flip|nothing phone|honor|realme|snapdragon|exynos|dimensity|pixel \d+)\b", text):
+        return "cat-phone"
+    return "cat-other"
+
+
+def classify_lifecycle(title_en: str, summary: str = "") -> str:
+    text = f"{title_en} {summary}".lower()
+    # 优先级 1：更新/促销/降价/拆解/召回/安全预警 -> old
+    if re.search(r"\b(update|firmware|patch|rollout|deal|discount|sale|off|price drop|save \$|coupon|bundle|teardown|recall|vulnerability|bug fix|security flaw)\b", text):
+        return "old"
+    # 优先级 2：爆料/泄露/现身/认证/预售/即将发布/新款升级 -> new
+    if re.search(r"\b(leak|leaked|rumor|rumour|renders|hands-on|unboxing|teaser|teases|upcoming|set to launch|confirmed|launch|announces|announced|unveils|unveiled|certification|fcc|geekbench|customs|first look|preview|next-gen|to feature|reportedly|spotted)\b", text):
+        return "new"
+    # 优先级 3：非硬件、运营商、AI/软件、游戏、诉讼等 -> other
+    if re.search(r"\b(lawsuit|settlement|patent|court|judge|attorney|ftc|fcc|ai |chatgpt|gemini|openai|app |game|gta|epic games|steam|dlc|trailer|netflix|movie|show|carrier|outage|privacy|breach|hack)\b", text):
+        return "other"
+    # 优先级 4：其余归为老产品/现有产品
+    return "old"
+
+
+def extract_first_img(html_fragment: str) -> str:
+    if not html_fragment:
+        return ""
+    soup = BeautifulSoup(html_fragment, "html.parser")
+    img = soup.find("img")
+    if img and img.get("src", "").startswith("http"):
+        return img["src"].strip()
+    return ""
+
+
+def fetch_rss(source_name: str, url: str, timeout: int = 25) -> tuple[list[dict[str, Any]], str | None]:
+    headers = {"User-Agent": USER_AGENT, "Accept": "application/rss+xml, application/xml, text/xml;q=0.9, */*;q=0.8"}
+    try:
+        resp = requests.get(url, headers=headers, timeout=timeout)
+        if resp.status_code != 200:
+            return [], f"HTTP {resp.status_code}"
+        root = ET.fromstring(resp.content)
+    except Exception as exc:
+        return [], str(exc)
+
+    ns = {
+        "content": "http://purl.org/rss/1.0/modules/content/",
+        "media": "http://search.yahoo.com/mrss/",
+    }
+    items_out: list[dict[str, Any]] = []
+    for item in root.findall(".//item"):
+        title_en = clean_text(item.findtext("title") or "", max_len=300)
+        link = (item.findtext("link") or "").strip()
+        if not title_en or not link.startswith("http"):
+            continue
+        pub_raw = item.findtext("pubDate") or ""
+        date_iso, date_disp, _ = parse_pubdate(pub_raw)
+        desc_raw = item.findtext("description") or ""
+        content_encoded = item.findtext("content:encoded", default="", namespaces=ns) or ""
+
+        # 提取缩略图：enclosure > media:content > content:encoded <img> > description <img>
+        img_url = ""
+        enc = item.find("enclosure")
+        if enc is not None and enc.get("url", "").startswith("http"):
+            etype = (enc.get("type") or "").lower()
+            if not etype or etype.startswith("image/"):
+                img_url = enc.get("url").strip()
+        if not img_url:
+            mc = item.find("media:content", ns)
+            if mc is not None and mc.get("url", "").startswith("http"):
+                img_url = mc.get("url").strip()
+        if not img_url:
+            mt = item.find("media:thumbnail", ns)
+            if mt is not None and mt.get("url", "").startswith("http"):
+                img_url = mt.get("url").strip()
+        if not img_url:
+            img_url = extract_first_img(content_encoded) or extract_first_img(desc_raw)
+
+        # 提取导语摘要
+        raw_sum = content_encoded if (source_name == "Android Headlines" and content_encoded) else desc_raw
+        summary = clean_text(raw_sum, max_len=200)
+        cat_id = classify_category(title_en, summary, source=source_name)
+        lc = classify_lifecycle(title_en, summary)
+
+        items_out.append({
+            "url": link,
+            "norm_url": norm_url(link),
+            "title_zh": "",
+            "title_en": title_en,
+            "summary": summary,
+            "date": date_iso,
+            "date_display": date_disp,
+            "region": "美国",
+            "source": source_name,
+            "category": cat_id,
+            "category_name": CAT_NAME_MAP[cat_id],
+            "lifecycle": lc,
+            "is_featured": False,
+            "img": img_url,
+        })
+    return items_out, None
+
+
+def fetch_tech_advisor(timeout: int = 25) -> tuple[list[dict[str, Any]], str | None]:
+    headers = {"User-Agent": USER_AGENT, "Accept": "text/html,application/xhtml+xml"}
+    try:
+        resp = requests.get(TECH_ADVISOR_URL, headers=headers, timeout=timeout)
+        if resp.status_code != 200:
+            return [], f"HTTP {resp.status_code}"
+        soup = BeautifulSoup(resp.text, "html.parser")
+    except Exception as exc:
+        return [], str(exc)
+
+    items_out: list[dict[str, Any]] = []
+    seen = set()
+    for card in soup.select("article, .card, .item"):
+        a = card.select_one("h2 a[href], h3 a[href], a[href*='/article/'], a[href*='/news/']")
+        if not a:
+            continue
+        href = a.get("href", "").strip()
+        if href.startswith("/"):
+            href = "https://www.techadvisor.com" + href
+        if not href.startswith("http") or href.rstrip("/") == TECH_ADVISOR_URL.rstrip("/"):
+            continue
+        nurl = norm_url(href)
+        if nurl in seen:
+            continue
+        seen.add(nurl)
+        title_en = clean_text(a.get_text(" ", strip=True), max_len=300)
+        if len(title_en) < 12:
+            continue
+        img = card.select_one("img")
+        img_url = ""
+        if img:
+            cand = img.get("data-src") or img.get("src") or ""
+            if cand.startswith("http"):
+                img_url = cand.strip()
+        time_el = card.select_one("time[datetime]")
+        date_iso, date_disp, _ = parse_pubdate(time_el.get("datetime", "") if time_el else "")
+        desc_el = card.select_one("p, .excerpt")
+        summary = clean_text(desc_el.get_text(" ", strip=True) if desc_el else "", max_len=200)
+        cat_id = classify_category(title_en, summary, source="Tech Advisor")
+        lc = classify_lifecycle(title_en, summary)
+        items_out.append({
+            "url": href,
+            "norm_url": nurl,
+            "title_zh": "",
+            "title_en": title_en,
+            "summary": summary,
+            "date": date_iso,
+            "date_display": date_disp,
+            "region": "美国",
+            "source": "Tech Advisor",
+            "category": cat_id,
+            "category_name": CAT_NAME_MAP[cat_id],
+            "lifecycle": lc,
+            "is_featured": False,
+            "img": img_url,
+        })
+    return items_out, None
+
+
+def translate_with_gemini(new_items: list[dict[str, Any]], api_key: str) -> int:
+    """使用 Gemini REST API 批量翻译新增文章的中文标题（失败时优雅降级）。"""
+    if not new_items or not api_key:
+        return 0
+    translated = 0
+    endpoint = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key={api_key}"
+    batch_size = 25
+    for start in range(0, len(new_items), batch_size):
+        batch = new_items[start : start + batch_size]
+        lines = [f"{i}. {it['title_en']}" for i, it in enumerate(batch, 1)]
+        prompt = (
+            "请把以下科技新闻英文标题翻译成简洁自然的简体中文标题，"
+            "保留品牌和型号原文（如 iPhone 18、Galaxy S27 Ultra、Razr Flex 27），"
+            "只返回 JSON 数组，每项格式为 {\"i\": 序号, \"zh\": \"中文标题\"}，不要输出多余文字：\n\n"
+            + "\n".join(lines)
+        )
+        try:
+            resp = requests.post(
+                endpoint,
+                json={"contents": [{"parts": [{"text": prompt}]}]},
+                timeout=45,
+            )
+            if resp.status_code != 200:
+                print(f"[WARN] Gemini API HTTP {resp.status_code}, skipping translation batch.")
+                continue
+            text = (
+                resp.json()
+                .get("candidates", [{}])[0]
+                .get("content", {})
+                .get("parts", [{}])[0]
+                .get("text", "")
+            )
+            m = re.search(r"\[.*\]", text, re.S)
+            if not m:
+                continue
+            arr = json.loads(m.group(0))
+            for obj in arr:
+                idx = int(obj.get("i", 0)) - 1
+                zh = (obj.get("zh") or "").strip()
+                if 0 <= idx < len(batch) and zh:
+                    batch[idx]["title_zh"] = zh
+                    translated += 1
+        except Exception as exc:
+            print(f"[WARN] Gemini translation batch failed: {exc}")
+    return translated
+
+
+def esc(s: str) -> str:
+    return html.escape(s or "", quote=True)
+
+
+def build_dup_lookup(items: list[dict[str, Any]], clusters: list[dict[str, Any]]) -> tuple[dict[str, dict[str, Any]], list[dict[str, Any]]]:
+    by_url = {it["norm_url"]: it for it in items}
+    active_clusters = []
+    dup_by_url: dict[str, dict[str, Any]] = {}
+    for c_idx, c in enumerate(clusters):
+        c_urls = [norm_url(u) for u in c.get("urls", [])]
+        matched = [by_url[u] for u in c_urls if u in by_url]
+        if len(matched) < 2:
+            continue
+        matched.sort(key=lambda x: x.get("date", ""), reverse=True)
+        sources = sorted({x["source"] for x in matched if x.get("source")})
+        cross = len(sources) > 1
+        active_clusters.append({
+            "title": c.get("title", "热点事件"),
+            "urls": [x["url"] for x in matched],
+        })
+        panel_id = f"dup-panel-{c_idx}"
+        for it in matched:
+            others = [x for x in matched if x["norm_url"] != it["norm_url"]]
+            dup_by_url[it["norm_url"]] = {
+                "panel_id": f"{panel_id}-{abs(hash(it['norm_url'])) % 100000}",
+                "count": len(matched),
+                "cross": cross,
+                "title": c.get("title", "热点事件"),
+                "others": others,
+            }
+    return dup_by_url, active_clusters
+
+
+def render_dup_html(dup: dict[str, Any] | None) -> tuple[str, str, str]:
+    if not dup:
+        return "", "", ""
+    cls = "dup-badge dup-cross" if dup["cross"] else "dup-badge dup-same"
+    label = f"同款 ×{dup['count']}"
+    kind = "跨站点事件" if dup["cross"] else "同站连续报道"
+    attrs = f' data-dup-count="{dup["count"]}" data-dup-label="{esc(label)}"'
+    btn = (
+        f'<button aria-expanded="false" class="{cls}" data-dup-target="{esc(dup["panel_id"])}" '
+        f'title="事件：{esc(dup["title"])}" type="button">{esc(label)}</button>'
+    )
+    li_parts = []
+    for o in dup["others"]:
+        scls = SITE_CLASS_MAP.get(o["source"], "site-nc")
+        t_disp = o["title_zh"] or o["title_en"]
+        li_parts.append(
+            f'<li><span class="site-pill {scls} dup-site">{esc(o["source"])}</span>'
+            f'<span class="dup-date">{esc(o["date"])}</span>'
+            f'<a class="dup-link" href="{esc(o["url"])}" rel="noopener noreferrer" target="_blank">{esc(t_disp)}</a></li>'
+        )
+    panel = (
+        f'<div class="dup-panel is-hidden" id="{esc(dup["panel_id"])}">'
+        f'<div class="dup-panel-title">事件：{esc(dup["title"])}（共 {dup["count"]} 篇，{kind}）：</div>'
+        f'<ul class="dup-list">{"".join(li_parts)}</ul></div>'
+    )
+    return attrs, btn, panel
+
+
+def render_feat_card(it: dict[str, Any], dup: dict[str, Any] | None) -> str:
+    lc_cls, lc_lbl = LC_META.get(it["lifecycle"], LC_META["other"])
+    s_cls = SITE_CLASS_MAP.get(it["source"], "site-nc")
+    t_zh = it["title_zh"] or it["title_en"]
+    t_en = it["title_en"]
+    attrs, dup_btn, dup_panel = render_dup_html(dup)
+    media = (
+        f'<div class="feat-media"><img alt="{esc(t_zh)}" class="feat-img" loading="lazy" '
+        f'referrerpolicy="no-referrer" src="{esc(it["img"])}"/></div>'
+        if it.get("img")
+        else '<div class="feat-media feat-media-empty"><div class="img-placeholder">暂无配图</div></div>'
+    )
+    sum_html = f'<p class="feat-sum">{esc(it["summary"])}</p>' if it.get("summary") else ""
+    en_html = f'<div class="feat-en">{esc(t_en)}</div>' if t_en and t_en != t_zh else ""
+    return (
+        f'<article class="feat-card" data-date="{esc(it["date"])}" data-fav-key="{esc(it["norm_url"])}" '
+        f'data-lifecycle="{esc(it["lifecycle"])}" data-region="{esc(it["region"])}" data-source="{esc(it["source"])}"{attrs}>'
+        f'{media}<div class="feat-body"><div class="meta-row">'
+        f'<span class="pill-featured">详稿</span><span class="lc-pill {lc_cls}">{esc(lc_lbl)}</span>'
+        f'<span class="site-pill {s_cls}">{esc(it["source"])}</span>'
+        f'<span class="meta-date">{esc(it.get("date_display") or it["date"])}</span>'
+        f'<button aria-pressed="false" class="fav-btn" data-fav-key="{esc(it["norm_url"])}" '
+        f'title="收藏/取消收藏（保存在当前浏览器）" type="button">☆ 收藏</button>{dup_btn}</div>'
+        f'<h3 class="feat-title"><a class="feat-title-link" href="{esc(it["url"])}" rel="noopener noreferrer" target="_blank">{esc(t_zh)}</a></h3>'
+        f'{en_html}{sum_html}'
+        f'<div class="feat-foot"><a class="read-more" href="{esc(it["url"])}" rel="noopener noreferrer" target="_blank">原文 ↗</a></div>'
+        f'{dup_panel}</div></article>'
+    )
+
+
+def render_row_item(it: dict[str, Any], dup: dict[str, Any] | None) -> str:
+    lc_cls, lc_lbl = LC_META.get(it["lifecycle"], LC_META["other"])
+    s_cls = SITE_CLASS_MAP.get(it["source"], "site-nc")
+    t_zh = it["title_zh"] or it["title_en"]
+    t_en = it["title_en"]
+    attrs, dup_btn, dup_panel = render_dup_html(dup)
+    thumb = (
+        f'<img alt="{esc(t_zh)}" class="row-thumb" loading="lazy" referrerpolicy="no-referrer" src="{esc(it["img"])}"/>'
+        if it.get("img")
+        else '<span class="row-thumb row-thumb-empty">无图</span>'
+    )
+    en_html = f'<div class="row-en">{esc(t_en)}</div>' if t_en and t_en != t_zh else ""
+    return (
+        f'<li class="row-item" data-date="{esc(it["date"])}" data-fav-key="{esc(it["norm_url"])}" '
+        f'data-lifecycle="{esc(it["lifecycle"])}" data-region="{esc(it["region"])}" data-source="{esc(it["source"])}"{attrs}>'
+        f'{thumb}<div class="row-main"><a class="row-title" href="{esc(it["url"])}" rel="noopener noreferrer" target="_blank">{esc(t_zh)}</a>'
+        f'{en_html}</div><div class="row-meta"><span class="lc-pill {lc_cls}">{esc(lc_lbl)}</span>'
+        f'<span class="site-pill {s_cls}">{esc(it["source"])}</span>'
+        f'<span class="meta-date">{esc(it.get("date_display") or it["date"])}</span>'
+        f'<button aria-pressed="false" class="fav-btn" data-fav-key="{esc(it["norm_url"])}" '
+        f'title="收藏/取消收藏（保存在当前浏览器）" type="button">☆ 收藏</button>{dup_btn}</div>{dup_panel}</li>'
+    )
+
+
+def render_html(items: list[dict[str, Any]], clusters: list[dict[str, Any]], version: int, output_path: Path) -> None:
+    tpl = TEMPLATE_PATH.read_text(encoding="utf-8")
+    items_sorted = sorted(items, key=lambda x: (x.get("date", ""), 1 if x.get("is_featured") else 0), reverse=True)
+
+    total = len(items_sorted)
+    feat_count = sum(1 for x in items_sorted if x.get("is_featured"))
+    arch_count = total - feat_count
+    img_count = sum(1 for x in items_sorted if x.get("img"))
+    img_pct = (img_count / total * 100) if total else 0.0
+
+    src_counts = Counter(x["source"] for x in items_sorted)
+    date_counts = Counter(x["date"] for x in items_sorted if x.get("date"))
+    cat_counts = Counter(x["category"] for x in items_sorted)
+
+    dates_sorted = sorted(date_counts.keys())
+    min_d = dates_sorted[0] if dates_sorted else datetime.now().strftime("%Y-%m-%d")
+    max_d = dates_sorted[-1] if dates_sorted else min_d
+    non_cet_dates = [d for d in dates_sorted if not any(x["date"] == d and "CET" in x.get("date_display", "") for x in items_sorted)]
+    main_max = non_cet_dates[-1] if non_cet_dates else max_d
+    has_cet = max_d != main_max
+
+    short_range = f"{min_d} 至 {main_max[5:]}"
+    kicker = f"{min_d} 至 {main_max}" + (f" · 含 {max_d[5:]} CET 边界" if has_cet else "")
+    src_summary = " · ".join(f"{s} {src_counts.get(s, 0)} 篇" for s in SOURCES_ORDER if src_counts.get(s, 0) > 0)
+    hero_sub = (
+        f"共 {total} 篇（{src_summary}） · {len(CAT_ORDER)} 大产品/主题类目 · "
+        f'<span class="nowrap-phrase">实图 {img_count} 张（{img_pct:.1f}%）</span>'
+    )
+
+    # Fold stats table
+    by_date_src: dict[str, Counter[str]] = defaultdict(Counter)
+    for x in items_sorted:
+        by_date_src[x["date"]][x["source"]] += 1
+    rows_stats = []
+    for d in sorted(by_date_src.keys(), reverse=True):
+        c = by_date_src[d]
+        d_total = sum(c.values())
+        rows_stats.append(
+            f"<tr><td>{esc(d)}</td><td>{c.get('PhoneArena', 0)}</td><td>{c.get('Notebookcheck', 0)}</td>"
+            f"<td>{c.get('Android Headlines', 0)}</td><td>{c.get('Tech Advisor', 0)}</td><td><b>{d_total}</b></td></tr>"
+        )
+    fold_stats_body = (
+        '<table class="mini-table"><tr><th>日期</th><th>PhoneArena</th><th>Notebookcheck</th>'
+        f'<th>Android Headlines</th><th>Tech Advisor</th><th>合计</th></tr>{"".join(rows_stats)}</table>'
+    )
+
+    # Sidebar date buttons
+    date_btns = [
+        f'<button aria-pressed="true" class="date-btn side-date-btn is-active" data-date-filter="all" type="button">'
+        f'<span>全部时间</span><span class="nav-count">{total}</span></button>'
+    ]
+    for d in sorted(date_counts.keys(), reverse=True):
+        lbl = f"{d} CET" if (has_cet and d == max_d) else d
+        date_btns.append(
+            f'<button aria-pressed="false" class="date-btn side-date-btn" data-date-filter="{esc(d)}" type="button">'
+            f'<span>{esc(lbl)}</span><span class="nav-count">{date_counts[d]}</span></button>'
+        )
+    side_date_list = "".join(date_btns)
+
+    # Sidebar region/source tree (all 4 sites under 美国)
+    src_btns = []
+    for s in SOURCES_ORDER:
+        sc = src_counts.get(s, 0)
+        if sc == 0:
+            continue
+        src_btns.append(
+            f'<button aria-pressed="false" class="geo-btn side-geo-btn side-source-btn" '
+            f'data-region-filter="美国" data-source-filter="{esc(s)}" type="button">'
+            f'<span>{esc(s)}</span><span class="nav-count">{sc}</span></button>'
+        )
+    side_region_list = (
+        f'<button aria-pressed="true" class="geo-btn side-geo-btn is-active" data-region-filter="all" data-source-filter="all" type="button">'
+        f'<span>全部地区 / 网站</span><span class="nav-count">{total}</span></button>'
+        f'<div class="geo-tree">'
+        f'<button aria-pressed="false" class="geo-btn side-geo-btn side-region-btn" data-region-filter="美国" data-source-filter="all" type="button">'
+        f'<span>美国</span><span class="nav-count">{total}</span></button>'
+        f'<div class="geo-children">{"".join(src_btns)}</div></div>'
+    )
+
+    # Sidebar category nav links
+    side_cat_list = "".join(
+        f'<a class="nav-link" href="#{cid}"><span>{esc(cname)}</span><span class="nav-count">{cat_counts.get(cid, 0)}</span></a>'
+        for cid, cname, _ in CAT_ORDER
+    )
+
+    # Dup lookup & clusters
+    dup_by_url, active_clusters = build_dup_lookup(items_sorted, clusters)
+
+    # Category sections HTML
+    cat_sections = []
+    for cid, cname, cen in CAT_ORDER:
+        c_items = [x for x in items_sorted if x["category"] == cid]
+        feats = [x for x in c_items if x.get("is_featured")]
+        archs = [x for x in c_items if not x.get("is_featured")]
+        c_imgs = sum(1 for x in c_items if x.get("img"))
+        feat_html = f'<div class="feat-grid">{"".join(render_feat_card(x, dup_by_url.get(x["norm_url"])) for x in feats)}</div>' if feats else ""
+        arch_html = f'<ul class="row-list">{"".join(render_row_item(x, dup_by_url.get(x["norm_url"])) for x in archs)}</ul>' if archs else ""
+        cat_sections.append(
+            f'<section class="cat-section" id="{cid}">'
+            f'<div class="cat-head"><div class="cat-title-wrap"><h2>{esc(cname)}</h2><span class="cat-en">{esc(cen)}</span></div>'
+            f'<div class="cat-meta">{len(c_items)} 篇 · {len(feats)} 篇详稿 · {c_imgs} 张实图</div></div>'
+            f'{feat_html}{arch_html}</section>'
+        )
+
+    ver_label = f"当前版本：V{version}"
+    footer_text = (
+        f"PhoneArena · Notebookcheck · Android Headlines · Tech Advisor · "
+        f"{min_d} 至 {main_max}" + (f"（含 {max_d[5:]} CET 边界）" if has_cet else "")
+        + f' · 极简分类图文版（离线纯静态 HTML） · <span class="nowrap-phrase" id="footer-version-tag">{ver_label}</span>'
+    )
+
+    replacements = {
+        "__DATE_RANGE_SHORT__": short_range,
+        "__HERO_KICKER__": kicker,
+        "__HERO_SUB__": hero_sub,
+        "__KPI_TOTAL__": str(total),
+        "__KPI_FEAT__": str(feat_count),
+        "__KPI_ARCH__": str(arch_count),
+        "__KPI_IMG__": str(img_count),
+        "__KPI_CATS__": str(len(CAT_ORDER)),
+        "__HOT_CLUSTER_COUNT__": str(len(active_clusters)),
+        "__HOME_VERSION_TAG__": ver_label,
+        "__FOOTER_TEXT__": footer_text,
+        "__FOLD_STATS_BODY__": fold_stats_body,
+        "__SIDE_DATE_LIST__": side_date_list,
+        "__SIDE_REGION_LIST__": side_region_list,
+        "__SIDE_CAT_LIST__": side_cat_list,
+        "__CAT_SECTIONS_HTML__": "\n".join(cat_sections),
+        "__SEMANTIC_CLUSTERS_JSON__": json.dumps(active_clusters, ensure_ascii=False),
+    }
+
+    out = tpl
+    for k, v in replacements.items():
+        out = out.replace(k, v)
+    out = re.sub(r"^<!DOCTYPE html>\s*<html", "<!DOCTYPE html>\n<html", out, flags=re.I)
+
+    output_path.write_text(out, encoding="utf-8")
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description="Update tech news digest HTML via RSS + incremental cache.")
+    parser.add_argument("--dry-run", action="store_true", help="跳过外网抓取，仅用 data/cache.json 渲染验证")
+    parser.add_argument("--force-bump", action="store_true", help="即使没有新增文章也强制将版本号 +1")
+    parser.add_argument("--output", default=str(DEFAULT_OUTPUT), help="输出 HTML 文件路径（默认根目录 index.html）")
+    args = parser.parse_args()
+
+    if not CACHE_PATH.exists():
+        print(f"[ERROR] Missing cache file: {CACHE_PATH}", file=sys.stderr)
+        return 1
+    if not TEMPLATE_PATH.exists():
+        print(f"[ERROR] Missing template file: {TEMPLATE_PATH}", file=sys.stderr)
+        return 1
+
+    cache = json.loads(CACHE_PATH.read_text(encoding="utf-8"))
+    cached_items: list[dict[str, Any]] = cache.get("items", [])
+    clusters: list[dict[str, Any]] = cache.get("clusters", [])
+    version = int(VERSION_PATH.read_text(encoding="utf-8").strip()) if VERSION_PATH.exists() else 15
+
+    by_url = {norm_url(it.get("norm_url") or it.get("url", "")): it for it in cached_items if it.get("url")}
+    new_items: list[dict[str, Any]] = []
+    warnings: list[str] = []
+
+    if not args.dry_run:
+        # 1. RSS sources
+        for sname, surl in RSS_SOURCES:
+            fetched, err = fetch_rss(sname, surl)
+            if err:
+                warnings.append(f"{sname} RSS 抓取受阻（{err}），已保留缓存。")
+                print(f"[WARN] {sname}: {err}")
+                continue
+            added = 0
+            for it in fetched:
+                nu = it["norm_url"]
+                if nu in by_url:
+                    # 补齐缓存中可能缺失的配图或摘要
+                    if not by_url[nu].get("img") and it.get("img"):
+                        by_url[nu]["img"] = it["img"]
+                    if not by_url[nu].get("summary") and it.get("summary"):
+                        by_url[nu]["summary"] = it["summary"]
+                    continue
+                by_url[nu] = it
+                new_items.append(it)
+                added += 1
+            print(f"[OK] {sname} RSS: fetched={len(fetched)}, new={added}")
+
+        # 2. Tech Advisor HTML fallback
+        ta_items, ta_err = fetch_tech_advisor()
+        if ta_err:
+            warnings.append(f"Tech Advisor 板块页受阻（{ta_err}），已保留缓存。")
+            print(f"[WARN] Tech Advisor: {ta_err}")
+        else:
+            added = 0
+            for it in ta_items:
+                nu = it["norm_url"]
+                if nu in by_url:
+                    continue
+                by_url[nu] = it
+                new_items.append(it)
+                added += 1
+            print(f"[OK] Tech Advisor HTML: fetched={len(ta_items)}, new={added}")
+
+        # 3. 裁切到近 7 天窗口（宽容 1 天 CET 边界，避免丢最新欧洲日期）
+        all_dates = sorted(x["date"] for x in by_url.values() if x.get("date"))
+        if all_dates:
+            latest_dt = datetime.strptime(all_dates[-1], "%Y-%m-%d")
+            cutoff_str = (latest_dt - timedelta(days=7)).strftime("%Y-%m-%d")
+            kept = {k: v for k, v in by_url.items() if (v.get("date") or "") >= cutoff_str}
+            dropped = len(by_url) - len(kept)
+            by_url = kept
+            if dropped:
+                print(f"[INFO] Pruned {dropped} items older than {cutoff_str}")
+
+        # 4. 可选：Gemini API 批量翻译新增文章中文标题
+        api_key = os.environ.get("GEMINI_API_KEY", "").strip()
+        need_trans = [x for x in new_items if not x.get("title_zh") and x["norm_url"] in by_url]
+        if api_key and need_trans:
+            t_cnt = translate_with_gemini(need_trans, api_key)
+            print(f"[OK] Gemini translated {t_cnt}/{len(need_trans)} new titles")
+        elif need_trans:
+            print(f"[INFO] GEMINI_API_KEY not set; {len(need_trans)} new items kept with English titles + rule classification")
+
+        # 5. 版本号自动递增
+        if new_items or args.force_bump:
+            version += 1
+            VERSION_PATH.write_text(f"{version}\n", encoding="utf-8")
+
+        # 保存更新后的缓存
+        cache["last_updated"] = datetime.now(timezone(timedelta(hours=-8))).isoformat(timespec="seconds")
+        cache["last_status"] = (
+            f"新增 {len(new_items)} 篇；警告：{'; '.join(warnings) if warnings else '无'}"
+        )
+        cache["items"] = sorted(by_url.values(), key=lambda x: x.get("date", ""), reverse=True)
+        CACHE_PATH.write_text(json.dumps(cache, ensure_ascii=False, indent=2), encoding="utf-8")
+    else:
+        print(f"[DRY-RUN] Skipping network fetch. Using {len(by_url)} cached items, version V{version}.")
+
+    items_final = list(by_url.values())
+    missing_img = sum(1 for x in items_final if not x.get("img"))
+    out_path = Path(args.output)
+    render_html(items_final, clusters, version, out_path)
+    print(f"[DONE] Rendered {out_path} ({out_path.stat().st_size} bytes) | items={len(items_final)} | missing_img={missing_img} | version=V{version}")
+    if warnings:
+        print("[WARNINGS] " + " | ".join(warnings))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

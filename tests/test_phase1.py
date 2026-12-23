@@ -8,6 +8,7 @@ from contextlib import redirect_stdout
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from unittest.mock import Mock, patch
+from bs4 import BeautifulSoup
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 import article_analysis as analysis
@@ -263,6 +264,29 @@ class ClassificationTests(unittest.TestCase):
         self.assertNotIn("<script>", rendered)
         self.assertIn("&lt;script&gt;", rendered)
         self.assertNotIn(" open", rendered)
+
+    def test_stage_badge_is_not_masked_by_provisional_flag(self):
+        for stage, label in self.config["stage_labels"].items():
+            for provisional in (True, False):
+                with self.subTest(stage=stage, provisional=provisional):
+                    item = article()
+                    analysis.migrate_legacy(item)
+                    item.update(product_stage=stage, provisional=provisional)
+                    rendered = BeautifulSoup(digest.render_evidence(item), "html.parser")
+                    badge = rendered.select_one(".ev-summary .ev-stage")
+                    self.assertEqual(badge.get_text(strip=True), label)
+                    self.assertIn("ev-stage-" + stage, badge["class"])
+                    self.assertIsNone(rendered.select_one(".ev-prov"))
+                    self.assertEqual(digest.evidence_data(item)["provisional"], provisional)
+
+    def test_missing_or_invalid_stage_never_infers_release_from_old_lifecycle(self):
+        for stage in (None, "", "invalid-stage", ["upcoming"]):
+            with self.subTest(stage=stage):
+                item = article()
+                item.update(lifecycle="new", product_stage=stage)
+                rendered = BeautifulSoup(digest.render_evidence(item), "html.parser")
+                self.assertEqual(rendered.select_one(".ev-summary .ev-stage").get_text(strip=True), "尚待确认")
+                self.assertEqual(item["product_stage"], stage)
 
 
 class PipelineTests(unittest.TestCase):

@@ -1,4 +1,5 @@
 """Offline acceptance checks for placeholders, V19 controls and inline JavaScript."""
+import json
 import re
 import subprocess
 import sys
@@ -12,11 +13,15 @@ def validate(path):
     text = Path(path).read_text(encoding="utf-8")
     assert not re.search(r"__[A-Z][A-Z0-9_]*__|\{\{[A-Z_]+\}\}", text), "Unresolved placeholder"
     soup = BeautifulSoup(text, "html.parser")
+    labels = json.loads((Path(__file__).resolve().parents[1] / "data/analysis_config.json").read_text(encoding="utf-8"))["stage_labels"]
     items = soup.select("section.cat-section:not(#history-favs-section) .feat-card, section.cat-section:not(#history-favs-section) .row-item")
     assert items, "Empty article page"
     assert len(soup.select("details.ev-fold")) == len(items), "Missing article evidence"
     for fold in soup.select("details.ev-fold"):
         assert not fold.has_attr("open"), "Evidence must default to collapsed"
+        badge = fold.select_one(".ev-summary .ev-stage")
+        assert badge and badge.get_text(strip=True) in labels.values(), "Missing product stage badge"
+        assert not fold.select_one(".ev-prov"), "Obsolete provisional badge"
         quotes = fold.select(".ev-quote")
         assert len(quotes) <= 2 and all(len(quote.get_text()) <= 180 for quote in quotes), "Evidence limit exceeded"
     for selector in ("#mobile-filter-btn", "#mobile-filter-badge", "#fold-evidence", "#fold-product-stage", ".hb-ev-strip", "#home-version-tag", "#home-updated-tag"):

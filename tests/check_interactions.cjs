@@ -21,7 +21,9 @@ async function main() {
   const click = (el) => {assert.ok(el,'Missing clickable control');el.dispatchEvent(new Event('click',{bubbles:true,cancelable:true}));};
   const articles = [...document.querySelectorAll('section.cat-section:not(#history-favs-section) [data-lifecycle]')];
   assert.ok(articles.length);
-  assert.equal(document.querySelectorAll('#overview > .fold-panel').length,4);
+  assert.equal(document.querySelectorAll('#overview > .fold-panel').length,5);
+  assert.ok(document.getElementById('fold-evidence'));
+  assert.ok(document.getElementById('fold-product-stage'));
   click(document.getElementById('side-fav-filter'));
   assert.equal(document.querySelectorAll('.hist-fav-item').length,1,'Expired favorite must be pruned');
   assert.ok(document.querySelector('.hist-fav-item .ev-src-legacy_rule'),'Old snapshot must show legacy evidence');

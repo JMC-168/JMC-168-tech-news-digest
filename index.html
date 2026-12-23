@@ -3131,35 +3131,36 @@ section, .cat-section, .overview, .fold-panel, #overview, #search-empty {
   margin-top: 2px;
 }
 
-#fold-evidence .ev-legend-list {
+.ev-help-panel .ev-legend-list {
   padding: 14px 16px 16px;
   gap: 16px;
   font-size: 13px;
   line-height: 1.7;
   color: #475569;
 }
-#fold-evidence .ev-legend-list p { margin: 0; }
-#fold-evidence .ev-legend-section { display: grid; gap: 8px; min-width: 0; }
-#fold-evidence .ev-legend-section h3 { margin: 0; font-size: 13px; color: #0f172a; }
-#fold-evidence .ev-legend-intro {
+.ev-help-panel .ev-legend-list p { margin: 0; }
+.ev-help-panel .ev-legend-section { display: grid; gap: 8px; min-width: 0; }
+.ev-help-panel .ev-legend-section h3 { margin: 0; font-size: 13px; color: #0f172a; }
+.ev-help-panel .ev-legend-intro {
   padding: 10px 12px;
   border: 1px solid #e2e8f0;
   border-radius: 8px;
   background: #f8fafc;
 }
-#fold-evidence .ev-legend-list ul {
+.ev-help-panel .ev-legend-list ul {
   display: grid;
   gap: 6px;
   margin: 0;
   padding-left: 20px;
 }
-#fold-evidence .ev-legend-list li { display: list-item; font-size: inherit; line-height: inherit; }
-#fold-evidence .ev-legend-table-wrap { overflow-x: auto; }
-#fold-evidence .ev-legend-table { min-width: 470px; margin: 0; }
-#fold-evidence .ev-legend-table td { vertical-align: top; }
-#fold-evidence .ev-legend-table td:first-child { width: 180px; }
-#fold-evidence .ev-legend-table .ev-pill { display: inline-block; margin: 2px 2px 2px 0; }
-#fold-evidence .ev-legend-note { font-size: 12px; color: #64748b; }
+.ev-help-panel .ev-legend-list li { display: list-item; font-size: inherit; line-height: inherit; }
+.ev-help-panel .ev-legend-table-wrap { overflow-x: auto; }
+.ev-help-panel .ev-legend-table { min-width: 470px; margin: 0; }
+.ev-help-panel .ev-legend-table td { vertical-align: top; }
+.ev-help-panel .ev-legend-table td:first-child { width: 180px; }
+.ev-help-panel .ev-stage-table td:first-child { width: 100px; }
+.ev-help-panel .ev-legend-table .ev-pill { display: inline-block; margin: 2px 2px 2px 0; }
+.ev-help-panel .ev-legend-note { font-size: 12px; color: #64748b; }
 
 </style>
 </head>
@@ -3267,24 +3268,44 @@ section, .cat-section, .overview, .fold-panel, #overview, #search-empty {
 </ul>
 </div>
 </details>
-<details class="fold-panel" id="fold-evidence">
-<summary class="fold-summary"><span class="fold-title">查看判断来源与“待复核”说明</span><span class="fold-hint">点击展开</span></summary>
+<details class="fold-panel ev-help-panel" id="fold-evidence">
+<summary class="fold-summary"><span class="fold-title">查看文章采集来源说明</span><span class="fold-hint">点击展开</span></summary>
 <div class="fold-body ev-legend-list">
-<div class="ev-legend-intro">
-<p><strong>先看来源，再看是否需要复核。</strong>绿色、蓝色或灰色标签说明“程序用了哪些资料”；黄色<span class="ev-pill ev-prov">待复核</span>说明“当前资料是否足以明确产品阶段”。两类标签可以同时出现。</p>
-<p><span class="ev-pill ev-src-article_html">正文判断</span> + <span class="ev-pill ev-prov">待复核</span> 表示：<strong>已取得文章正文，但产品主体、发布阶段或直接支持证据仍有不确定之处。</strong>抓到正文后，程序还需要判断文章主要在讲哪款产品、属于爆料还是发布、是否已经上市。</p>
-</div>
 <section class="ev-legend-section" aria-label="判断来源标签说明">
-<h3>一、来源标签：分析时读到了什么？</h3>
+<h3>四种采集来源：程序分析时读到了什么？</h3>
+<p>来源标签说明程序使用的资料范围。产品处于哪个发布阶段，以及是否需要复核，请看下方独立的“产品阶段与复核状态说明”。</p>
 <p>RSS 是网站提供给程序的文章更新清单，通常包含标题、链接、时间和摘要，部分网站也提供全文。各站提供的内容长度不同。</p>
-<p><span class="ev-pill ev-src-article_html">正文判断</span> 已打开原文页面并提取出可用正文，再进行规则分析。当前主要用于 Notebookcheck；正文能够取得，也可能缺少首次发布时间或清晰的主体信息。</p>
-<p><span class="ev-pill ev-src-rss_fulltext">RSS 全文</span> 直接分析网站订阅源中的较完整内容：Tech Advisor 的完整摘要，或 Android Headlines 的全文字段。实际完整程度由来源决定，也可能出现待复核。</p>
-<p><span class="ev-pill ev-src-rss_summary">摘要判断</span> 根据 RSS 提供的简介判断，信息通常少于原文。当前固定标记待复核；PhoneArena 采用此方式，其他来源缺少更完整内容时也会降级到摘要。</p>
-<p><span class="ev-pill ev-src-title">标题判断</span> 当前只有标题可用于分析，缺少正文或摘要支持，固定标记待复核。</p>
-<p><span class="ev-pill ev-src-legacy_rule">旧规则</span> 这条历史记录尚未补做本阶段分析，先保留原有分类并标记待复核。它可能仍在文章窗口或本机历史收藏中。</p>
+<p><span class="ev-pill ev-src-article_html">正文判断</span> 已打开原文页面并提取出可用正文，再用于分析。当前用于 Notebookcheck。</p>
+<p><span class="ev-pill ev-src-rss_fulltext">RSS 全文</span> 直接使用网站订阅源中的较完整内容：Tech Advisor 的完整摘要，或 Android Headlines 的全文字段。实际完整程度由来源决定。</p>
+<p><span class="ev-pill ev-src-rss_summary">摘要判断</span> 使用 RSS 提供的文章简介，信息通常少于原文。PhoneArena 采用此方式，其他来源缺少更完整内容时也会降级到摘要。</p>
+<p><span class="ev-pill ev-src-title">标题判断</span> 当前只有标题可用于分析，未取得可用的正文或摘要。</p>
+</section>
+</div></details>
+<details class="fold-panel ev-help-panel" id="fold-product-stage">
+<summary class="fold-summary"><span class="fold-title">查看产品阶段与复核状态说明</span><span class="fold-hint">点击展开</span></summary>
+<div class="fold-body ev-legend-list">
+<section class="ev-legend-section" aria-label="产品发布与上市阶段说明">
+<h3>一、产品阶段：主要报道的产品处于什么发布或上市状态？</h3>
+<p>产品阶段描述文章中主要产品的状态。<strong>文章今天发布，也可能在讲已经上市很久的产品。</strong></p>
+<div class="ev-legend-table-wrap"><table class="mini-table ev-legend-table ev-stage-table">
+<thead><tr><th scope="col">产品阶段</th><th scope="col">含义</th><th scope="col">例子</th></tr></thead>
+<tbody>
+<tr><td><strong>即将发布</strong></td><td>命中爆料、传闻或预告等线索，初步判断为尚未正式发布。传闻本身仍可能存在不确定性。</td><td>某款尚未发布的折叠屏手机规格曝光。</td></tr>
+<tr><td><strong>刚刚发布</strong></td><td>主要报道新品正式发布或首次开售事件。</td><td>某品牌正式推出新款平板。</td></tr>
+<tr><td><strong>现有产品</strong></td><td>产品已经发布，文章主要报道后续动态。</td><td>已有手机降价、推送固件更新，或进入其他市场。</td></tr>
+<tr><td><strong>尚待确认</strong></td><td>可用线索不足，暂时无法明确产品处于哪个阶段。</td><td>只有上手评测，没有清晰的发布或上市线索。</td></tr>
+</tbody></table></div>
+<p>“即将发布”和“刚刚发布”对应新品方向，“现有产品”对应已有产品；部分“尚待确认”的记录会先保留原有新老分类，并提示复核。</p>
+<p class="ev-legend-note">当前“刚刚发布”按文章中的发布或首销事件识别，尚未设置“上市后多少天仍算新品”的统一期限。</p>
+<p><strong>事件类型</strong>进一步说明文章主要讲什么：爆料、预告、发布、地区上市、评测、促销、软件或固件更新，以及其他事件。</p>
 </section>
 <section class="ev-legend-section" aria-label="待复核触发条件">
-<h3>二、为什么读到了正文，仍会显示“待复核”？</h3>
+<h3>二、判断状态：旧规则与“待复核”分别表示什么？</h3>
+<p><span class="ev-pill ev-src-legacy_rule">旧规则</span> 这条历史记录尚未补做本阶段分析，先保留原有分类并标记待复核。它可能仍在文章窗口或本机历史收藏中。</p>
+<p><span class="ev-pill ev-prov">待复核</span> 当前资料还不足以让规则明确确认产品阶段。这个提示可以与任何采集来源标签同时出现。</p>
+<div class="ev-legend-intro">
+<p><span class="ev-pill ev-src-article_html">正文判断</span> + <span class="ev-pill ev-prov">待复核</span> 表示：<strong>已取得文章正文，但产品主体、发布阶段或直接支持证据仍有不确定之处。</strong>抓到正文后，程序还需要判断文章主要在讲哪款产品、属于爆料还是发布、是否已经上市。</p>
+</div>
 <p>当前使用可配置的关键词与句子匹配规则。出现以下任一情况，都可能保留黄色标签：</p>
 <ul>
 <li><strong>只有较少资料：</strong>使用摘要、标题或旧规则，固定待复核。</li>

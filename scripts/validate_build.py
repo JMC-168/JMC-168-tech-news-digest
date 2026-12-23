@@ -19,10 +19,11 @@ def validate(path):
         assert not fold.has_attr("open"), "Evidence must default to collapsed"
         quotes = fold.select(".ev-quote")
         assert len(quotes) <= 2 and all(len(quote.get_text()) <= 180 for quote in quotes), "Evidence limit exceeded"
-    for selector in ("#mobile-filter-btn", "#mobile-filter-badge", "#fold-evidence", ".hb-ev-strip", "#home-version-tag", "#home-updated-tag"):
+    for selector in ("#mobile-filter-btn", "#mobile-filter-badge", "#fold-evidence", "#fold-product-stage", ".hb-ev-strip", "#home-version-tag", "#home-updated-tag"):
         assert soup.select_one(selector), f"Missing V19/V2 control: {selector}"
-    assert len(soup.select("#overview > details.fold-panel")) == 4
+    assert len(soup.select("#overview > details.fold-panel")) == 5
     assert not soup.select_one("#fold-evidence").has_attr("open")
+    assert not soup.select_one("#fold-product-stage").has_attr("open")
     for marker in ("hot-cluster-fav-btn", "导出全部 CSV", "bottom: 24px", "aspect-ratio: 16 / 10", "is-expanded"):
         assert marker in text, f"Missing preserved V19 behavior: {marker}"
     scripts = soup.find_all("script", src=False)

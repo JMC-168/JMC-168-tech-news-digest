@@ -3131,6 +3131,37 @@ section, .cat-section, .overview, .fold-panel, #overview, #search-empty {
   margin-top: 2px;
 }
 
+.ev-help-panel .ev-legend-list {
+  padding: 14px 16px 16px;
+  gap: 16px;
+  font-size: 13px;
+  line-height: 1.7;
+  color: #475569;
+}
+.ev-help-panel .ev-legend-list p { margin: 0; }
+.ev-help-panel .ev-legend-section { display: grid; gap: 8px; min-width: 0; }
+.ev-help-panel .ev-legend-section h3 { margin: 0; font-size: 13px; color: #0f172a; }
+.ev-help-panel .ev-legend-intro {
+  padding: 10px 12px;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  background: #f8fafc;
+}
+.ev-help-panel .ev-legend-list ul {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding-left: 20px;
+}
+.ev-help-panel .ev-legend-list li { display: list-item; font-size: inherit; line-height: inherit; }
+.ev-help-panel .ev-legend-table-wrap { overflow-x: auto; }
+.ev-help-panel .ev-legend-table { min-width: 470px; margin: 0; }
+.ev-help-panel .ev-legend-table td { vertical-align: top; }
+.ev-help-panel .ev-legend-table td:first-child { width: 180px; }
+.ev-help-panel .ev-stage-table td:first-child { width: 100px; }
+.ev-help-panel .ev-legend-table .ev-pill { display: inline-block; margin: 2px 2px 2px 0; }
+.ev-help-panel .ev-legend-note { font-size: 12px; color: #64748b; }
+
 </style>
 </head>
 <body id="top">
@@ -3237,16 +3268,72 @@ section, .cat-section, .overview, .fold-panel, #overview, #search-empty {
 </ul>
 </div>
 </details>
-<details class="fold-panel" id="fold-evidence">
-<summary class="fold-summary"><span class="fold-title">查看判断来源与“待复核”说明</span><span class="fold-hint">点击展开</span></summary>
+<details class="fold-panel ev-help-panel" id="fold-evidence">
+<summary class="fold-summary"><span class="fold-title">查看文章采集来源说明</span><span class="fold-hint">点击展开</span></summary>
 <div class="fold-body ev-legend-list">
-<p><span class="ev-pill ev-src-article_html">正文判断</span> 从文章 HTML 提取正文后进行规则判断；不保存冗余全文。</p>
-<p><span class="ev-pill ev-src-rss_fulltext">RSS 全文</span> 使用 Tech Advisor 的完整 RSS 摘要或 Android Headlines 的 content:encoded；是否完整取决于来源。</p>
-<p><span class="ev-pill ev-src-rss_summary">摘要判断</span> 使用 RSS 摘要；信息有限，标记待复核。</p>
-<p><span class="ev-pill ev-src-title">标题判断</span> 只有标题可用，标记待复核。</p>
-<p><span class="ev-pill ev-src-legacy_rule">旧规则</span> 尚未补分析的历史缓存沿用原有分类，标记待复核。</p>
-<p><span class="ev-pill ev-prov">待复核</span> 来源较弱、主体不清、阶段冲突或缺乏直接证据。它不代表抓取失败；403 等抓取状态单独保存，不隐藏文章。</p>
-<p>每篇最多两条 180 字符以内的原文短句。当前为可配置规则判断，不等同人工核实；收藏仍保存在本机 60 天。</p>
+<section class="ev-legend-section" aria-label="判断来源标签说明">
+<h3>四种采集来源：程序分析时读到了什么？</h3>
+<p>来源标签说明程序使用的资料范围。产品处于哪个发布阶段，以及是否需要复核，请看下方独立的“产品阶段与复核状态说明”。</p>
+<p>RSS 是网站提供给程序的文章更新清单，通常包含标题、链接、时间和摘要，部分网站也提供全文。各站提供的内容长度不同。</p>
+<p><span class="ev-pill ev-src-article_html">正文判断</span> 已打开原文页面并提取出可用正文，再用于分析。当前用于 Notebookcheck。</p>
+<p><span class="ev-pill ev-src-rss_fulltext">RSS 全文</span> 直接使用网站订阅源中的较完整内容：Tech Advisor 的完整摘要，或 Android Headlines 的全文字段。实际完整程度由来源决定。</p>
+<p><span class="ev-pill ev-src-rss_summary">摘要判断</span> 使用 RSS 提供的文章简介，信息通常少于原文。PhoneArena 采用此方式，其他来源缺少更完整内容时也会降级到摘要。</p>
+<p><span class="ev-pill ev-src-title">标题判断</span> 当前只有标题可用于分析，未取得可用的正文或摘要。</p>
+</section>
+</div></details>
+<details class="fold-panel ev-help-panel" id="fold-product-stage">
+<summary class="fold-summary"><span class="fold-title">查看产品阶段与复核状态说明</span><span class="fold-hint">点击展开</span></summary>
+<div class="fold-body ev-legend-list">
+<section class="ev-legend-section" aria-label="产品发布与上市阶段说明">
+<h3>一、产品阶段：主要报道的产品处于什么发布或上市状态？</h3>
+<p>产品阶段描述文章中主要产品的状态。<strong>文章今天发布，也可能在讲已经上市很久的产品。</strong></p>
+<div class="ev-legend-table-wrap"><table class="mini-table ev-legend-table ev-stage-table">
+<thead><tr><th scope="col">产品阶段</th><th scope="col">含义</th><th scope="col">例子</th></tr></thead>
+<tbody>
+<tr><td><strong>即将发布</strong></td><td>命中爆料、传闻或预告等线索，初步判断为尚未正式发布。传闻本身仍可能存在不确定性。</td><td>某款尚未发布的折叠屏手机规格曝光。</td></tr>
+<tr><td><strong>刚刚发布</strong></td><td>主要报道新品正式发布或首次开售事件。</td><td>某品牌正式推出新款平板。</td></tr>
+<tr><td><strong>现有产品</strong></td><td>产品已经发布，文章主要报道后续动态。</td><td>已有手机降价、推送固件更新，或进入其他市场。</td></tr>
+<tr><td><strong>尚待确认</strong></td><td>可用线索不足，暂时无法明确产品处于哪个阶段。</td><td>只有上手评测，没有清晰的发布或上市线索。</td></tr>
+</tbody></table></div>
+<p>“即将发布”和“刚刚发布”对应新品方向，“现有产品”对应已有产品；部分“尚待确认”的记录会先保留原有新老分类，并提示复核。</p>
+<p class="ev-legend-note">当前“刚刚发布”按文章中的发布或首销事件识别，尚未设置“上市后多少天仍算新品”的统一期限。</p>
+<p><strong>事件类型</strong>进一步说明文章主要讲什么：爆料、预告、发布、地区上市、评测、促销、软件或固件更新，以及其他事件。</p>
+</section>
+<section class="ev-legend-section" aria-label="待复核触发条件">
+<h3>二、判断状态：旧规则与“待复核”分别表示什么？</h3>
+<p><span class="ev-pill ev-src-legacy_rule">旧规则</span> 这条历史记录尚未补做本阶段分析，先保留原有分类并标记待复核。它可能仍在文章窗口或本机历史收藏中。</p>
+<p><span class="ev-pill ev-prov">待复核</span> 当前资料还不足以让规则明确确认产品阶段。这个提示可以与任何采集来源标签同时出现。</p>
+<div class="ev-legend-intro">
+<p><span class="ev-pill ev-src-article_html">正文判断</span> + <span class="ev-pill ev-prov">待复核</span> 表示：<strong>已取得文章正文，但产品主体、发布阶段或直接支持证据仍有不确定之处。</strong>抓到正文后，程序还需要判断文章主要在讲哪款产品、属于爆料还是发布、是否已经上市。</p>
+</div>
+<p>当前使用可配置的关键词与句子匹配规则。出现以下任一情况，都可能保留黄色标签：</p>
+<ul>
+<li><strong>只有较少资料：</strong>使用摘要、标题或旧规则，固定待复核。</li>
+<li><strong>找不到直接支持句：</strong>标题命中了“爆料”“发布”等事件，但正文里没有找到与同一产品相关、且支持该事件的句子。标题本身的重复内容不算额外支持。</li>
+<li><strong>产品阶段尚不明确：</strong>例如评测文章没有说明首次开售时间、无法确认发布线索对应的硬件主体，或文章主要讲软件与服务，硬件产品阶段暂记“尚待确认”。</li>
+<li><strong>内容偏短：</strong>即使来源标为正文或 RSS 全文，可用于分析的文字少于当前阈值 200 字符，也会待复核。</li>
+<li><strong>出现否定或冲突线索：</strong>标题或引用证据包含“will not”“has not”等否定表达；或者标题未明确命中事件、改用正文判断时，相关句子指向不同产品阶段。</li>
+</ul>
+<p class="ev-legend-note">规则对否定语句、多款产品对比和上下文的理解有限。例如“尚未正式发布”本来可能支持“即将发布”，当前也可能因否定表达而保守标记。请结合中文理由、原文短句及原文链接核实。</p>
+</section>
+<section class="ev-legend-section" aria-label="常见标签组合示例">
+<h3>三、常见组合怎么理解？</h3>
+<div class="ev-legend-table-wrap"><table class="mini-table ev-legend-table">
+<thead><tr><th scope="col">看到的标签</th><th scope="col">表示什么</th></tr></thead>
+<tbody>
+<tr><td><span class="ev-pill ev-src-article_html">正文判断</span> <span class="ev-pill ev-prov">待复核</span></td><td>正文已取得，但阶段证据还不充分。例如文章是新品上手评测，却没有提供首次发布时间。</td></tr>
+<tr><td><span class="ev-pill ev-src-rss_fulltext">RSS 全文</span> <span class="ev-pill ev-prov">待复核</span></td><td>订阅源提供了较完整内容，但仍可能缺少直接支持句、内容偏短或存在不确定线索。</td></tr>
+<tr><td><span class="ev-pill ev-src-rss_summary">摘要判断</span> <span class="ev-pill ev-prov">待复核</span></td><td>已根据摘要给出初步分类；即使摘要提到“新品发布”，当前仍保留待复核。</td></tr>
+<tr><td>新品 / 即将发布 + <span class="ev-pill ev-prov">待复核</span></td><td>程序有初步的新品或待发布判断，同时提醒你：证据强度仍有限。阶段分类和复核标记可以并存。</td></tr>
+<tr><td><span class="ev-pill ev-src-article_html">正文判断</span> 或 <span class="ev-pill ev-src-rss_fulltext">RSS 全文</span><br>未显示黄色标签</td><td>当前规则已找到相关支持句、阶段明确且未触发复核条件。这个结果仍属于自动规则判断，尚未经过逐篇人工核实。</td></tr>
+</tbody></table></div>
+</section>
+<section class="ev-legend-section" aria-label="查看依据与后续处理">
+<h3>四、看到“待复核”后，可以看什么？</h3>
+<p>展开文章底部的“判断依据”，依次查看<strong>产品阶段、事件类型、判断来源、中文理由和原文短句</strong>；需要确认产品首发或开售时间时，点击原文核对。每篇最多展示 2 条、每条 180 字符以内的短句，长句可能被截断。程序保留短证据，不将抓取全文另存到缓存中。</p>
+<p>“待复核”是阅读提示，文章会继续正常显示。抓取遇到 403 等状态时，程序会保留已有内容并按可用资料降级；抓取状态与分类结果分别保存。</p>
+<p>这项标记不会自动安排人工复核，也不保证每条文章都会重新抓全文。后续获得可用的新资料时才会补充分析；PhoneArena 固定采用摘要策略，仍会保留待复核。历史收藏保存在当前浏览器本机，保留 60 天。</p>
+</section>
 </div></details>
 <div class="home-version-wrap"><span class="home-version-tag" id="home-version-tag">__HOME_VERSION_TAG__</span> <span class="home-version-tag nowrap-phrase" id="home-updated-tag">最近更新：{{LAST_UPDATED_BJ}}（北京时间）</span></div>
 </section>

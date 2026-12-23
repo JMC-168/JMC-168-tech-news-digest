@@ -2710,6 +2710,318 @@ section, .cat-section, .overview, .fold-panel, #overview, #search-empty {
   overflow-wrap: break-word;
 }
 
+
+/* === V19 UI Optimizations === */
+/* Item #1: Readable title/summary sizing & de-emphasized expandable English original titles */
+.row-title {
+  font-size: 15.5px !important;
+  line-height: 1.44 !important;
+  font-weight: 600 !important;
+}
+.feat-title {
+  font-size: 17px !important;
+  line-height: 1.42 !important;
+}
+.feat-sum {
+  font-size: 14px !important;
+  line-height: 1.62 !important;
+  color: #334155 !important;
+}
+.row-en, .feat-en {
+  font-size: 11.5px !important;
+  color: #94a3b8 !important;
+  line-height: 1.4 !important;
+  margin-top: 3px !important;
+  display: -webkit-box;
+  -webkit-line-clamp: 1;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  cursor: pointer;
+  transition: color 0.15s ease;
+}
+.row-en:hover, .feat-en:hover {
+  color: #475569 !important;
+}
+.row-en.is-expanded, .feat-en.is-expanded {
+  display: block;
+  -webkit-line-clamp: unset;
+  color: #64748b !important;
+}
+
+/* Item #3: Home hierarchy — emphasize 最新动态 & 热点 Top 5, lighten ratios/KPIs */
+.stats-strip {
+  background: #f8fafc !important;
+  border-color: #eef2f6 !important;
+  box-shadow: none !important;
+  padding: 12px 18px !important;
+}
+.stat-num {
+  font-size: 18px !important;
+  font-weight: 600 !important;
+  color: #475569 !important;
+}
+.stat-label {
+  font-size: 11.5px !important;
+  color: #94a3b8 !important;
+}
+.hb-col-lc {
+  opacity: 0.92;
+}
+.hb-col-lc .hb-bar {
+  height: 5px !important;
+  background: #f1f5f9 !important;
+}
+.hb-col-lc .hb-fill-new { background: #93c5fd !important; }
+.hb-col-lc .hb-fill-old { background: #cbd5e1 !important; }
+.hb-col-lc .hb-fill-other { background: #e2e8f0 !important; }
+.hb-latest-row {
+  background: #eff6ff !important;
+  border: 1px solid #bfdbfe !important;
+  border-radius: 10px !important;
+  padding: 10px 12px !important;
+  margin-top: 10px !important;
+}
+.hb-latest-row .hb-stat-name {
+  color: #1e3a8a !important;
+  font-weight: 700 !important;
+}
+.hb-latest-val {
+  color: #1d4ed8 !important;
+  font-weight: 700 !important;
+}
+.hb-col-hot {
+  background: #ffffff;
+  border: 1px solid #dbeafe;
+  border-radius: 12px;
+  padding: 12px 14px;
+  box-shadow: 0 2px 10px rgba(37, 99, 235, 0.05);
+}
+.hb-col-hot .hb-subhead {
+  color: #0f172a !important;
+  font-weight: 700 !important;
+}
+.hb-topic-item {
+  border-color: #e2e8f0 !important;
+  padding: 9px 11px !important;
+}
+.hb-topic-title {
+  font-size: 13.5px !important;
+  font-weight: 700 !important;
+  color: #0f172a !important;
+}
+.hb-topic-num {
+  background: #eff6ff;
+  color: #1d4ed8;
+  font-weight: 700;
+  border-radius: 999px;
+  padding: 2px 8px;
+  font-size: 12px;
+}
+
+/* Item #4: Standardized thumbnail aspect ratios, spacing & fixed favorite button anchor */
+.feat-media {
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  border-radius: 10px;
+  background: #f1f5f9;
+  flex-shrink: 0;
+}
+.feat-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.row-thumb, .row-thumb-empty, .hist-placeholder {
+  width: 112px !important;
+  height: 70px !important;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  border-radius: 8px;
+  flex-shrink: 0;
+}
+.row-item {
+  gap: 14px !important;
+  padding: 13px 0 !important;
+}
+.row-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 6px 8px;
+  flex: 0 0 auto;
+  min-width: 168px;
+}
+.fav-btn {
+  flex-shrink: 0;
+  min-width: 78px;
+  text-align: center;
+  white-space: nowrap;
+}
+.feat-body .meta-row {
+  align-items: center;
+}
+.feat-body .meta-row .fav-btn {
+  margin-left: auto;
+}
+
+/* Item #5 & #8: Hot cluster emphasis, 2-line mobile wrap & cluster favorite button */
+.hot-cluster-summary {
+  align-items: center !important;
+  gap: 10px !important;
+}
+.hot-sum-main {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.hot-sum-title {
+  font-size: 15px !important;
+  font-weight: 700 !important;
+  color: #0f172a !important;
+  line-height: 1.4 !important;
+  display: block;
+}
+.hot-sum-sub {
+  display: block;
+  font-size: 12px !important;
+  color: #64748b !important;
+  margin-top: 3px !important;
+}
+.hot-sum-right {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+.hot-sum-count {
+  background: #eff6ff !important;
+  color: #1d4ed8 !important;
+  font-weight: 700 !important;
+  border-radius: 999px !important;
+  padding: 3px 9px !important;
+  font-size: 12px !important;
+  white-space: nowrap;
+}
+.hot-cluster-fav-btn {
+  appearance: none;
+  border: 1px solid #d1d5db;
+  background: #ffffff;
+  color: #475569;
+  border-radius: 999px;
+  padding: 3px 10px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+.hot-cluster-fav-btn:hover {
+  border-color: #f59e0b;
+  color: #b45309;
+  background: #fffbeb;
+}
+.hot-cluster-fav-btn.is-partial {
+  border-color: #fbbf24;
+  background: #fffbeb;
+  color: #b45309;
+}
+.hot-cluster-fav-btn.is-fav {
+  border-color: #f59e0b;
+  background: #fef3c7;
+  color: #92400e;
+}
+
+/* Item #6: Mobile pinned search + collapsible filter drawer */
+.side-top-bar {
+  display: block;
+}
+.mobile-filter-btn {
+  display: none;
+}
+@media (max-width: 960px) {
+  .side-top-bar {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+  }
+  .side-top-bar .side-search-box {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+  .mobile-filter-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    flex-shrink: 0;
+    height: 38px;
+    padding: 0 12px;
+    border-radius: 10px;
+    border: 1px solid #cbd5e1;
+    background: #ffffff;
+    color: #0f172a;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .mobile-filter-btn.is-open {
+    border-color: #2563eb;
+    background: #eff6ff;
+    color: #1d4ed8;
+  }
+  .mobile-filter-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 18px;
+    height: 18px;
+    padding: 0 5px;
+    border-radius: 999px;
+    background: #2563eb;
+    color: #ffffff;
+    font-size: 11px;
+    font-weight: 700;
+  }
+  .mobile-filter-badge.is-hidden {
+    display: none;
+  }
+  .side-collapsible {
+    display: none;
+    margin-top: 8px;
+  }
+  .side-collapsible.is-open {
+    display: block;
+  }
+}
+@media (max-width: 720px) {
+  .row-title {
+    font-size: 15px !important;
+  }
+  .row-meta {
+    min-width: 0;
+    width: 100%;
+    justify-content: flex-start;
+  }
+  .row-meta .fav-btn {
+    margin-left: auto;
+  }
+  .hot-sum-title {
+    display: -webkit-box !important;
+    -webkit-line-clamp: 2 !important;
+    -webkit-box-orient: vertical !important;
+    overflow: hidden !important;
+    white-space: normal !important;
+  }
+  .hot-cluster-summary {
+    flex-wrap: wrap;
+  }
+  .hot-sum-right {
+    width: 100%;
+    justify-content: flex-end;
+  }
+}
+
 </style>
 </head>
 <body id="top">
@@ -2717,7 +3029,7 @@ section, .cat-section, .overview, .fold-panel, #overview, #search-empty {
 <aside aria-label="产品分类导航" class="sidebar">
 <div class="brand">分类导航</div>
 <nav class="side-nav">
-<div aria-label="实时搜索" class="side-search-box" id="search-bar" role="search">
+<div class="side-top-bar"><div aria-label="实时搜索" class="side-search-box" id="search-bar" role="search">
 <div class="side-search-field">
 <svg aria-hidden="true" class="side-search-icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" viewbox="0 0 24 24"><circle cx="11" cy="11" r="7"></circle><line x1="20" x2="16.2" y1="20" y2="16.2"></line></svg>
 <input autocomplete="off" class="side-search-input" id="search-input" placeholder="搜索标题/摘要/品牌/日期..." spellcheck="false" type="search"/>
@@ -2727,14 +3039,15 @@ section, .cat-section, .overview, .fold-panel, #overview, #search-empty {
 <span aria-live="polite" class="search-count side-search-count" id="search-count">共 778 篇</span>
 <span class="side-search-hint">空格多词AND · Esc清空</span>
 </div>
-</div>
+</div><button type="button" class="mobile-filter-btn" id="mobile-filter-btn" aria-expanded="false" aria-controls="side-collapsible">筛选<span class="mobile-filter-badge is-hidden" id="mobile-filter-badge">0</span></button></div>
+<div class="side-collapsible" id="side-collapsible">
 <div aria-label="快捷筛选与导出操作" class="side-actions">
 <div aria-label="视图切换" class="side-mode-row" role="group">
 <button aria-pressed="true" class="side-action-btn side-home-btn is-active" id="side-home-btn" type="button">主页</button>
 <button aria-pressed="false" class="side-action-btn side-fav-btn" id="side-fav-filter" title="查看当前与往期收藏（完整快照保留 60 天自动清理）" type="button">★ 我的收藏 (<span id="side-fav-count">0</span>)</button>
 </div>
 <button aria-pressed="false" class="side-action-btn side-hot-btn" id="side-hot-btn" title="查看跨站多报与同款热点话题簇" type="button"><span>热点 / 多站报道</span><span class="side-hot-pill" id="side-hot-count">__HOT_CLUSTER_COUNT__ 簇</span></button>
-<button class="side-action-btn side-export-btn" id="side-export-csv" title="导出当前筛选结果（UTF-8 BOM CSV）" type="button">导出 CSV</button>
+<button class="side-action-btn side-export-btn" id="side-export-csv" title="导出当前筛选结果（UTF-8 BOM CSV）" type="button">导出全部 CSV</button>
 <button class="side-action-btn side-reset-btn is-hidden" id="side-reset-btn" type="button">重置筛选</button>
 <div class="side-fav-ttl-note">收藏自动保存快照，保留 60 天到期清理</div>
 </div>
@@ -2760,6 +3073,7 @@ section, .cat-section, .overview, .fold-panel, #overview, #search-empty {
 <summary class="side-group-summary"><span class="side-group-title">产品分类</span><span class="side-group-meta" id="side-meta-cat">__KPI_CATS__ 类 · __KPI_TOTAL__</span></summary>
 <div aria-label="按产品分类跳转" class="side-group-body side-cat-group">__SIDE_CAT_LIST__</div>
 </details>
+</div>
 </nav>
 <a class="nav-top-btn" href="#top">↑ 返回顶部</a>
 </aside>
@@ -2814,7 +3128,7 @@ section, .cat-section, .overview, .fold-panel, #overview, #search-empty {
 </ul>
 </div>
 </details>
-<div class="home-version-wrap"><span class="home-version-tag" id="home-version-tag">__HOME_VERSION_TAG__</span></div>
+<div class="home-version-wrap"><span class="home-version-tag" id="home-version-tag">__HOME_VERSION_TAG__</span> <span class="home-version-tag nowrap-phrase" id="home-updated-tag">最近更新：{{LAST_UPDATED_BJ}}（北京时间）</span></div>
 </section>
 <div aria-live="polite" class="search-empty is-hidden" id="search-empty" role="status">
 <svg aria-hidden="true" class="search-empty-icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewbox="0 0 24 24">
@@ -3163,6 +3477,7 @@ __CAT_SECTIONS_HTML__
           '<span class="hot-sum-sub">' + escHtml(c.sources.join(" · ")) + '</span>' +
           '</span>' +
           '<span class="hot-sum-right">' +
+          '<button type="button" class="hot-cluster-fav-btn" data-cluster-idx="' + entry.origIdx + '" aria-pressed="false" title="一键收藏/取消收藏本组全部报道">☆ 收藏</button>' +
           '<span class="hot-sum-count">' + entry.items.length + ' 篇</span>' +
           '<span class="hot-chevron" aria-hidden="true">▸</span>' +
           '</span>' +
@@ -3173,6 +3488,7 @@ __CAT_SECTIONS_HTML__
       });
       hotClustersEl.innerHTML = htmlParts.join("");
       syncHotToggleBtn();
+      if (typeof syncHotClusterFavButtons === 'function') syncHotClusterFavButtons();
       return matchedItems;
     }
 
@@ -3291,6 +3607,17 @@ __CAT_SECTIONS_HTML__
         }
       });
       if (sideFavCount) sideFavCount.textContent = String(Object.keys(favMap).length);
+      if (hotClustersEl) {
+        hotClustersEl.querySelectorAll(".hot-row-item .fav-btn").forEach(function (btn) {
+          var k = btn.getAttribute("data-fav-key") || "";
+          var f = Boolean(favMap[k]);
+          btn.classList.toggle("is-fav", f);
+          btn.setAttribute("aria-pressed", f ? "true" : "false");
+          btn.textContent = f ? "★ 已收藏" : "☆ 收藏";
+        });
+      }
+      if (typeof syncHotClusterFavButtons === "function") syncHotClusterFavButtons();
+      if (typeof updateMobileFilterBadge === "function") updateMobileFilterBadge();
     }
 
     function renderFavCountryBar() {
@@ -4155,6 +4482,105 @@ __CAT_SECTIONS_HTML__
       };
     };
   } catch (e) {}
+
+    // === V19 Helpers: Hot cluster bulk favorite, mobile filter drawer badge, expandable English titles ===
+    function countActiveFilters() {
+      var cnt = 0;
+      if (typeof currentFilter !== "undefined" && currentFilter !== "all") cnt++;
+      if (typeof currentDate !== "undefined" && currentDate !== "all") cnt++;
+      if ((typeof currentRegion !== "undefined" && currentRegion !== "all") || (typeof currentSource !== "undefined" && currentSource !== "all")) cnt++;
+      if (typeof selectedCatId !== "undefined" && selectedCatId !== "all") cnt++;
+      if (typeof favCountry !== "undefined" && favCountry !== "all") cnt++;
+      return cnt;
+    }
+
+    function updateMobileFilterBadge() {
+      var badge = document.getElementById("mobile-filter-badge");
+      if (!badge) return;
+      var cnt = countActiveFilters();
+      badge.textContent = String(cnt);
+      badge.classList.toggle("is-hidden", cnt === 0);
+    }
+
+    function syncHotClusterFavButtons() {
+      if (!hotClustersEl || typeof hotClustersData === "undefined") return;
+      hotClustersEl.querySelectorAll(".hot-cluster-fav-btn").forEach(function (btn) {
+        var idx = parseInt(btn.getAttribute("data-cluster-idx"), 10);
+        var cluster = hotClustersData[idx];
+        if (!cluster || !cluster.items || !cluster.items.length) return;
+        var total = cluster.items.length;
+        var saved = 0;
+        cluster.items.forEach(function (s) {
+          if (favMap[s.url]) saved++;
+        });
+        btn.classList.toggle("is-fav", saved === total);
+        btn.classList.toggle("is-partial", saved > 0 && saved < total);
+        if (saved === total) {
+          btn.setAttribute("aria-pressed", "true");
+          btn.textContent = "★ 已收藏";
+        } else if (saved > 0) {
+          btn.setAttribute("aria-pressed", "mixed");
+          btn.textContent = "◐ 已藏 " + saved + "/" + total;
+        } else {
+          btn.setAttribute("aria-pressed", "false");
+          btn.textContent = "☆ 收藏";
+        }
+      });
+    }
+
+    function toggleClusterFav(idx) {
+      var cluster = hotClustersData[idx];
+      if (!cluster || !cluster.items || !cluster.items.length) return;
+      var allFav = cluster.items.every(function (s) { return Boolean(favMap[s.url]); });
+      var now = Date.now();
+      if (allFav) {
+        cluster.items.forEach(function (s) { delete favMap[s.url]; });
+      } else {
+        cluster.items.forEach(function (s) {
+          if (!favMap[s.url]) {
+            var copy = Object.assign({}, s, { savedAt: now });
+            favMap[s.url] = copy;
+          }
+        });
+      }
+      saveFavMap(favMap);
+      syncFavButtonsAndCounts();
+      if (viewMode === "fav" && typeof renderHistoryFavs === "function") {
+        renderHistoryFavs(parseTokens(currentQuery));
+      }
+    }
+
+    // Click isolation on cluster summary favorite button (must NOT toggle <details>)
+    if (hotClustersEl) {
+      hotClustersEl.addEventListener("click", function (e) {
+        var btn = e.target.closest(".hot-cluster-fav-btn");
+        if (!btn) return;
+        e.preventDefault();
+        e.stopPropagation();
+        var idx = parseInt(btn.getAttribute("data-cluster-idx"), 10);
+        if (!isNaN(idx)) toggleClusterFav(idx);
+      });
+    }
+
+    // Expand / collapse English original titles on click
+    document.addEventListener("click", function (e) {
+      var en = e.target.closest(".row-en, .feat-en");
+      if (!en) return;
+      en.classList.toggle("is-expanded");
+    });
+
+    // Mobile filter drawer toggle
+    var mobileFilterBtn = document.getElementById("mobile-filter-btn");
+    var sideCollapsible = document.getElementById("side-collapsible");
+    if (mobileFilterBtn && sideCollapsible) {
+      mobileFilterBtn.addEventListener("click", function () {
+        var open = sideCollapsible.classList.toggle("is-open");
+        mobileFilterBtn.classList.toggle("is-open", open);
+        mobileFilterBtn.setAttribute("aria-expanded", open ? "true" : "false");
+      });
+    }
+    updateMobileFilterBadge();
+
 })();
 </script></body>
 </html>

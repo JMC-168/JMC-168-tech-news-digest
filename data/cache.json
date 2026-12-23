@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "last_updated": "2026-12-22T17:40:04-08:00",
-  "last_status": "新增 114 篇；警告：无",
+  "last_updated": "2026-12-22T18:41:08-08:00",
+  "last_status": "新增 43 篇；警告：无",
   "clusters": [
     {
       "title": "Razr Flex 27 欧洲与美国定价曝光，低于苹果三星竞品",
@@ -340,6 +340,22 @@
       "lifecycle": "old",
       "is_featured": false,
       "img": "https://www.notebookcheck.net/fileadmin/_processed_/webp/Notebooks/News/_nc5/positivo-vision-tab-11-harry-potter-edition-png-q82-w672-h.webp"
+    },
+    {
+      "url": "https://www.notebookcheck.net/Affordable-mini-PC-with-16-GB-RAM-Ryzen-5-APU-and-plenty-of-ports-arrives-on-shelves.1485386.0.html",
+      "norm_url": "https://www.notebookcheck.net/affordable-mini-pc-with-16-gb-ram-ryzen-5-apu-and-plenty-of-ports-arrives-on-shelves.1485386.0.html",
+      "title_zh": "",
+      "title_en": "Affordable mini PC with 16 GB RAM, Ryzen 5 APU, and plenty of ports arrives on shelves",
+      "summary": "The affordable Peladn W07 mini PC has officially gone on sale in China. Equipped with an entry-level AMD Zen 2-based chip and 16 GB RAM, the mini PC offers a decent value for folks with modest worklo…",
+      "date": "2026-12-23",
+      "date_display": "2026-12-23 CET",
+      "region": "美国",
+      "source": "Notebookcheck",
+      "category": "cat-deals-carrier",
+      "category_name": "促销与运营商",
+      "lifecycle": "old",
+      "is_featured": false,
+      "img": "https://www.notebookcheck.net/fileadmin/_processed_/webp/Notebooks/News/_nc5/affordable_mini_pc_peladn_launch-q82-w672-h.webp"
     },
     {
       "url": "https://www.notebookcheck.net/oppo-set-to-launch-5g-smartphone-with-massive-12-000-mah-battery-up-to-12-gb-ram-and-512-gb-storage.1484977.0.html",
@@ -2356,6 +2372,22 @@
       "lifecycle": "old",
       "is_featured": false,
       "img": "https://www.androidheadlines.com/wp-content/uploads/2026/12/Stay-Safe.jpg"
+    },
+    {
+      "url": "https://www.notebookcheck.net/Lenovo-s-compact-5G-tablet-with-8-8-inch-165-Hz-display-and-12-GB-RAM-goes-on-sale.1486515.0.html",
+      "norm_url": "https://www.notebookcheck.net/lenovo-s-compact-5g-tablet-with-8-8-inch-165-hz-display-and-12-gb-ram-goes-on-sale.1486515.0.html",
+      "title_zh": "",
+      "title_en": "Lenovo's compact 5G tablet with 8.8-inch 165 Hz display and 12 GB RAM goes on sale",
+      "summary": "Lenovo's Erazer Mini 800 5G gaming tablet is now on sale. The compact tablet features an 8.8-inch 165 Hz display, a MediaTek Dimensity 8300 processor, 12 GB of RAM and dual SIM support.",
+      "date": "2026-12-22",
+      "date_display": "2026-12-22 CET",
+      "region": "美国",
+      "source": "Notebookcheck",
+      "category": "cat-deals-carrier",
+      "category_name": "促销与运营商",
+      "lifecycle": "old",
+      "is_featured": false,
+      "img": "https://www.notebookcheck.net/fileadmin/_processed_/webp/Notebooks/News/_nc5/lenovo-erazer-y800-5g-tablet-png-q82-w672-h.webp"
     },
     {
       "url": "https://www.notebookcheck.net/violet-phone-announced-for-99-with-open-source-violetos-no-android-or-linux.1485431.0.html",

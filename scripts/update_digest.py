@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-每两天科技资讯 HTML 汇总自动更新脚本（GitHub Actions 版）
+每 12 小时科技资讯 HTML 汇总自动更新脚本（GitHub Actions 版）
 ------------------------------------------------------
 - 抓取策略：RSS 优先 + data/cache.json 增量合并 + 优雅兜底
   1. Notebookcheck : https://www.notebookcheck.net/News.152.100.html (RSS 2.0, ~500 条 / ~7.66 天)
@@ -21,6 +21,7 @@ import json
 import os
 import re
 import sys
+import tempfile
 import xml.etree.ElementTree as ET
 from collections import Counter, defaultdict
 from datetime import datetime, timedelta, timezone
@@ -29,6 +30,8 @@ from typing import Any
 
 import requests
 from bs4 import BeautifulSoup
+
+from article_analysis import SOURCE_LABELS, enrich_articles
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 TEMPLATE_PATH = BASE_DIR / "template.html"
@@ -45,6 +48,7 @@ RSS_SOURCES = [
     ("Notebookcheck", "https://www.notebookcheck.net/News.152.100.html"),
     ("PhoneArena", "https://www.phonearena.com/feed"),
     ("Android Headlines", "https://www.androidheadlines.com/feed"),
+    ("Tech Advisor", "https://www.techadvisor.com/feed"),
 ]
 TECH_ADVISOR_URL = "https://www.techadvisor.com/news/tablets"
 
@@ -219,6 +223,8 @@ def fetch_rss(source_name: str, url: str, timeout: int = 25) -> tuple[list[dict[
             "title_zh": "",
             "title_en": title_en,
             "summary": summary,
+            "_rss_summary": clean_text(desc_raw, max_len=0),
+            "_rss_content": clean_text(content_encoded, max_len=0),
             "date": date_iso,
             "date_display": date_disp,
             "region": "美国",
@@ -417,6 +423,23 @@ def render_dup_html(dup: dict[str, Any] | None) -> tuple[str, str, str]:
     return attrs, btn, panel
 
 
+def render_analysis(it: dict[str, Any]) -> str:
+    analysis = it.get("analysis") or {}
+    if not analysis.get("rule_version"):
+        return ""
+    source = SOURCE_LABELS.get(analysis.get("evidence_source"), "待补充")
+    quotes = "".join(f'<blockquote>{esc(text)}</blockquote>' for text in analysis.get("evidence", [])[:2])
+    return (
+        f'<details class="article-analysis"><summary>判断依据 · {esc(source)} · 规则初判</summary>'
+        f'<p>{esc(analysis.get("reason_zh", ""))}</p>{quotes}'
+        f'<small>分析时间 {esc(analysis.get("analyzed_at", ""))}</small></details>'
+    )
+
+
+def analysis_attributes(it: dict[str, Any]) -> str:
+    return ' data-analysis="' + esc(json.dumps(it.get("analysis") or {}, ensure_ascii=False)) + '"'
+
+
 def render_feat_card(it: dict[str, Any], dup: dict[str, Any] | None) -> str:
     lc_cls, lc_lbl = LC_META.get(it["lifecycle"], LC_META["other"])
     s_cls = SITE_CLASS_MAP.get(it["source"], "site-nc")
@@ -432,7 +455,7 @@ def render_feat_card(it: dict[str, Any], dup: dict[str, Any] | None) -> str:
     en_html = f'<div class="feat-en">{esc(t_en)}</div>' if t_en and t_en != t_zh else ""
     return (
         f'<article class="feat-card" data-date="{esc(it["date"])}" data-fav-key="{esc(it["norm_url"])}" '
-        f'data-lifecycle="{esc(it["lifecycle"])}" data-region="{esc(it["region"])}" data-source="{esc(it["source"])}"{attrs}>'
+        f'data-lifecycle="{esc(it["lifecycle"])}" data-region="{esc(it["region"])}" data-source="{esc(it["source"])}"{attrs}{analysis_attributes(it)}>'
         f'{media}<div class="feat-body"><div class="meta-row">'
         f'<span class="pill-featured">详稿</span><span class="lc-pill {lc_cls}">{esc(lc_lbl)}</span>'
         f'<span class="site-pill {s_cls}">{esc(it["source"])}</span>'
@@ -440,7 +463,7 @@ def render_feat_card(it: dict[str, Any], dup: dict[str, Any] | None) -> str:
         f'<button aria-pressed="false" class="fav-btn" data-fav-key="{esc(it["norm_url"])}" '
         f'title="收藏/取消收藏（保存在当前浏览器）" type="button">☆ 收藏</button>{dup_btn}</div>'
         f'<h3 class="feat-title"><a class="feat-title-link" href="{esc(it["url"])}" rel="noopener noreferrer" target="_blank">{esc(t_zh)}</a></h3>'
-        f'{en_html}{sum_html}'
+        f'{en_html}{sum_html}{render_analysis(it)}'
         f'<div class="feat-foot"><a class="read-more" href="{esc(it["url"])}" rel="noopener noreferrer" target="_blank">原文 ↗</a></div>'
         f'{dup_panel}</div></article>'
     )
@@ -459,9 +482,9 @@ def render_row_item(it: dict[str, Any], dup: dict[str, Any] | None) -> str:
     en_html = f'<div class="row-en">{esc(t_en)}</div>' if t_en and t_en != t_zh else ""
     return (
         f'<li class="row-item" data-date="{esc(it["date"])}" data-fav-key="{esc(it["norm_url"])}" '
-        f'data-lifecycle="{esc(it["lifecycle"])}" data-region="{esc(it["region"])}" data-source="{esc(it["source"])}"{attrs}>'
+        f'data-lifecycle="{esc(it["lifecycle"])}" data-region="{esc(it["region"])}" data-source="{esc(it["source"])}"{attrs}{analysis_attributes(it)}>'
         f'{thumb}<div class="row-main"><a class="row-title" href="{esc(it["url"])}" rel="noopener noreferrer" target="_blank">{esc(t_zh)}</a>'
-        f'{en_html}</div><div class="row-meta"><span class="lc-pill {lc_cls}">{esc(lc_lbl)}</span>'
+        f'{en_html}{render_analysis(it)}</div><div class="row-meta"><span class="lc-pill {lc_cls}">{esc(lc_lbl)}</span>'
         f'<span class="site-pill {s_cls}">{esc(it["source"])}</span>'
         f'<span class="meta-date">{esc(it.get("date_display") or it["date"])}</span>'
         f'<button aria-pressed="false" class="fav-btn" data-fav-key="{esc(it["norm_url"])}" '
@@ -496,6 +519,12 @@ def render_html(items: list[dict[str, Any]], clusters: list[dict[str, Any]], ver
     hero_sub = (
         f"共 {total} 篇（{src_summary}） · {len(CAT_ORDER)} 大产品/主题类目 · "
         f'<span class="nowrap-phrase">实图 {img_count} 张（{img_pct:.1f}%）</span>'
+    )
+    analysis_counts = Counter((item.get("analysis") or {}).get("evidence_source", "legacy") for item in items_sorted)
+    hero_sub += (
+        f'<br><span class="analysis-overview">规则分析依据 · 原文正文 {analysis_counts["article_html"]} · '
+        f'RSS 正文 {analysis_counts["rss_content"]} · 摘要/标题 {analysis_counts["rss_summary"] + analysis_counts["title"]} · '
+        f'待补分析 {analysis_counts["legacy"]}</span>'
     )
 
     # Fold stats table
@@ -705,7 +734,18 @@ def render_html(items: list[dict[str, Any]], clusters: list[dict[str, Any]], ver
         out = out.replace(k, v)
     out = re.sub(r"^<!DOCTYPE html>\s*<html", "<!DOCTYPE html>\n<html", out, flags=re.I)
 
-    output_path.write_text(out, encoding="utf-8")
+    write_atomic(output_path, out)
+
+
+def write_atomic(path: Path, content: str) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with tempfile.NamedTemporaryFile(mode="w", encoding="utf-8", dir=path.parent, delete=False) as handle:
+        temporary = Path(handle.name)
+        handle.write(content)
+    try:
+        os.replace(temporary, path)
+    finally:
+        temporary.unlink(missing_ok=True)
 
 
 def main() -> int:
@@ -713,23 +753,31 @@ def main() -> int:
     parser.add_argument("--dry-run", action="store_true", help="跳过外网抓取，仅用 data/cache.json 渲染验证")
     parser.add_argument("--force-bump", action="store_true", help="即使没有新增文章也强制将版本号 +1")
     parser.add_argument("--output", default=str(DEFAULT_OUTPUT), help="输出 HTML 文件路径（默认根目录 index.html）")
+    parser.add_argument("--cache-file", type=Path, default=CACHE_PATH, help="文章缓存路径")
+    parser.add_argument("--version-file", type=Path, default=VERSION_PATH, help="版本文件路径")
+    parser.add_argument("--analysis-limit", type=int, default=100, help="每轮最多请求多少篇 HTML 正文")
+    parser.add_argument("--analysis-budget", type=int, default=360, help="正文分析工作时间预算（秒）")
     args = parser.parse_args()
+    if args.analysis_limit < 0 or args.analysis_budget < 0:
+        parser.error("分析数量和时间预算必须为非负数")
 
-    if not CACHE_PATH.exists():
-        print(f"[ERROR] Missing cache file: {CACHE_PATH}", file=sys.stderr)
+    if not args.cache_file.exists():
+        print(f"[ERROR] Missing cache file: {args.cache_file}", file=sys.stderr)
         return 1
     if not TEMPLATE_PATH.exists():
         print(f"[ERROR] Missing template file: {TEMPLATE_PATH}", file=sys.stderr)
         return 1
 
-    cache = json.loads(CACHE_PATH.read_text(encoding="utf-8"))
+    cache = json.loads(args.cache_file.read_text(encoding="utf-8"))
     cached_items: list[dict[str, Any]] = cache.get("items", [])
     clusters: list[dict[str, Any]] = cache.get("clusters", [])
-    version = int(VERSION_PATH.read_text(encoding="utf-8").strip()) if VERSION_PATH.exists() else 15
+    version = int(args.version_file.read_text(encoding="utf-8").strip()) if args.version_file.exists() else 15
 
     by_url = {norm_url(it.get("norm_url") or it.get("url", "")): it for it in cached_items if it.get("url")}
     new_items: list[dict[str, Any]] = []
     warnings: list[str] = []
+    ta_rss_found = False
+    analysis_stats = {"analysis_changed": 0, "html_requests": 0}
 
     if not args.dry_run:
         # 1. RSS sources
@@ -740,6 +788,8 @@ def main() -> int:
                 print(f"[WARN] {sname}: {err}")
                 continue
             added = 0
+            if sname == "Tech Advisor":
+                ta_rss_found = bool(fetched)
             for it in fetched:
                 nu = it["norm_url"]
                 if nu in by_url:
@@ -748,6 +798,8 @@ def main() -> int:
                         by_url[nu]["img"] = it["img"]
                     if not by_url[nu].get("summary") and it.get("summary"):
                         by_url[nu]["summary"] = it["summary"]
+                    by_url[nu]["_rss_content"] = it.get("_rss_content", "")
+                    by_url[nu]["_rss_summary"] = it.get("_rss_summary", "")
                     continue
                 by_url[nu] = it
                 new_items.append(it)
@@ -755,7 +807,7 @@ def main() -> int:
             print(f"[OK] {sname} RSS: fetched={len(fetched)}, new={added}")
 
         # 2. Tech Advisor HTML fallback
-        ta_items, ta_err = fetch_tech_advisor()
+        ta_items, ta_err = ([], None) if ta_rss_found else fetch_tech_advisor()
         if ta_err:
             warnings.append(f"Tech Advisor 板块页受阻（{ta_err}），已保留缓存。")
             print(f"[WARN] Tech Advisor: {ta_err}")
@@ -781,7 +833,16 @@ def main() -> int:
             if dropped:
                 print(f"[INFO] Pruned {dropped} items older than {cutoff_str}")
 
-        # 4. 可选：Gemini API 批量翻译新增文章中文标题
+        session = requests.Session()
+        session.headers.update({"User-Agent": USER_AGENT})
+        with session:
+            analysis_stats = enrich_articles(
+                list(by_url.values()), session, new_urls=[item["norm_url"] for item in new_items],
+                limit=args.analysis_limit, budget_seconds=args.analysis_budget,
+            )
+        print(f"[ANALYSIS] {json.dumps(analysis_stats)}")
+
+        # 可选：只有本地明确配置密钥时才进行标题翻译。
         api_key = os.environ.get("GEMINI_API_KEY", "").strip()
         need_trans = [x for x in new_items if not x.get("title_zh") and x["norm_url"] in by_url]
         if api_key and need_trans:
@@ -791,17 +852,17 @@ def main() -> int:
             print(f"[INFO] GEMINI_API_KEY not set; {len(need_trans)} new items kept with English titles + rule classification")
 
         # 5. 版本号自动递增
-        if new_items or args.force_bump:
+        if new_items or args.force_bump or analysis_stats["analysis_changed"]:
             version += 1
-            VERSION_PATH.write_text(f"{version}\n", encoding="utf-8")
 
         # 保存更新后的缓存
         cache["last_updated"] = datetime.now(timezone(timedelta(hours=-8))).isoformat(timespec="seconds")
         cache["last_status"] = (
-            f"新增 {len(new_items)} 篇；警告：{'; '.join(warnings) if warnings else '无'}"
+            f"新增 {len(new_items)} 篇；分析更新 {analysis_stats['analysis_changed']} 篇；"
+            f"正文请求 {analysis_stats['html_requests']} 次；警告：{'; '.join(warnings) if warnings else '无'}"
         )
         cache["items"] = sorted(by_url.values(), key=lambda x: x.get("date", ""), reverse=True)
-        CACHE_PATH.write_text(json.dumps(cache, ensure_ascii=False, indent=2), encoding="utf-8")
+        cache["schema_version"] = 2
     else:
         print(f"[DRY-RUN] Skipping network fetch. Using {len(by_url)} cached items, version V{version}.")
 
@@ -809,6 +870,9 @@ def main() -> int:
     missing_img = sum(1 for x in items_final if not x.get("img"))
     out_path = Path(args.output)
     render_html(items_final, clusters, version, out_path)
+    if not args.dry_run:
+        write_atomic(args.cache_file, json.dumps(cache, ensure_ascii=False, indent=2))
+        write_atomic(args.version_file, f"{version}\n")
     print(f"[DONE] Rendered {out_path} ({out_path.stat().st_size} bytes) | items={len(items_final)} | missing_img={missing_img} | version=V{version}")
     if warnings:
         print("[WARNINGS] " + " | ".join(warnings))

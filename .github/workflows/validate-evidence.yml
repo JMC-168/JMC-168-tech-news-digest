@@ -1,0 +1,50 @@
+name: Validate Article Evidence
+
+on:
+  pull_request:
+    paths:
+      - scripts/**
+      - tests/test_article_analysis.py
+      - template.html
+      - requirements.txt
+      - .github/workflows/update-digest.yml
+      - .github/workflows/validate-evidence.yml
+
+permissions:
+  contents: read
+
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      PYTHONDONTWRITEBYTECODE: "1"
+      PYTHONUNBUFFERED: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Verify rules, evidence, cache and rendering
+        run: python -m unittest discover -s tests -p 'test_article_analysis.py' -v
+      - name: Build isolated live preview
+        run: |
+          PREVIEW="$RUNNER_TEMP/evidence-preview"
+          mkdir -p "$PREVIEW"
+          cp data/cache.json "$PREVIEW/cache.json"
+          cp data/version.txt "$PREVIEW/version.txt"
+          python scripts/update_digest.py \
+            --cache-file "$PREVIEW/cache.json" \
+            --version-file "$PREVIEW/version.txt" \
+            --output "$PREVIEW/index.html" \
+            --analysis-limit 12 --analysis-budget 75
+      - name: Upload review preview
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: article-evidence-preview-${{ github.run_id }}
+          path: ${{ runner.temp }}/evidence-preview/
+          retention-days: 3
+          if-no-files-found: warn

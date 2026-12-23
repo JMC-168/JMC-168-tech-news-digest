@@ -31,6 +31,7 @@ from typing import Any
 import requests
 from bs4 import BeautifulSoup
 from article_analysis import ANALYSIS_FIELDS, enrich_articles, load_config, migrate_legacy
+from release_dates import date_display
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 TEMPLATE_PATH = BASE_DIR / "template.html"
@@ -369,7 +370,8 @@ def evidence_data(item: dict[str, Any]) -> dict[str, Any]:
 
 
 def evidence_attrs(item: dict[str, Any]) -> str:
-    return ' data-analysis="' + esc(json.dumps(evidence_data(item), ensure_ascii=False)) + '"'
+    data = evidence_data(item)
+    return ' data-product-stage="' + data["product_stage"] + '" data-analysis="' + esc(json.dumps(data, ensure_ascii=False)) + '"'
 
 
 def render_evidence(item: dict[str, Any]) -> str:
@@ -378,14 +380,19 @@ def render_evidence(item: dict[str, Any]) -> str:
     label = ANALYSIS_CONFIG["source_labels"].get(source, "旧规则")
     stage = ANALYSIS_CONFIG["stage_labels"].get(data["product_stage"], "尚待确认")
     event = ANALYSIS_CONFIG["event_labels"].get(data["event_type"], "其他事件")
-    stage_badge = f'<span class="ev-pill ev-stage ev-stage-{data["product_stage"]}" title="自动判断的产品阶段，点击查看依据">{esc(stage)}</span>'
+    released = date_display(data)
+    suffix = "（首销）" if data.get("release_date_kind") == "first_sale" else ""
+    date_html = f'<time class="ev-release-date" datetime="{released}"> · {released}{suffix}</time>' if released else ""
+    stage_badge = f'<span class="ev-pill ev-stage ev-stage-{data["product_stage"]}" title="自动判断的产品阶段，点击查看依据"><span class="ev-stage-label">{esc(stage)}</span>{date_html}</span>'
+    date_label = "首销日期" if suffix else "发布日期"
+    date_detail = f'<span class="ev-kv">{date_label}：<b>{released}</b></span>' if released else ""
     quotes = "".join(f'<blockquote class="ev-quote">{esc(quote)}</blockquote>' for quote in data["evidence"])
     return (
         f'<details class="ev-fold"><summary class="ev-summary"><span>判断依据</span>'
         f'<span class="ev-pill ev-src-{esc(source)}">{esc(label)}</span>{stage_badge}</summary>'
         f'<div class="ev-body"><div class="ev-tags"><span class="ev-kv">阶段：<b>{esc(stage)}</b></span>'
         f'<span class="ev-kv">事件：<b>{esc(event)}</b></span>'
-        f'<span class="ev-kv">来源：<b>{esc(label)}</b></span></div>'
+        f'<span class="ev-kv">来源：<b>{esc(label)}</b></span>{date_detail}</div>'
         f'<div class="ev-reason">{esc(data["reason_zh"])}</div>{quotes}</div></details>'
     )
 
@@ -624,6 +631,12 @@ def render_html(items: list[dict[str, Any]], clusters: list[dict[str, Any]], ver
         for source, label in ANALYSIS_CONFIG["source_labels"].items() if evidence_counts[source]
     )
     stage_counts = Counter(evidence_data(item)["product_stage"] for item in items_sorted)
+    stage_filters = "".join(
+        f'<button class="lc-btn side-lc-btn stage-btn{" is-active" if key == "all" else ""}" '
+        f'data-stage-filter="{key}" aria-pressed="{"true" if key == "all" else "false"}" type="button">'
+        f'<span>{label}</span><span class="nav-count">{total if key == "all" else stage_counts[key]}</span></button>'
+        for key, label in {"all": "全部阶段", **ANALYSIS_CONFIG["stage_labels"]}.items()
+    )
     coverage += '</div><div class="hb-ev-group"><span>产品阶段</span>' + "".join(
         f'<span class="ev-pill ev-stage ev-stage-{stage}">{label} {stage_counts[stage]}</span>'
         for stage, label in ANALYSIS_CONFIG["stage_labels"].items()
@@ -692,6 +705,7 @@ def render_html(items: list[dict[str, Any]], clusters: list[dict[str, Any]], ver
         "__FOOTER_TEXT__": footer_text,
         "__FOLD_STATS_BODY__": fold_stats_body,
         "__SIDE_DATE_LIST__": side_date_list,
+        "__SIDE_STAGE_LIST__": stage_filters,
         "__SIDE_REGION_LIST__": side_region_list,
         "__SIDE_CAT_LIST__": side_cat_list,
         "__CAT_SECTIONS_HTML__": "\n".join(cat_sections),

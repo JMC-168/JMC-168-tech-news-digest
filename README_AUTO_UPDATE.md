@@ -44,6 +44,9 @@ Notebookcheck 默认每次最多 100 次正文请求、总预算 360 秒、单�
 | `evidence` | 最多 2 条、每条最多 180 个 Unicode 字符的原文短句 |
 | `reason_zh` | 配置模板生成的中文理由 |
 | `provisional` | 内部保留的证据充分性标记，兼容已有缓存和收藏；页面标签直接显示 product_stage |
+| `release_date` | 可确认的产品发布或首次开售日期，YYYY-MM-DD；没有明确日期则为空或缺省 |
+| `release_date_kind` | launch / first_sale，区分发布与首次开售 |
+| `release_date_source` / `release_date_evidence` | 日期来源与不超过 180 字符的直接支持原句 |
 | `fetch_status` | ok / blocked / missing / error / not_requested；与分类分开 |
 | `retry` | 窗口内失败文章的 attempts / next_at / last_status；耗尽时 exhausted 替代 next_at，非全文来源不建立 HTML 重试 |
 | `analysis_meta` | 规则版本与输入指纹，跳过未变化分析；不存全文或每次执行时间 |
@@ -60,13 +63,19 @@ V19 字号、可展开英文原题、16:10 缩略图、固定收藏按钮、热�
 
 文章、热点、历史收藏底部的“判断依据”旁直接显示产品阶段标签；首页分两行汇总采集来源与四种产品阶段。底部将“文章采集来源”和“产品阶段与判断说明”分成两个独立、默认收起的面板。旧收藏快照没有分析字段时显示“旧规则 + 尚待确认”，新收藏同时保存分析快照，收藏键不变。
 
+左侧新增“产品阶段”，含全部阶段、即将发布、刚刚发布、现有产品、尚待确认，与原有新老分类、搜索、文章时间、地区来源及产品分类作 AND 联动；热点和收藏视图也适用。支持独立清除、全部重置和手机筛选角标，旧收藏缺失阶段时归入尚待确认。阶段按钮的数量与现有左栏一样，统计当前文章窗口并随其他数据筛选变化；历史收藏仍可筛选，但不计入窗口数量。
+
+“刚刚发布”能从同一产品发布/首次开售的明确句子中识别完整日期时显示 `刚刚发布 · 2026-12-23`，首销日期另标“首销”；没有日期就只显示阶段，不加占位符。不会用文章发布日期替代，也不补推缺失年份、today/yesterday、未来日期、促销/固件更新或其他型号日期。日期提取规则单独配置在 analysis_config.json 的 release_dates，调整规则后应更新其 rule_version；不改变原有阶段分类逻辑或中文翻译。
+
+支持 ISO 日期和带明确年份的英文月名日期。识别范围有限，宁可暂不附日期；自动提取结果可在短证据中核对。已有 Notebookcheck 正文的“刚刚发布”文章优先从已保存短句补日期，不足时在原有正文预算内补抓一次；完成日期分析后记录版本，避免无日期的文章每轮重复补抓。其他三站仍严格不请求文章 HTML。旧收藏有可信日期时显示，缺少日期时不从收藏日期/文章日期反推。
+
 **导出全部 CSV** 不受当前页面、搜索、筛选或热点汇总影响，导出当前文章全集及未过期的历史收藏，按原键去重。原 12 列次序不变，追加 **产品阶段、事件类型、判断来源、判断依据、中文理由**，合计 17 列，UTF-8 BOM。
 
 ## 验证
 
 ```sh
 pip install -r requirements.txt
-python3 -m py_compile scripts/update_digest.py scripts/article_analysis.py scripts/validate_build.py
+python3 -m py_compile scripts/update_digest.py scripts/article_analysis.py scripts/release_dates.py scripts/validate_build.py
 python3 -m unittest discover -s tests -v
 python3 scripts/update_digest.py --dry-run --output /tmp/digest-preview.html
 python3 scripts/validate_build.py /tmp/digest-preview.html

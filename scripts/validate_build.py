@@ -7,6 +7,7 @@ import tempfile
 from pathlib import Path
 
 from bs4 import BeautifulSoup
+from release_dates import date_display
 
 
 def validate(path):
@@ -20,13 +21,20 @@ def validate(path):
     for fold in soup.select("details.ev-fold"):
         assert not fold.has_attr("open"), "Evidence must default to collapsed"
         badge = fold.select_one(".ev-summary .ev-stage")
-        assert badge and badge.get_text(strip=True) in labels.values(), "Missing product stage badge"
+        assert badge and badge.select_one(".ev-stage-label").get_text(strip=True) in labels.values(), "Missing product stage badge"
+        data = json.loads(fold.find_parent(attrs={"data-analysis": True})["data-analysis"])
+        expected_date = date_display(data)
+        displayed_date = fold.select_one(".ev-summary .ev-release-date")
+        assert bool(displayed_date) == bool(expected_date), "Unexpected or missing release date"
+        if displayed_date:
+            assert displayed_date["datetime"] == expected_date
         assert not fold.select_one(".ev-prov"), "Obsolete provisional badge"
         quotes = fold.select(".ev-quote")
         assert len(quotes) <= 2 and all(len(quote.get_text()) <= 180 for quote in quotes), "Evidence limit exceeded"
-    for selector in ("#mobile-filter-btn", "#mobile-filter-badge", "#fold-evidence", "#fold-product-stage", ".hb-ev-strip", "#home-version-tag", "#home-updated-tag"):
+    for selector in ("#mobile-filter-btn", "#mobile-filter-badge", "#side-group-stage", "#fold-evidence", "#fold-product-stage", ".hb-ev-strip", "#home-version-tag", "#home-updated-tag"):
         assert soup.select_one(selector), f"Missing V19/V2 control: {selector}"
     assert len(soup.select("#overview > details.fold-panel")) == 5
+    assert len(soup.select(".stage-btn[data-stage-filter]")) == 5
     assert not soup.select_one("#fold-evidence").has_attr("open")
     assert not soup.select_one("#fold-product-stage").has_attr("open")
     for marker in ("hot-cluster-fav-btn", "导出全部 CSV", "bottom: 24px", "aspect-ratio: 16 / 10", "is-expanded"):

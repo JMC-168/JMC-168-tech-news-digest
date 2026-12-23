@@ -574,10 +574,13 @@ def render_html(items: list[dict[str, Any]], clusters: list[dict[str, Any]], ver
         )
 
     ver_label = f"当前版本：V{version}"
+    bj_now = datetime.now(timezone(timedelta(hours=8))).strftime("%Y-%m-%d %H:%M")
+    updated_bj_label = f"最近更新：{bj_now}（北京时间）"
     footer_text = (
         f"PhoneArena · Notebookcheck · Android Headlines · Tech Advisor · "
         f"{min_d} 至 {main_max}" + (f"（含 {max_d[5:]} CET 边界）" if has_cet else "")
         + f' · 极简分类图文版（离线纯静态 HTML） · <span class="nowrap-phrase" id="footer-version-tag">{ver_label}</span>'
+        + f' · <span class="nowrap-phrase" id="footer-updated-tag">{updated_bj_label}</span>'
     )
 
     # Dynamic lifecycle counts (100% synced with actual items)
@@ -687,6 +690,7 @@ def render_html(items: list[dict[str, Any]], clusters: list[dict[str, Any]], ver
         "__KPI_CATS__": str(len(CAT_ORDER)),
         "__HOT_CLUSTER_COUNT__": str(len(active_clusters)),
         "__HOME_VERSION_TAG__": ver_label,
+        "{{LAST_UPDATED_BJ}}": bj_now,
         "__FOOTER_TEXT__": footer_text,
         "__FOLD_STATS_BODY__": fold_stats_body,
         "__SIDE_DATE_LIST__": side_date_list,

@@ -361,6 +361,9 @@ def evidence_data(item: dict[str, Any]) -> dict[str, Any]:
     data = {key: item[key] for key in ANALYSIS_FIELDS if key in item}
     migrate_legacy(data)
     data.pop("fetch_status", None)
+    if not isinstance(data["product_stage"], str) or data["product_stage"] not in ANALYSIS_CONFIG["stage_labels"]:
+        data["product_stage"] = "unknown"
+    data["reason_zh"] = str(data.get("reason_zh") or "产品阶段尚待确认。").replace("保留原分类并标记待复核", "产品阶段尚待确认").replace("保留原分类并等待复核", "产品阶段尚待确认")
     data["evidence"] = [str(quote)[:ANALYSIS_CONFIG["evidence_chars"]] for quote in data["evidence"][:2]]
     return data
 
@@ -375,11 +378,11 @@ def render_evidence(item: dict[str, Any]) -> str:
     label = ANALYSIS_CONFIG["source_labels"].get(source, "旧规则")
     stage = ANALYSIS_CONFIG["stage_labels"].get(data["product_stage"], "尚待确认")
     event = ANALYSIS_CONFIG["event_labels"].get(data["event_type"], "其他事件")
-    provisional = '<span class="ev-pill ev-prov">待复核</span>' if data["provisional"] else ""
+    stage_badge = f'<span class="ev-pill ev-stage ev-stage-{data["product_stage"]}" title="自动判断的产品阶段，点击查看依据">{esc(stage)}</span>'
     quotes = "".join(f'<blockquote class="ev-quote">{esc(quote)}</blockquote>' for quote in data["evidence"])
     return (
         f'<details class="ev-fold"><summary class="ev-summary"><span>判断依据</span>'
-        f'<span class="ev-pill ev-src-{esc(source)}">{esc(label)}</span>{provisional}</summary>'
+        f'<span class="ev-pill ev-src-{esc(source)}">{esc(label)}</span>{stage_badge}</summary>'
         f'<div class="ev-body"><div class="ev-tags"><span class="ev-kv">阶段：<b>{esc(stage)}</b></span>'
         f'<span class="ev-kv">事件：<b>{esc(event)}</b></span>'
         f'<span class="ev-kv">来源：<b>{esc(label)}</b></span></div>'
@@ -616,11 +619,15 @@ def render_html(items: list[dict[str, Any]], clusters: list[dict[str, Any]], ver
             )
 
     evidence_counts = Counter(item.get("evidence_source", "legacy_rule") for item in items_sorted)
-    coverage = '<span>判断来源覆盖</span>' + "".join(
+    coverage = '<div class="hb-ev-group"><span>判断来源覆盖</span>' + "".join(
         f'<span class="ev-pill ev-src-{source}">{label} {evidence_counts[source]}</span>'
         for source, label in ANALYSIS_CONFIG["source_labels"].items() if evidence_counts[source]
     )
-    coverage += f'<span class="ev-pill ev-prov">待复核 {sum(bool(item.get("provisional", True)) for item in items_sorted)}</span>'
+    stage_counts = Counter(evidence_data(item)["product_stage"] for item in items_sorted)
+    coverage += '</div><div class="hb-ev-group"><span>产品阶段</span>' + "".join(
+        f'<span class="ev-pill ev-stage ev-stage-{stage}">{label} {stage_counts[stage]}</span>'
+        for stage, label in ANALYSIS_CONFIG["stage_labels"].items()
+    ) + '</div>'
     home_brief_inner = (
         f'<div class="hb-header"><span class="hb-title">重点数据简报</span>'
         f'<button class="hb-all-hot-btn" id="hb-all-hot-btn" type="button">查看全部热点 →</button></div>'

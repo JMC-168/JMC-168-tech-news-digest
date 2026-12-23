@@ -27,3 +27,11 @@
 - **Android Headlines**：优先抓取 RSS `/feed`（单次 35 条 / 约 1.13 天，含全文与首图）+ `data/cache.json` 增量合并。
 - **Tech Advisor**：使用 `/news/tablets` HTML 列表兜底；若遇云服务器机房 IP 被拦截（403/超时），脚本会打印警告并保留缓存数据，不会崩溃或清空历史内容。
 - **本地验证命令**：`python scripts/update_digest.py --dry-run`
+
+## 第一步：验证四站抓取能力
+
+手动工作流 **Probe News Sources** 会使用 `data/source_probe_samples.json` 中四站各 5 条固定链接，分别测试原文 HTML 与 RSS 内容、摘要兜底，方便对比本地与 Actions 环境。结果输出到 Actions 执行摘要及保留 3 天的 `source-probe` 产物。结果中的正文候选需要抽检，HTTP 200 和长文本均需结合内容核验。
+
+测试文件的拉取请求会自动运行 **Probe News Sources**，可先通过草稿 PR 验证 Actions 环境。将测试工作流合入默认分支后，也可在 Actions 页面选择它并点击 **Run workflow**。自动选样模式若可发现样本不足 5 条，报告会给出实际数量及缺口。
+
+本地检查可执行 `pip install -r requirements-probe.txt`，再运行 `python -m unittest discover -s tests -p test_probe_sources.py` 和 `python scripts/probe_sources.py --samples-file data/source_probe_samples.json --output-dir <临时输出目录>`。省略 `--samples-file` 时会重新按事件类型选样，可用于更新样本清单。本地结果标注为 `local`，Actions 结果标注为 `github_actions`，应以 Actions 中的实测决定采集策略。

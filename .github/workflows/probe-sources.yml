@@ -1,0 +1,51 @@
+name: Probe News Sources
+
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - .github/workflows/probe-sources.yml
+      - scripts/probe_sources.py
+      - tests/test_probe_sources.py
+      - requirements.txt
+      - requirements-probe.txt
+      - data/source_probe_samples.json
+
+permissions:
+  contents: read
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      PYTHONUNBUFFERED: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: |
+            requirements.txt
+            requirements-probe.txt
+      - name: Install probe dependencies
+        run: pip install -r requirements-probe.txt
+      - name: Check diagnostic behavior
+        run: python -m unittest discover -s tests -p test_probe_sources.py
+      - name: Measure source accessibility
+        run: python scripts/probe_sources.py --samples-file data/source_probe_samples.json --output-dir "$RUNNER_TEMP/source-probe"
+      - name: Publish run summary
+        if: always()
+        run: |
+          if [ -f "$RUNNER_TEMP/source-probe/summary.md" ]; then
+            cat "$RUNNER_TEMP/source-probe/summary.md" >> "$GITHUB_STEP_SUMMARY"
+          fi
+      - name: Upload diagnostic results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: source-probe-${{ github.run_id }}
+          path: ${{ runner.temp }}/source-probe/
+          retention-days: 3
+          if-no-files-found: warn

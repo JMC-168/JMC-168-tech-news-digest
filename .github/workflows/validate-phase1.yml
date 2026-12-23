@@ -1,0 +1,44 @@
+name: Validate V2 Phase 1
+on:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Python compile and unit tests
+        run: |
+          python -m py_compile scripts/update_digest.py scripts/article_analysis.py scripts/validate_build.py
+          python -m unittest discover -s tests -v
+      - name: Offline dry run and static page checks
+        run: |
+          python scripts/update_digest.py --dry-run --output /tmp/digest-offline.html
+          python scripts/validate_build.py /tmp/digest-offline.html
+          git diff --exit-code -- data/cache.json data/version.txt
+      - name: DOM interactions (favorites, mobile controls, full CSV)
+        run: |
+          npm install --prefix "$RUNNER_TEMP/digest-dom" --no-audit --no-fund linkedom@0.18.15
+          NODE_PATH="$RUNNER_TEMP/digest-dom/node_modules" node tests/check_interactions.cjs /tmp/digest-offline.html
+      - name: Isolated source preview (no translation key or deployment)
+        run: |
+          cp data/cache.json /tmp/digest-cache.json
+          cp data/version.txt /tmp/digest-version.txt
+          python scripts/update_digest.py --cache-file /tmp/digest-cache.json --version-file /tmp/digest-version.txt --output /tmp/digest-live.html --analysis-limit 12 --analysis-budget 90
+          python scripts/validate_build.py /tmp/digest-live.html
+      - uses: actions/upload-artifact@v4
+        with:
+          name: v2-phase1-preview
+          path: |
+            /tmp/digest-offline.html
+            /tmp/digest-live.html
+            /tmp/digest-cache.json
+          retention-days: 3

@@ -1,29 +1,81 @@
-# 科技资讯 HTML 汇总 — GitHub Actions 自动更新说明
+# 科技资讯自动更新：V2 第一阶段
 
-本代码包基于 **`V15`** 定稿模板制作，推送到 `JMC-168/JMC-168-tech-news-digest` 仓库的 `main` 分支后，即可每两天自动拉取最新文章、更新 `index.html` 并触发 Netlify 自动部署。
+四站 RSS 发现 → 按来源取正文/摘要 → 可配置规则分析与短证据 → 生成静态 HTML → GitHub Pages。
+无需新增付费服务、模型或 API Key；不上 ONNX。既有中文标题与可选 Gemini 翻译函数保持不变，未设置原有密钥时新文章仍显示英文。
 
-## 3 步快速部署
+## 合并与首次上线
 
-1. **上传代码包内容到仓库 `main` 分支**
-   - 解压本压缩包，将其中的全部文件和目录推送到 `JMC-168/JMC-168-tech-news-digest` 的 `main` 分支：
-     - `.github/workflows/update-digest.yml`
-     - `scripts/update_digest.py`
-     - `data/cache.json`、`data/version.txt`
-     - `template.html`、`requirements.txt`、`README_AUTO_UPDATE.md`
-   - **重要提示**：GitHub 网页端拖放上传有时会**忽略隐藏目录 `.github/`**。建议用 **GitHub Desktop / Git 命令行**推送，或在网页端点击 **Add file → Create new file** 手动新建 `.github/workflows/update-digest.yml` 并粘贴内容。
+1. 准备上线时，在仓库 **Settings → Pages → Build and deployment → Source** 选择 **GitHub Actions**。现有站点仍是旧的分支发布方式；本 PR 不提前修改线上设置。
+2. 合并经过复核的分支到 `main`，将触发更新与发布。
+3. **Actions → Update Tech News Digest → Run workflow**（分支 `main`），检查 `update` 与 `deploy` 均成功。站点地址保持 https://jmc-168.github.io/JMC-168-tech-news-digest/ 。
 
-2. **（可选）配置自动翻译密钥**
-   - 打开仓库 **Settings → Secrets and variables → Actions → New repository secret**。
-   - 新增名为 **`GEMINI_API_KEY`** 的 Secret，即可在每次跑出新文章时自动调用 Gemini API 翻译中文标题。
-   - **不配置也能正常运行**：缓存里已有的文章保留中文标题，新增文章自动使用英文标题 + 规则式 10 大类目与 4 步新老产品分类。
+工作流直接使用 `configure-pages@v5` → `upload-pages-artifact@v4` → `deploy-pages@v4`，发布只有 `index.html` 和 `.nojekyll` 的 `_site`。部署作业具有 `pages: write`、`id-token: write`，绑定 `github-pages` 环境；更新作业使用 `contents: write`。不依赖机器人推送触发另一个 Pages 构建。[GitHub 自定义工作流说明](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages)
 
-3. **手动测跑一次**
-   - 进入仓库 **Actions** 标签页 → 左侧选择 **Update Tech News Digest** → 点击 **Run workflow**。
-   - 等待约 1 分钟运行完成，若仓库根目录生成/更新了 `index.html`，Netlify 会自动重新部署上线。
+定时 `17 */12 * * *`，即北京时间 **08:17 / 20:17**，每天两次，也可手动运行。GitHub 调度可能延迟，无法保证绝不漏过来源的短 RSS 窗口。并发组覆盖取数、提交和部署，`cancel-in-progress: false`，防止本工作流互相覆盖。
 
-## 抓取策略说明
-- **Notebookcheck**：优先抓取 RSS `News.152.100.html`（单次 500 条 / 约 7.66 天）。
-- **PhoneArena**：优先抓取 RSS `/feed`（单次 50 条 / 约 3.78 天）+ `data/cache.json` 增量合并保留近 7 天。
-- **Android Headlines**：优先抓取 RSS `/feed`（单次 35 条 / 约 1.13 天，含全文与首图）+ `data/cache.json` 增量合并。
-- **Tech Advisor**：使用 `/news/tablets` HTML 列表兜底；若遇云服务器机房 IP 被拦截（403/超时），脚本会打印警告并保留缓存数据，不会崩溃或清空历史内容。
-- **本地验证命令**：`python scripts/update_digest.py --dry-run`
+只在文章、分析或实际重试状态发生变化时更新数据时间戳、递增版本并提交；单纯再次执行或重新渲染不生成时间戳提交。旧的 `--force-bump` 参数仅兼容命令，不会无变化递增版本。
+
+## 四站固定策略
+
+配置集中在 `data/analysis_config.json`；以下策略依据 Probe News Sources #1，而非每次自动探测切换。
+
+| 来源 | 发现 / 分析输入 | 请求文章 HTML |
+| --- | --- | --- |
+| Notebookcheck | RSS `News.152.100.html`（约 500 条）发现；提取文章正文 `article_html` | 是，有预算、重试与拦截熔断 |
+| Tech Advisor | `/feed` 的完整 `description`，记为 `rss_fulltext` | 否 |
+| Android Headlines | RSS `content:encoded`，记为 `rss_fulltext` | **否**，Probe 5/5 为 403 |
+| PhoneArena | RSS `description`，记为 `rss_summary` | **否**，Probe 5/5 为 403 |
+
+每篇按策略允许的 `rss_fulltext → article_html → rss_summary → title` 降级。禁用 HTML 的来源直接跳过该级；例如 Android Headlines 缺少 content:encoded 时使用 description，再降到标题。RSS 请求失败保留缓存，旧缓存未补分析时保留 `legacy_rule`。
+
+正文与 RSS 全文仅在本次内存中使用，不存入仓库。展示摘要保持原有 200 字符限制，分析输入不采用此展示截断。
+
+Notebookcheck 默认每次最多 100 次正文请求、总预算 360 秒、单次超时 12 秒、间隔 1 秒；新文章优先，其次最近文章。403/429 或验证码触发本轮来源熔断，其余文章仍可正常浏览摘要。初次失败后最多重试 3 次，间隔 12 / 24 / 72 小时，耗尽后标记 exhausted；retry 只存在于滚动 7 天文章窗口，离开窗口即删除。成功正文不因下一次只有摘要而降级，也不重复抓取未变化的成功正文。
+
+## 数据、证据与待复核
+
+`data/cache.json` schema 升至 2，原 URL 归一化函数、`norm_url`、收藏存储键和 60 天期限不变。新增顶层字段：
+
+| 字段 | 含义 |
+| --- | --- |
+| `product_stage` | upcoming / just_released / existing / unknown |
+| `event_type` | leak / teaser / launch / regional_launch / review / deal / update / other |
+| `evidence_source` | article_html / rss_fulltext / rss_summary / title / legacy_rule |
+| `evidence` | 最多 2 条、每条最多 180 个 Unicode 字符的原文短句 |
+| `reason_zh` | 配置模板生成的中文理由 |
+| `provisional` | 是否显示黄色“待复核” |
+| `fetch_status` | ok / blocked / missing / error / not_requested；与分类分开 |
+| `retry` | 窗口内失败文章的 attempts / next_at / last_status；耗尽时 exhausted 替代 next_at，非全文来源不建立 HTML 重试 |
+| `analysis_meta` | 规则版本与输入指纹，跳过未变化分析；不存全文或每次执行时间 |
+
+旧缓存原分类先保留，标记 `legacy_rule + provisional`，有新 RSS 或成功抓取后才补分析。403 只影响抓取状态，不自动把新品改成老产品，也不隐藏文章。
+
+规则先检查标题事件，再看与主体/机型有关的正文句子；未知、否定或冲突线索保守标待复核。摘要/标题来源始终待复核；较短全文、缺少直接支持句、评测未确定发布时间也待复核。规则不能保证识别所有机型、首次开售日期和跨句语义，需用短证据复核，不能把报道日期当作产品首发日期。
+
+固定回归：Lenovo Yoga foldable tablet leaks… 与 Motorola Razr Flex: Leaks and rumours… 均须为 `new / upcoming / leak`。
+
+## 页面与导出
+
+V19 字号、可展开英文原题、16:10 缩略图、固定收藏按钮、热点汇总行收藏、手机筛选抽屉角标、24px 置顶按钮、版本及北京时间更新戳保留。不添加可移除筛选标签栏。
+
+文章、热点、历史收藏底部增加默认收起的“判断依据”；首页增加轻量来源覆盖条和第 4 个默认收起说明面板。旧收藏快照没有分析字段时按旧规则展示，新收藏同时保存分析快照，收藏键不变。
+
+**导出全部 CSV** 不受当前页面、搜索、筛选或热点汇总影响，导出当前文章全集及未过期的历史收藏，按原键去重。原 12 列次序不变，追加 **产品阶段、事件类型、判断来源、判断依据、中文理由**，合计 17 列，UTF-8 BOM。
+
+## 验证
+
+```sh
+pip install -r requirements.txt
+python3 -m py_compile scripts/update_digest.py scripts/article_analysis.py scripts/validate_build.py
+python3 -m unittest discover -s tests -v
+python3 scripts/update_digest.py --dry-run --output /tmp/digest-preview.html
+python3 scripts/validate_build.py /tmp/digest-preview.html
+```
+
+`--dry-run` 完全离线，不写缓存或版本。验证脚本检查占位符、每篇收起的依据、证据长度、V19 控件，并对各段内联 JS 运行 `node --check`（需要 Node.js）。单元测试覆盖四站降级、禁止 HTML、两条泄露回归、证据上限、重试窗口、旧缓存/收藏兼容和重复更新零变化。
+
+`Validate V2 Phase 1` PR 工作流在临时缓存中额外实抓预览（最多 12 次 Notebookcheck 正文请求、90 秒），不带翻译密钥、不推送、不部署；预览产物仅保留 3 天。抓取成功率取决于当次网络与站点限制。
+
+前端交互可使用 `linkedom@0.18.15` 运行 `node tests/check_interactions.cjs /tmp/digest-preview.html`；PR 工作流会临时安装该测试依赖。它验证 DOM 行为，不等同真实浏览器的视觉验收。此次本地结果见 [V2 第一阶段验收记录](docs/V2_PHASE1_ACCEPTANCE.md)。
+
+基底核对：本分支创建时 `main` 为 `5a205a1`，模板已有用户列出的 V19 控件，但 `data/version.txt` 仍写 18。沿用实际计数，不凭空跳号；后续有实际数据变化才递增。

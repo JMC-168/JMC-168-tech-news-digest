@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
-  "last_updated": "2026-12-23T09:44:57+00:00",
-  "last_status": "新增 1 篇；分析/重试已同步",
+  "last_updated": "2026-12-23T10:41:46+00:00",
+  "last_status": "新增 8 篇；分析/重试已同步",
   "clusters": [
     {
       "title": "Razr Flex 27 欧洲与美国定价曝光，低于苹果三星竞品",
@@ -395,8 +395,13 @@
       "analysis_meta": {
         "rule_version": "v2-phase1-1",
         "input_hash": "54c631aa6e66998ad0746d6a52617656327bf4de930e2aa985319d1f9ed94d62",
-        "discovery_hash": ""
-      }
+        "discovery_hash": "",
+        "release_date_rule_version": "absolute-event-v1"
+      },
+      "release_date": "",
+      "release_date_kind": "",
+      "release_date_source": "",
+      "release_date_evidence": ""
     },
     {
       "url": "https://www.notebookcheck.net/Affordable-mini-PC-with-16-GB-RAM-Ryzen-5-APU-and-plenty-of-ports-arrives-on-shelves.1485386.0.html",
@@ -515,8 +520,13 @@
       "analysis_meta": {
         "rule_version": "v2-phase1-1",
         "input_hash": "8bc8c7eee71564cdbc978d6999cce4c4292275895f097798f90aada75aeadb8c",
-        "discovery_hash": "07b850f90b15a712f4e6b7bf6e74244fff90249273319e32f9cf259575be7d68"
-      }
+        "discovery_hash": "07b850f90b15a712f4e6b7bf6e74244fff90249273319e32f9cf259575be7d68",
+        "release_date_rule_version": "absolute-event-v1"
+      },
+      "release_date": "",
+      "release_date_kind": "",
+      "release_date_source": "",
+      "release_date_evidence": ""
     },
     {
       "url": "https://www.notebookcheck.net/Resident-Evil-creator-Shinji-Mikami-recorded-GTA-III-on-VHS-to-beg-Capcom-s-president-to-release-it-in-Japan.1486895.0.html",
@@ -667,8 +677,13 @@
       "analysis_meta": {
         "rule_version": "v2-phase1-1",
         "input_hash": "54bb51af306270dc7ef0f0bedfd441eccfcde551d1f15563ed72209baaaa1960",
-        "discovery_hash": "51b59066b71eef2032cb440fa62558723a373a59abb92cb9705f98c411dd5a12"
-      }
+        "discovery_hash": "51b59066b71eef2032cb440fa62558723a373a59abb92cb9705f98c411dd5a12",
+        "release_date_rule_version": "absolute-event-v1"
+      },
+      "release_date": "",
+      "release_date_kind": "",
+      "release_date_source": "",
+      "release_date_evidence": ""
     },
     {
       "url": "https://www.notebookcheck.net/Ex-Rockstar-dev-thinks-Red-Dead-Redemption-3-is-in-progress-with-AI-accelerating-release.1486802.0.html",
@@ -727,8 +742,13 @@
       "analysis_meta": {
         "rule_version": "v2-phase1-1",
         "input_hash": "cd13263b479b4f969db256cb1e4a6753b5c638e944b6edf404de7cc04de62524",
-        "discovery_hash": "041b105ee5466c13bf1aca031e29d0d38d0df95abb50a5e37ec578ecf1a8d0d1"
-      }
+        "discovery_hash": "041b105ee5466c13bf1aca031e29d0d38d0df95abb50a5e37ec578ecf1a8d0d1",
+        "release_date_rule_version": "absolute-event-v1"
+      },
+      "release_date": "",
+      "release_date_kind": "",
+      "release_date_source": "",
+      "release_date_evidence": ""
     },
     {
       "url": "https://www.notebookcheck.net/Microsoft-Surface-Laptop-Ultra-with-48GB-RAM-gets-huge-price-cut.1486854.0.html",
@@ -787,8 +807,13 @@
       "analysis_meta": {
         "rule_version": "v2-phase1-1",
         "input_hash": "4a77ab6953845fadf694c5977d76046838f3e6e765a56ae1dac8a40bbb9fb71c",
-        "discovery_hash": "b62bc29f50dbb79345ae1d3e421e87ca2a7261f93a83f1f776e794d2577e574c"
-      }
+        "discovery_hash": "b62bc29f50dbb79345ae1d3e421e87ca2a7261f93a83f1f776e794d2577e574c",
+        "release_date_rule_version": "absolute-event-v1"
+      },
+      "release_date": "",
+      "release_date_kind": "",
+      "release_date_source": "",
+      "release_date_evidence": ""
     },
     {
       "url": "https://www.phonearena.com/news/garmin-forerunner-70-great-price_id185746",
@@ -1152,6 +1177,278 @@
       }
     },
     {
+      "url": "https://www.notebookcheck.net/These-mouse-switches-let-gamers-customize-how-clicks-feel-and-sound.1486956.0.html",
+      "norm_url": "https://www.notebookcheck.net/these-mouse-switches-let-gamers-customize-how-clicks-feel-and-sound.1486956.0.html",
+      "title_zh": "",
+      "title_en": "These mouse switches let gamers customize how clicks feel and sound",
+      "summary": "Magnetic switches have become standard in gaming keyboards and are increasingly making their way into gaming mice. Building on this technology, Chinese peripheral manufacturer Rapoo has introduced an…",
+      "date": "2026-12-23",
+      "date_display": "2026-12-23 CET",
+      "region": "美国",
+      "source": "Notebookcheck",
+      "category": "cat-gaming",
+      "category_name": "游戏与主机",
+      "lifecycle": "old",
+      "is_featured": false,
+      "img": "https://www.notebookcheck.net/fileadmin/_processed_/webp/Notebooks/News/_nc5/Rapoo-q82-w672-h.webp",
+      "product_stage": "unknown",
+      "event_type": "launch",
+      "evidence_source": "article_html",
+      "evidence": [
+        "With the Logitech G Pro X2 Superstrike (currently $130 on Amazon), unveiled in September 2025, Logitech has already demonstrated the possibilities that arise from moving away from"
+      ],
+      "reason_zh": "发布线索的硬件主体尚未确认，保留原分类。",
+      "provisional": true,
+      "fetch_status": "ok",
+      "release_date": "",
+      "release_date_kind": "",
+      "release_date_source": "",
+      "release_date_evidence": "",
+      "analysis_meta": {
+        "rule_version": "v2-phase1-1",
+        "input_hash": "0d22a9f410d50187b522dbc5688d5807dfbfac28d308d34a72cc770992a81b75",
+        "discovery_hash": "d16914eec07e97b543c9ce0b00ebbd39381ae65f7e2eb4c1bd6eb4c93aea43bf"
+      }
+    },
+    {
+      "url": "https://www.notebookcheck.net/007-First-Light-loses-Steam-Deck-Verified-status-during-Steam-sale.1486532.0.html",
+      "norm_url": "https://www.notebookcheck.net/007-first-light-loses-steam-deck-verified-status-during-steam-sale.1486532.0.html",
+      "title_zh": "",
+      "title_en": "007 First Light loses Steam Deck Verified status during Steam sale",
+      "summary": "Valve has downgraded 007 First Light from Verified to Unsupported on Steam Deck over graphics performance. The James Bond game is still running on SteamOS. With the full game down to $34.99, the free…",
+      "date": "2026-12-23",
+      "date_display": "2026-12-23 CET",
+      "region": "美国",
+      "source": "Notebookcheck",
+      "category": "cat-deals-carrier",
+      "category_name": "促销与运营商",
+      "lifecycle": "old",
+      "is_featured": false,
+      "img": "https://www.notebookcheck.net/fileadmin/_processed_/webp/Notebooks/News/_nc5/teaser7481-png-q82-w672-h.webp",
+      "product_stage": "existing",
+      "event_type": "deal",
+      "evidence_source": "article_html",
+      "evidence": [
+        "007 First Light loses Steam Deck Verified status during Steam sale"
+      ],
+      "reason_zh": "主要报道已有产品的促销或降价。",
+      "provisional": true,
+      "fetch_status": "ok",
+      "release_date": "",
+      "release_date_kind": "",
+      "release_date_source": "",
+      "release_date_evidence": "",
+      "analysis_meta": {
+        "rule_version": "v2-phase1-1",
+        "input_hash": "01d2fcc32cadb3f00bb7fa429dea9aa12701bdb00643cb42f56d16e6208fd842",
+        "discovery_hash": "2b43c1bd6da8badb4ddfb877dddf250d6a145345ad0a1c7d91c3051ce19494b1"
+      }
+    },
+    {
+      "url": "https://www.notebookcheck.net/Jsaux-new-faceplate-turns-the-Steam-Machine-into-a-charging-dock-for-the-Steam-Controller.1486516.0.html",
+      "norm_url": "https://www.notebookcheck.net/jsaux-new-faceplate-turns-the-steam-machine-into-a-charging-dock-for-the-steam-controller.1486516.0.html",
+      "title_zh": "",
+      "title_en": "Jsaux' new faceplate turns the Steam Machine into a charging dock for the Steam Controller",
+      "summary": "Jsaux has unveiled a new faceplate for the Steam Machine that serves as a charging dock for the Steam Controller. The faceplate can also be used as a desktop charging stand.",
+      "date": "2026-12-23",
+      "date_display": "2026-12-23 CET",
+      "region": "美国",
+      "source": "Notebookcheck",
+      "category": "cat-gaming",
+      "category_name": "游戏与主机",
+      "lifecycle": "new",
+      "is_featured": false,
+      "img": "https://www.notebookcheck.net/fileadmin/_processed_/webp/Notebooks/News/_nc5/Jsaux-Chargeplate-q82-w672-h.webp",
+      "product_stage": "unknown",
+      "event_type": "other",
+      "evidence_source": "article_html",
+      "evidence": [
+        "Jsaux' new faceplate turns the Steam Machine into a charging dock for the Steam Controller"
+      ],
+      "reason_zh": "缺少一致的产品阶段线索，保留原分类并标记待复核。",
+      "provisional": true,
+      "fetch_status": "ok",
+      "release_date": "",
+      "release_date_kind": "",
+      "release_date_source": "",
+      "release_date_evidence": "",
+      "analysis_meta": {
+        "rule_version": "v2-phase1-1",
+        "input_hash": "4f880c62cd3b701a24d3dd81c2e07d710a94ac841ac4a2268cb5d145025f9a32",
+        "discovery_hash": "1f6d12945363ab6004d16dcf5e118977f6e5bdbb595e12a74b87064f12e45525"
+      }
+    },
+    {
+      "url": "https://www.notebookcheck.net/Gloomy-Redmi-Note-18-series-global-release-plans-revealed.1486248.0.html",
+      "norm_url": "https://www.notebookcheck.net/gloomy-redmi-note-18-series-global-release-plans-revealed.1486248.0.html",
+      "title_zh": "",
+      "title_en": "Gloomy Redmi Note 18 series global release plans revealed",
+      "summary": "Xiaomi recently launched the Redmi Note 18 series in China. Previous generations of the lineup have seen some overlap between their Chinese and global versions, but things could be different this tim…",
+      "date": "2026-12-23",
+      "date_display": "2026-12-23 CET",
+      "region": "美国",
+      "source": "Notebookcheck",
+      "category": "cat-phone",
+      "category_name": "手机",
+      "lifecycle": "old",
+      "is_featured": false,
+      "img": "https://www.notebookcheck.net/fileadmin/_processed_/webp/Notebooks/News/_nc5/redmi-note-18-pro-max-1-q82-w672-h.webp",
+      "product_stage": "unknown",
+      "event_type": "other",
+      "evidence_source": "article_html",
+      "evidence": [
+        "Gloomy Redmi Note 18 series global release plans revealed"
+      ],
+      "reason_zh": "缺少一致的产品阶段线索，保留原分类并标记待复核。",
+      "provisional": true,
+      "fetch_status": "ok",
+      "release_date": "",
+      "release_date_kind": "",
+      "release_date_source": "",
+      "release_date_evidence": "",
+      "analysis_meta": {
+        "rule_version": "v2-phase1-1",
+        "input_hash": "ac2d8ab9c59c8d501a302c48be509fb8d242b48993e7de2595d5bd323109a6e0",
+        "discovery_hash": "7b4f3a86b5c97b668f355dfe5767d16d7f584ae7fef573c947f6db69d15e2984"
+      }
+    },
+    {
+      "url": "https://www.phonearena.com/news/fitbit-air-active-bundle-new-walmart-deal-unprecedented-discount_id185754",
+      "norm_url": "https://www.phonearena.com/news/fitbit-air-active-bundle-new-walmart-deal-unprecedented-discount_id185754",
+      "title_zh": "",
+      "title_en": "Stunning new Walmart deal saves you an unprecedented $30 on a Fitbit Air 'active bundle'",
+      "summary": "Google's first-ever screenless wearable is on sale at a new record high discount with a backup strap before Christmas.",
+      "date": "2026-12-23",
+      "date_display": "2026-12-23",
+      "region": "美国",
+      "source": "PhoneArena",
+      "category": "cat-deals-carrier",
+      "category_name": "促销与运营商",
+      "lifecycle": "old",
+      "is_featured": false,
+      "img": "https://m-cdn.phonearena.com/images/article/185754-two/Stunning-new-Walmart-deal-saves-you-an-unprecedented-30-on-a-Fitbit-Air-active-bundle.webp?1798022154",
+      "product_stage": "existing",
+      "event_type": "deal",
+      "evidence_source": "rss_summary",
+      "evidence": [
+        "Google's first-ever screenless wearable is on sale at a new record high discount with a backup strap before Christmas."
+      ],
+      "reason_zh": "主要报道已有产品的促销或降价。",
+      "provisional": true,
+      "fetch_status": "ok",
+      "release_date": "",
+      "release_date_kind": "",
+      "release_date_source": "",
+      "release_date_evidence": "",
+      "analysis_meta": {
+        "rule_version": "v2-phase1-1",
+        "input_hash": "24689268366adba6460196285e9cd663db3c0c56227808d4c12ffad0ea400405",
+        "discovery_hash": "c5527020090a9eddcbe9d47f367f165ded2cb2bc266a0f64ae9c00f325326108"
+      }
+    },
+    {
+      "url": "https://www.phonearena.com/news/motorolas-moto-ai-pin-packs-a-clever-privacy-trick-and-two-color-options_id185752",
+      "norm_url": "https://www.phonearena.com/news/motorolas-moto-ai-pin-packs-a-clever-privacy-trick-and-two-color-options_id185752",
+      "title_zh": "",
+      "title_en": "Motorola’s Moto AI Pin packs a clever privacy trick and two color options",
+      "summary": "Motorola is working on a wearable AI camera for its Qira AI assistant.",
+      "date": "2026-12-23",
+      "date_display": "2026-12-23",
+      "region": "美国",
+      "source": "PhoneArena",
+      "category": "cat-wearable",
+      "category_name": "手表与穿戴",
+      "lifecycle": "other",
+      "is_featured": false,
+      "img": "https://m-cdn.phonearena.com/images/article/185752-two/Motorolas-Moto-AI-Pin-packs-a-clever-privacy-trick-and-two-color-options.webp?1798022093",
+      "product_stage": "unknown",
+      "event_type": "other",
+      "evidence_source": "rss_summary",
+      "evidence": [
+        "Motorola is working on a wearable AI camera for its Qira AI assistant."
+      ],
+      "reason_zh": "缺少一致的产品阶段线索，保留原分类并标记待复核。",
+      "provisional": true,
+      "fetch_status": "ok",
+      "release_date": "",
+      "release_date_kind": "",
+      "release_date_source": "",
+      "release_date_evidence": "",
+      "analysis_meta": {
+        "rule_version": "v2-phase1-1",
+        "input_hash": "39eac14cd151a3f77bfbde2304070569dc5b2da4cc3e26db6332430a49413460",
+        "discovery_hash": "6a81e8e6eff5c5f8a42144969dc5ba1c409fc2d75911b2d5478c59cc1a1bfc8d"
+      }
+    },
+    {
+      "url": "https://www.phonearena.com/news/ipad-air-m4-13-inch-cyber-monday-bargain_id185753",
+      "norm_url": "https://www.phonearena.com/news/ipad-air-m4-13-inch-cyber-monday-bargain_id185753",
+      "title_zh": "",
+      "title_en": "You can once again grab the iPad Air M4 at its Cyber Monday price",
+      "summary": "This powerful iPad is a dream come true at $150 off.",
+      "date": "2026-12-23",
+      "date_display": "2026-12-23",
+      "region": "美国",
+      "source": "PhoneArena",
+      "category": "cat-tablet",
+      "category_name": "平板与阅读器",
+      "lifecycle": "old",
+      "is_featured": false,
+      "img": "https://m-cdn.phonearena.com/images/article/185753-two/You-can-once-again-grab-the-iPad-Air-M4-at-its-Cyber-Monday-price.webp?1798020710",
+      "product_stage": "unknown",
+      "event_type": "other",
+      "evidence_source": "rss_summary",
+      "evidence": [
+        "This powerful iPad is a dream come true at $150 off."
+      ],
+      "reason_zh": "缺少一致的产品阶段线索，保留原分类并标记待复核。",
+      "provisional": true,
+      "fetch_status": "ok",
+      "release_date": "",
+      "release_date_kind": "",
+      "release_date_source": "",
+      "release_date_evidence": "",
+      "analysis_meta": {
+        "rule_version": "v2-phase1-1",
+        "input_hash": "82f26f221eb9983ef4e8717b39dcb0f26247599175b308fa0894f275e611e2ff",
+        "discovery_hash": "8ecb7c0d299ba68c8d5e79333c4070c04ff9578733362e8126f790437742723d"
+      }
+    },
+    {
+      "url": "https://www.phonearena.com/news/apple-music-controls-missing-for-some-pixel-galaxy-watch-users_id185751",
+      "norm_url": "https://www.phonearena.com/news/apple-music-controls-missing-for-some-pixel-galaxy-watch-users_id185751",
+      "title_zh": "",
+      "title_en": "Some Pixel and Galaxy Watch users have lost access to a useful feature",
+      "summary": "A popular smartwatch feature has suddenly stopped working for some Pixel and Galaxy watch users.",
+      "date": "2026-12-23",
+      "date_display": "2026-12-23",
+      "region": "美国",
+      "source": "PhoneArena",
+      "category": "cat-wearable",
+      "category_name": "手表与穿戴",
+      "lifecycle": "old",
+      "is_featured": false,
+      "img": "https://m-cdn.phonearena.com/images/article/185751-two/Some-Pixel-and-Galaxy-Watch-users-have-lost-access-to-a-useful-feature.webp?1798019976",
+      "product_stage": "unknown",
+      "event_type": "other",
+      "evidence_source": "rss_summary",
+      "evidence": [
+        "A popular smartwatch feature has suddenly stopped working for some Pixel and Galaxy watch users."
+      ],
+      "reason_zh": "缺少一致的产品阶段线索，保留原分类并标记待复核。",
+      "provisional": true,
+      "fetch_status": "ok",
+      "release_date": "",
+      "release_date_kind": "",
+      "release_date_source": "",
+      "release_date_evidence": "",
+      "analysis_meta": {
+        "rule_version": "v2-phase1-1",
+        "input_hash": "07a81764775209104beb44fe62b451f38b734cb6469d5c36bed7251461d5aeea",
+        "discovery_hash": "1df5ec4d00d2d18fe3119adea3ed0e157c6abb983c8aa3afc4152a4ab390ed03"
+      }
+    },
+    {
       "url": "https://www.notebookcheck.net/oppo-set-to-launch-5g-smartphone-with-massive-12-000-mah-battery-up-to-12-gb-ram-and-512-gb-storage.1484977.0.html",
       "norm_url": "https://www.notebookcheck.net/oppo-set-to-launch-5g-smartphone-with-massive-12-000-mah-battery-up-to-12-gb-ram-and-512-gb-storage.1484977.0.html",
       "title_zh": "Oppo A7 Ultra 官宣配 12,000 mAh 大电池、最高 12GB+512GB",
@@ -1391,8 +1688,13 @@
       "analysis_meta": {
         "rule_version": "v2-phase1-1",
         "input_hash": "b3ffc6df81a7e5dcf09591457a3367299ce4b48ae952617a4e7d174a52bb1279",
-        "discovery_hash": "bd5926ba90442e408c1b261de56c5ddffa909f0bdaeb1c138a4381b64019352e"
-      }
+        "discovery_hash": "bd5926ba90442e408c1b261de56c5ddffa909f0bdaeb1c138a4381b64019352e",
+        "release_date_rule_version": "absolute-event-v1"
+      },
+      "release_date": "",
+      "release_date_kind": "",
+      "release_date_source": "",
+      "release_date_evidence": ""
     },
     {
       "url": "https://www.notebookcheck.net/GameSir-confirms-G7-Ultra-controller-is-coming-to-feature-four-back-buttons.1485421.0.html",
@@ -1452,8 +1754,13 @@
       "analysis_meta": {
         "rule_version": "v2-phase1-1",
         "input_hash": "4cfea5caf5fee30b9e0deaad540cf75c5e7b7ff0c321eb815f7a7e461e20b147",
-        "discovery_hash": "5db347a3fe6be339b8853ec350056ac5f125512806c3f4ebe0fcf27346b8b3e8"
-      }
+        "discovery_hash": "5db347a3fe6be339b8853ec350056ac5f125512806c3f4ebe0fcf27346b8b3e8",
+        "release_date_rule_version": "absolute-event-v1"
+      },
+      "release_date": "",
+      "release_date_kind": "",
+      "release_date_source": "",
+      "release_date_evidence": ""
     },
     {
       "url": "https://www.notebookcheck.net/Infinix-releases-new-MacBook-Neo-rival-with-14-inch-display-and-57-Wh-battery.1484962.0.html",
@@ -1542,8 +1849,13 @@
       "analysis_meta": {
         "rule_version": "v2-phase1-1",
         "input_hash": "f5ce06c429c8486e5e889dcd1a72d87ed34bffe486fdf45d383b0fd63760da2c",
-        "discovery_hash": "4d60b60f767830dc39642091deab00afd6e747cae4a8a24f5b511c41ad107710"
-      }
+        "discovery_hash": "4d60b60f767830dc39642091deab00afd6e747cae4a8a24f5b511c41ad107710",
+        "release_date_rule_version": "absolute-event-v1"
+      },
+      "release_date": "",
+      "release_date_kind": "",
+      "release_date_source": "",
+      "release_date_evidence": ""
     },
     {
       "url": "https://www.notebookcheck.net/Windows-games-are-running-on-PS5-consoles-joining-Linux-as-PC-alternative.1485873.0.html",
@@ -1602,8 +1914,13 @@
       "analysis_meta": {
         "rule_version": "v2-phase1-1",
         "input_hash": "b24b8a702d1def96601e8f892eddb1bcaf7b8f69ee3a311bd8c631c0af1e86b9",
-        "discovery_hash": "d82e9af145dea3a2f21d9278fdf038332d393982a72690cc5cfeec2666fccc9f"
-      }
+        "discovery_hash": "d82e9af145dea3a2f21d9278fdf038332d393982a72690cc5cfeec2666fccc9f",
+        "release_date_rule_version": "absolute-event-v1"
+      },
+      "release_date": "",
+      "release_date_kind": "",
+      "release_date_source": "",
+      "release_date_evidence": ""
     },
     {
       "url": "https://www.notebookcheck.net/Oppo-5G-phone-with-12-000-mAh-battery-up-to-12-GB-RAM-and-512-GB-storage-revealed.1484977.0.html",
@@ -1842,9 +2159,13 @@
       "fetch_status": "ok",
       "analysis_meta": {
         "rule_version": "v2-phase1-1",
-        "input_hash": "8a2fc957f0c3ac97b6c4b7607553fedc62ccc69e7ccf7e74a1217687e83f78d7",
-        "discovery_hash": "93acda4dcc3315059dd6413d8ac7812cc66da4b71ad885cc7b8312883150ec4e"
-      }
+        "input_hash": "72ece7da2bc23e07ee8aed5b2a500a938ea0f09056955459e9bd7d16261fb003",
+        "discovery_hash": "f772de807db76480936fefc8f13ec253a7e9d32c3d9271e14c6051db895c0032"
+      },
+      "release_date": "",
+      "release_date_kind": "",
+      "release_date_source": "",
+      "release_date_evidence": ""
     },
     {
       "url": "https://www.notebookcheck.net/Garmin-releases-new-rugged-smartwatch-beta-with-map-bug-fix.1486085.0.html",
@@ -1993,8 +2314,13 @@
       "analysis_meta": {
         "rule_version": "v2-phase1-1",
         "input_hash": "4fdab591a2bdb248bb152b8497a8774c5eedf42fba483a7552e00bfe5f4b21b6",
-        "discovery_hash": "b8e9bc6cb2d44de8d13726060fe5bd256fa85408870479d39bd6e9e1d3547d02"
-      }
+        "discovery_hash": "b8e9bc6cb2d44de8d13726060fe5bd256fa85408870479d39bd6e9e1d3547d02",
+        "release_date_rule_version": "absolute-event-v1"
+      },
+      "release_date": "",
+      "release_date_kind": "",
+      "release_date_source": "",
+      "release_date_evidence": ""
     },
     {
       "url": "https://www.notebookcheck.net/Already-a-massive-hit-The-SnowPod-metal-3D-printer-is-real-I-ve-seen-it-and-it-s-heavily-discounted.1486528.0.html",
@@ -2113,8 +2439,13 @@
       "analysis_meta": {
         "rule_version": "v2-phase1-1",
         "input_hash": "494c464168ab90c2546601b67fd1fb4608691ad62503b68bfd55893b35a69c2a",
-        "discovery_hash": "fefee5f1835fdda94c2f80ebe37f5511ae17540653828a696275830a2c76454d"
-      }
+        "discovery_hash": "fefee5f1835fdda94c2f80ebe37f5511ae17540653828a696275830a2c76454d",
+        "release_date_rule_version": "absolute-event-v1"
+      },
+      "release_date": "",
+      "release_date_kind": "",
+      "release_date_source": "",
+      "release_date_evidence": ""
     },
     {
       "url": "https://www.notebookcheck.net/Magnetic-Modue-Control-Deck-controls-Photoshop-smart-homes-and-games.1486519.0.html",
@@ -2294,8 +2625,13 @@
       "analysis_meta": {
         "rule_version": "v2-phase1-1",
         "input_hash": "dee0b39bd7274ffc9273ae3548af363a6df93dffd9855e95e5b280ac1f18d160",
-        "discovery_hash": "c65586629362cd4808887ad98477995fb25f148acf2fe6eb5431bedc27b925e3"
-      }
+        "discovery_hash": "c65586629362cd4808887ad98477995fb25f148acf2fe6eb5431bedc27b925e3",
+        "release_date_rule_version": "absolute-event-v1"
+      },
+      "release_date": "",
+      "release_date_kind": "",
+      "release_date_source": "",
+      "release_date_evidence": ""
     },
     {
       "url": "https://www.notebookcheck.net/Philips-launches-affordable-710-Hz-triple-mode-gaming-monitor.1486177.0.html",
@@ -2324,8 +2660,13 @@
       "analysis_meta": {
         "rule_version": "v2-phase1-1",
         "input_hash": "071a2e741bea0b9e1046b76660c5d1be778d2689cee5cbb68abc99ca3b43d9c0",
-        "discovery_hash": "38a293bf72762f381259f85da435547866c94a8997999c957aa432b87f85f760"
-      }
+        "discovery_hash": "38a293bf72762f381259f85da435547866c94a8997999c957aa432b87f85f760",
+        "release_date_rule_version": "absolute-event-v1"
+      },
+      "release_date": "",
+      "release_date_kind": "",
+      "release_date_source": "",
+      "release_date_evidence": ""
     },
     {
       "url": "https://www.notebookcheck.net/Xbox-Game-Pass-could-be-in-trouble-as-investigators-look-into-limited-Xbox-Cloud-Gaming-hours.1486325.0.html",
@@ -2384,8 +2725,13 @@
       "analysis_meta": {
         "rule_version": "v2-phase1-1",
         "input_hash": "6345ac36ce5be52b2027403fb0d43d3536167f2674f2ee7147e23577a3164816",
-        "discovery_hash": "ae2b3e3790be2f4b63317330f8892636544313fa477351160fd6798471fcc478"
-      }
+        "discovery_hash": "ae2b3e3790be2f4b63317330f8892636544313fa477351160fd6798471fcc478",
+        "release_date_rule_version": "absolute-event-v1"
+      },
+      "release_date": "",
+      "release_date_kind": "",
+      "release_date_source": "",
+      "release_date_evidence": ""
     },
     {
       "url": "https://www.notebookcheck.net/Intel-s-AI-chip-just-found-the-buyers-Nvidia-can-t-reach-and-the-numbers-are-huge.1486368.0.html",
@@ -2474,8 +2820,13 @@
       "analysis_meta": {
         "rule_version": "v2-phase1-1",
         "input_hash": "ee3f2869b1b434db402f53b41aa3353d697dc3a1fb7c1cda58255b1015fa97e6",
-        "discovery_hash": "79517340782d9ee6fa10c93050bc68fb89894a7d2e05576819a094a5eae05162"
-      }
+        "discovery_hash": "79517340782d9ee6fa10c93050bc68fb89894a7d2e05576819a094a5eae05162",
+        "release_date_rule_version": "absolute-event-v1"
+      },
+      "release_date": "",
+      "release_date_kind": "",
+      "release_date_source": "",
+      "release_date_evidence": ""
     },
     {
       "url": "https://www.notebookcheck.net/An-Earth-sized-exoplanet-was-discovered-by-an-amateur-astronomer.1486027.0.html",
@@ -2535,8 +2886,13 @@
       "analysis_meta": {
         "rule_version": "v2-phase1-1",
         "input_hash": "7a37a1d6c7f989895e489af7fcab142a5ceaea63798dbccb4cc317313a5bb1d6",
-        "discovery_hash": "d45a47e60d4826beaa14ce720629a6a53afedfc44e5d5122cf0eb44c813028a9"
-      }
+        "discovery_hash": "d45a47e60d4826beaa14ce720629a6a53afedfc44e5d5122cf0eb44c813028a9",
+        "release_date_rule_version": "absolute-event-v1"
+      },
+      "release_date": "",
+      "release_date_kind": "",
+      "release_date_source": "",
+      "release_date_evidence": ""
     },
     {
       "url": "https://www.notebookcheck.net/Leak-Insta360-Ace-Pro-3-Leica-action-cam-will-launch-globally-at-higher-price.1486329.0.html",
@@ -2775,8 +3131,13 @@
       "analysis_meta": {
         "rule_version": "v2-phase1-1",
         "input_hash": "3de2d95ce89d99d1d17327c90b13bf2bcd9e5629ac472bf22ef92335a3ba7dbd",
-        "discovery_hash": "9b09f5133272dbe72dff4447de7dd355934213226187aec3e1a60d1b1e874178"
-      }
+        "discovery_hash": "9b09f5133272dbe72dff4447de7dd355934213226187aec3e1a60d1b1e874178",
+        "release_date_rule_version": "absolute-event-v1"
+      },
+      "release_date": "",
+      "release_date_kind": "",
+      "release_date_source": "",
+      "release_date_evidence": ""
     },
     {
       "url": "https://www.notebookcheck.net/Retroid-Pocket-Flip-3-live-photos-show-all-colors-and-upgraded-design.1485905.0.html",
@@ -3016,8 +3377,13 @@
       "analysis_meta": {
         "rule_version": "v2-phase1-1",
         "input_hash": "144e1c332f8fc86479f5bae9943ea32de0972738a0fe6ec7cbf083a7ad846316",
-        "discovery_hash": "2238abd040793de8723e16410b222635519ffbd75cdf21592acddc6f3e174d74"
-      }
+        "discovery_hash": "2238abd040793de8723e16410b222635519ffbd75cdf21592acddc6f3e174d74",
+        "release_date_rule_version": "absolute-event-v1"
+      },
+      "release_date": "",
+      "release_date_kind": "",
+      "release_date_source": "",
+      "release_date_evidence": ""
     },
     {
       "url": "https://www.notebookcheck.net/A-2K-screen-for-US-199-This-tablet-puts-pressure-on-the-competition.1485417.0.html",
@@ -4581,8 +4947,13 @@
       "analysis_meta": {
         "rule_version": "v2-phase1-1",
         "input_hash": "2d45cf7583a701b0f43d97e6f3e0e875e0488518a23657c91e7be482d8f28d17",
-        "discovery_hash": "e3029c147d965ee4a3414600988f63df8f969847d600f7da6277f946ff59901e"
-      }
+        "discovery_hash": "e3029c147d965ee4a3414600988f63df8f969847d600f7da6277f946ff59901e",
+        "release_date_rule_version": "absolute-event-v1"
+      },
+      "release_date": "",
+      "release_date_kind": "",
+      "release_date_source": "",
+      "release_date_evidence": ""
     },
     {
       "url": "https://www.androidheadlines.com/2026/12/gemini-android-find-in-chat-collapse-replies.html",
@@ -4885,8 +5256,13 @@
       "analysis_meta": {
         "rule_version": "v2-phase1-1",
         "input_hash": "b0539580cc2d99589d97a38988cb343e9e8970203725cfd135894fdfdbb36d71",
-        "discovery_hash": "6564393feaef095b5e9b4e110a434112a4267ab3a1621e6aee1c099976c44a2d"
-      }
+        "discovery_hash": "6564393feaef095b5e9b4e110a434112a4267ab3a1621e6aee1c099976c44a2d",
+        "release_date_rule_version": "absolute-event-v1"
+      },
+      "release_date": "",
+      "release_date_kind": "",
+      "release_date_source": "",
+      "release_date_evidence": ""
     },
     {
       "url": "https://www.androidheadlines.com/2026/12/motorola-edge-2027-xt2709-fcc-filing.html",
@@ -5217,8 +5593,13 @@
       "analysis_meta": {
         "rule_version": "v2-phase1-1",
         "input_hash": "0394c110e34183366dd418678d348a7ca93d6c7372da8d79c7ac17e472c75007",
-        "discovery_hash": "7c1ab5bf01dbcc34c5f010e6ae903925fad4319c569d8f6b40a24d3acae25670"
-      }
+        "discovery_hash": "7c1ab5bf01dbcc34c5f010e6ae903925fad4319c569d8f6b40a24d3acae25670",
+        "release_date_rule_version": "absolute-event-v1"
+      },
+      "release_date": "",
+      "release_date_kind": "",
+      "release_date_source": "",
+      "release_date_evidence": ""
     },
     {
       "url": "https://www.phonearena.com/news/iphone-duo-2-could-still-beat-the-galaxy-z-fold-9-despite-lower-sales-than-initial-plans_id185708",
@@ -5795,8 +6176,13 @@
       "analysis_meta": {
         "rule_version": "v2-phase1-1",
         "input_hash": "540887d06e9113e28f2560b597118dd6b5c443f44eeafcfb66e2eae3f32d055b",
-        "discovery_hash": "7ad2abe908c1504975625f9b46aa0ccc9be40668669c2688e65d25d9784abad0"
-      }
+        "discovery_hash": "7ad2abe908c1504975625f9b46aa0ccc9be40668669c2688e65d25d9784abad0",
+        "release_date_rule_version": "absolute-event-v1"
+      },
+      "release_date": "",
+      "release_date_kind": "",
+      "release_date_source": "",
+      "release_date_evidence": ""
     },
     {
       "url": "https://www.notebookcheck.net/card-sized-android-phone-debuts-with-5g-connectivity-flip-up-camera-and-latest-chipset.1485086.0.html",
@@ -5885,8 +6271,13 @@
       "analysis_meta": {
         "rule_version": "v2-phase1-1",
         "input_hash": "0c994659a30e93a3256dae805a4ee3ccf713145b50cf6e48ad6e6adaf45b40e5",
-        "discovery_hash": "20ffd8b5d1d3e8c335c74f668e11ec21a41d7d7173994ab799fd003940876bcb"
-      }
+        "discovery_hash": "20ffd8b5d1d3e8c335c74f668e11ec21a41d7d7173994ab799fd003940876bcb",
+        "release_date_rule_version": "absolute-event-v1"
+      },
+      "release_date": "",
+      "release_date_kind": "",
+      "release_date_source": "",
+      "release_date_evidence": ""
     },
     {
       "url": "https://www.notebookcheck.net/global-launch-window-leaks-for-new-premium-wide-foldable-with-record-breaking-battery.1484960.0.html",
@@ -6541,8 +6932,13 @@
       "analysis_meta": {
         "rule_version": "v2-phase1-1",
         "input_hash": "4397eb4b0821ade3fe63be3483d60bb14414eadf43334c297185306e63459fc2",
-        "discovery_hash": ""
-      }
+        "discovery_hash": "",
+        "release_date_rule_version": "absolute-event-v1"
+      },
+      "release_date": "",
+      "release_date_kind": "",
+      "release_date_source": "",
+      "release_date_evidence": ""
     },
     {
       "url": "https://www.notebookcheck.net/pocket-sized-7-5-inch-tablet-revealed-with-up-to-512-gb-storage-and-400-volume-mode.1484947.0.html",
@@ -6632,8 +7028,13 @@
       "analysis_meta": {
         "rule_version": "v2-phase1-1",
         "input_hash": "ad11f93c29e3d85bbac40a3d8ce49098ad54559c3e6eab544078e7c7ab9ed82c",
-        "discovery_hash": "27905556ee8ca5898cb16f74a73f4eda6bd79067641161cc48ada76f1bbd27f2"
-      }
+        "discovery_hash": "27905556ee8ca5898cb16f74a73f4eda6bd79067641161cc48ada76f1bbd27f2",
+        "release_date_rule_version": "absolute-event-v1"
+      },
+      "release_date": "",
+      "release_date_kind": "",
+      "release_date_source": "",
+      "release_date_evidence": ""
     },
     {
       "url": "https://www.notebookcheck.net/large-screen-android-17-tablet-announced-with-2-2k-display-12-000-mah-battery-and-8-core-processor.1484266.0.html",
@@ -6662,8 +7063,13 @@
       "analysis_meta": {
         "rule_version": "v2-phase1-1",
         "input_hash": "2af1f684926503f2cd7e6d9e8e633ecb4cce1b4f103090c16431d30d74913cd9",
-        "discovery_hash": "3bbaeef44e2ce5a6a1580f921116d4b65f10164b2808e4cd858d25e3b0f33b3f"
-      }
+        "discovery_hash": "3bbaeef44e2ce5a6a1580f921116d4b65f10164b2808e4cd858d25e3b0f33b3f",
+        "release_date_rule_version": "absolute-event-v1"
+      },
+      "release_date": "",
+      "release_date_kind": "",
+      "release_date_source": "",
+      "release_date_evidence": ""
     },
     {
       "url": "https://www.notebookcheck.net/blackview-announces-13-2-inch-android-tablet-with-2-2k-display-and-12-000-mah-battery.1484266.0.html",
@@ -6692,8 +7098,13 @@
       "analysis_meta": {
         "rule_version": "v2-phase1-1",
         "input_hash": "5fa7bf8dd6bcf7d3f3c05f1d4a14787af20c09d5e477de97cc9d8b521e001305",
-        "discovery_hash": ""
-      }
+        "discovery_hash": "",
+        "release_date_rule_version": "absolute-event-v1"
+      },
+      "release_date": "",
+      "release_date_kind": "",
+      "release_date_source": "",
+      "release_date_evidence": ""
     },
     {
       "url": "https://www.androidheadlines.com/2026/12/samsungs-galaxy-studio-headphones-are-now-bluetooth-certified.html",
@@ -6753,8 +7164,13 @@
       "analysis_meta": {
         "rule_version": "v2-phase1-1",
         "input_hash": "4a038d2680b512507664a11cb0d73ae4fb317fab2b3ca58ca9d22e7ebb2ba02f",
-        "discovery_hash": "fb02907b70465333db4686400c7e2827e4a97f2633d8d208e779f7473313e250"
-      }
+        "discovery_hash": "fb02907b70465333db4686400c7e2827e4a97f2633d8d208e779f7473313e250",
+        "release_date_rule_version": "absolute-event-v1"
+      },
+      "release_date": "",
+      "release_date_kind": "",
+      "release_date_source": "",
+      "release_date_evidence": ""
     },
     {
       "url": "https://www.notebookcheck.net/hp-omen-transcend-14-mini-gaming-laptop-leaks-with-arm-chip.1485390.0.html",
@@ -6950,8 +7366,13 @@
       "analysis_meta": {
         "rule_version": "v2-phase1-1",
         "input_hash": "3886e7d55a40b432b339183eec388036213dd9992ef643a0653eb4eaa4e6d7d1",
-        "discovery_hash": "5093ee61193e734a35ce38747b763fbd9c5ac3d2e62b2f979832d13083f84e6a"
-      }
+        "discovery_hash": "5093ee61193e734a35ce38747b763fbd9c5ac3d2e62b2f979832d13083f84e6a",
+        "release_date_rule_version": "absolute-event-v1"
+      },
+      "release_date": "",
+      "release_date_kind": "",
+      "release_date_source": "",
+      "release_date_evidence": ""
     },
     {
       "url": "https://www.notebookcheck.net/downgrade-crisis-how-ai-makes-your-laptops-worse.1485144.0.html",
@@ -7010,8 +7431,13 @@
       "analysis_meta": {
         "rule_version": "v2-phase1-1",
         "input_hash": "891fc34cad96fff0a2a37e7699afce5555025a839b78b8279eb694b5784c10b5",
-        "discovery_hash": "ebfc523a299fd276dda293a1db07882025607bd663d02045834b0be9bc25ca39"
-      }
+        "discovery_hash": "ebfc523a299fd276dda293a1db07882025607bd663d02045834b0be9bc25ca39",
+        "release_date_rule_version": "absolute-event-v1"
+      },
+      "release_date": "",
+      "release_date_kind": "",
+      "release_date_source": "",
+      "release_date_evidence": ""
     },
     {
       "url": "https://www.notebookcheck.net/lenovo-launches-new-ai-desktop-with-ryzen-5-and-ddr4-ram-for-under-450.1484549.0.html",
@@ -8514,8 +8940,13 @@
       "analysis_meta": {
         "rule_version": "v2-phase1-1",
         "input_hash": "a9ae37ec025185ab7f47be4e6501b04ab159bf3bb02c6aaaad5e728dcb1f4242",
-        "discovery_hash": "5277e395e191a6369dcb440f0f10344f793cf9de646fb0b7f5af06619a06f2a1"
-      }
+        "discovery_hash": "5277e395e191a6369dcb440f0f10344f793cf9de646fb0b7f5af06619a06f2a1",
+        "release_date_rule_version": "absolute-event-v1"
+      },
+      "release_date": "",
+      "release_date_kind": "",
+      "release_date_source": "",
+      "release_date_evidence": ""
     },
     {
       "url": "https://www.androidheadlines.com/2026/12/samsung-the-first-look-teaser-tv-milestones-ces-2027.html",
@@ -9255,8 +9686,13 @@
       "analysis_meta": {
         "rule_version": "v2-phase1-1",
         "input_hash": "4d99f30eb1993f05ee5321fc3d467c87ee5a9d4a4cea1d0737b2379c24410af6",
-        "discovery_hash": "09deccc6a6355c5ed1692e7e5879d0c341700841914c0e8a89e5c495c1681304"
-      }
+        "discovery_hash": "09deccc6a6355c5ed1692e7e5879d0c341700841914c0e8a89e5c495c1681304",
+        "release_date_rule_version": "absolute-event-v1"
+      },
+      "release_date": "",
+      "release_date_kind": "",
+      "release_date_source": "",
+      "release_date_evidence": ""
     },
     {
       "url": "https://www.techadvisor.com/article/3318453/the-motorola-razr-flex-is-as-good-as-official.html",
@@ -9518,8 +9954,13 @@
       "analysis_meta": {
         "rule_version": "v2-phase1-1",
         "input_hash": "ab28b449837c5d166ef0757f73ca7bdf388e70f45eeb5b96fc1765a05bed72f2",
-        "discovery_hash": "809de72c4ac38235e2a52b6b8309e5da0428a42663f107d88acbfba87f107760"
-      }
+        "discovery_hash": "809de72c4ac38235e2a52b6b8309e5da0428a42663f107d88acbfba87f107760",
+        "release_date_rule_version": "absolute-event-v1"
+      },
+      "release_date": "",
+      "release_date_kind": "",
+      "release_date_source": "",
+      "release_date_evidence": ""
     },
     {
       "url": "https://www.notebookcheck.net/new-flagship-tipped-for-12-000-mah-battery-100-w-charging-and-8-8-mm-chassis.1484553.0.html",
@@ -9578,8 +10019,13 @@
       "analysis_meta": {
         "rule_version": "v2-phase1-1",
         "input_hash": "988367d7bd1acd15e5f34339cf1e2853f459da25e6896dedd258ec5490e8471f",
-        "discovery_hash": "a3e1a0f58e9f19a06d479041ca5252e889809f0645e60f4d86661bd3d7ce08bd"
-      }
+        "discovery_hash": "a3e1a0f58e9f19a06d479041ca5252e889809f0645e60f4d86661bd3d7ce08bd",
+        "release_date_rule_version": "absolute-event-v1"
+      },
+      "release_date": "",
+      "release_date_kind": "",
+      "release_date_source": "",
+      "release_date_evidence": ""
     },
     {
       "url": "https://www.notebookcheck.net/entry-level-snapdragon-5g-smartphone-with-7-500-mah-battery-and-up-to-12-gb-ram-unveiled.1483868.0.html",
@@ -9608,8 +10054,13 @@
       "analysis_meta": {
         "rule_version": "v2-phase1-1",
         "input_hash": "387e7700378de0ebbb9b13870afa7fc9d9264b7e5b14adf923603a5a2b988ed4",
-        "discovery_hash": "c72e34313320fa0f1e66467dc580ec414484318c6aca0c9fa7ac165db8a4df5c"
-      }
+        "discovery_hash": "c72e34313320fa0f1e66467dc580ec414484318c6aca0c9fa7ac165db8a4df5c",
+        "release_date_rule_version": "absolute-event-v1"
+      },
+      "release_date": "",
+      "release_date_kind": "",
+      "release_date_source": "",
+      "release_date_evidence": ""
     },
     {
       "url": "https://www.notebookcheck.net/affordable-android-smartphone-surfaces-with-6-gb-ram-120-hz-display-and-6800-mah-battery.1483760.0.html",
@@ -10000,8 +10451,13 @@
       "analysis_meta": {
         "rule_version": "v2-phase1-1",
         "input_hash": "b71c4dbb6160c678ac11ff681dd954d7c7042f5a42eb173f2e39abdc496f12ad",
-        "discovery_hash": ""
-      }
+        "discovery_hash": "",
+        "release_date_rule_version": "absolute-event-v1"
+      },
+      "release_date": "",
+      "release_date_kind": "",
+      "release_date_source": "",
+      "release_date_evidence": ""
     },
     {
       "url": "https://www.notebookcheck.net/china-memory-lenovo-thinkbook-14-first-mainstream-laptop-reviewed-with-cxmt-ram-and-ymtc-ssd.1484622.0.html",
@@ -10300,8 +10756,13 @@
       "analysis_meta": {
         "rule_version": "v2-phase1-1",
         "input_hash": "62534d257b8436a5ae6c84dc84fa1d78938ad494339286f56c0a678ede7647d1",
-        "discovery_hash": "56d0f8dda35ee1e7467ea58e4a928d0e0d4fe654d60140c91b651af03545021b"
-      }
+        "discovery_hash": "56d0f8dda35ee1e7467ea58e4a928d0e0d4fe654d60140c91b651af03545021b",
+        "release_date_rule_version": "absolute-event-v1"
+      },
+      "release_date": "",
+      "release_date_kind": "",
+      "release_date_source": "",
+      "release_date_evidence": ""
     },
     {
       "url": "https://www.notebookcheck.net/star-wars-knights-of-the-old-republic-remake-drops-ps5-exclusivity.1484591.0.html",
@@ -10979,8 +11440,13 @@
       "analysis_meta": {
         "rule_version": "v2-phase1-1",
         "input_hash": "8450c9b243bf24b147ff7448ba3c224010f1ded8d34f90aca59b3ef2e2251400",
-        "discovery_hash": "234f432c94a35efae6414568e7e5e333df5ba4fb54cfb54bbcae276e4ebb9333"
-      }
+        "discovery_hash": "234f432c94a35efae6414568e7e5e333df5ba4fb54cfb54bbcae276e4ebb9333",
+        "release_date_rule_version": "absolute-event-v1"
+      },
+      "release_date": "",
+      "release_date_kind": "",
+      "release_date_source": "",
+      "release_date_evidence": ""
     },
     {
       "url": "https://www.notebookcheck.net/Edifier-launches-WH950NB-Pro-Dolby-Audio-headphones-with-8-mic-ANC-and-dual-drivers-for-Hi-Res-Audio-enthusiasts.1484643.0.html",
@@ -11009,8 +11475,13 @@
       "analysis_meta": {
         "rule_version": "v2-phase1-1",
         "input_hash": "d3697d54073919b2b8b472c8804a64362c918dbef8e8467fbe54ed1f7e4470ca",
-        "discovery_hash": "a0d747dc53481e079a0bbf09c0db3afec305f2c3384b6ffa3d7fabdccf5c0e11"
-      }
+        "discovery_hash": "a0d747dc53481e079a0bbf09c0db3afec305f2c3384b6ffa3d7fabdccf5c0e11",
+        "release_date_rule_version": "absolute-event-v1"
+      },
+      "release_date": "",
+      "release_date_kind": "",
+      "release_date_source": "",
+      "release_date_evidence": ""
     },
     {
       "url": "https://www.notebookcheck.net/RTX-5060-gaming-laptop-from-MSI-with-240-Hz-display-gets-a-massive-48-discount.1484629.0.html",
@@ -11290,8 +11761,13 @@
       "analysis_meta": {
         "rule_version": "v2-phase1-1",
         "input_hash": "2a4d28b132d92e87e35723ac62e3040dac77c156c3caab35efca20e7707c4408",
-        "discovery_hash": "f819db6f0858641abb37986b3fdce7495f4af07ba56a0f1961bd8bf3aefd55ca"
-      }
+        "discovery_hash": "f819db6f0858641abb37986b3fdce7495f4af07ba56a0f1961bd8bf3aefd55ca",
+        "release_date_rule_version": "absolute-event-v1"
+      },
+      "release_date": "",
+      "release_date_kind": "",
+      "release_date_source": "",
+      "release_date_evidence": ""
     },
     {
       "url": "https://www.notebookcheck.net/more-core-specs-of-upcoming-mid-range-phone-with-10-080mah-battery-surface-in-new-leak.1483381.0.html",
@@ -11380,8 +11856,13 @@
       "analysis_meta": {
         "rule_version": "v2-phase1-1",
         "input_hash": "ff34d523bc1eab65e0320799cf77403616bcac7c67c14de1f93faeeb7d3eb6ef",
-        "discovery_hash": "f47656b066cf72157e81d25217c1b309ee0b5a7a2895a8c8416f07a87f367496"
-      }
+        "discovery_hash": "f47656b066cf72157e81d25217c1b309ee0b5a7a2895a8c8416f07a87f367496",
+        "release_date_rule_version": "absolute-event-v1"
+      },
+      "release_date": "",
+      "release_date_kind": "",
+      "release_date_source": "",
+      "release_date_evidence": ""
     },
     {
       "url": "https://www.notebookcheck.net/casio-s-upcoming-g-shock-frogman-leaks-with-300m-rating-mip-display-and-moonphase.1483845.0.html",
@@ -11471,8 +11952,13 @@
       "analysis_meta": {
         "rule_version": "v2-phase1-1",
         "input_hash": "08838ea2d27d759ba4343adbe9e6804df659ce4c0539361b7ae2d2ab977167f4",
-        "discovery_hash": ""
-      }
+        "discovery_hash": "",
+        "release_date_rule_version": "absolute-event-v1"
+      },
+      "release_date": "",
+      "release_date_kind": "",
+      "release_date_source": "",
+      "release_date_evidence": ""
     },
     {
       "url": "https://www.notebookcheck.net/compact-lenovo-5g-tablet-with-165-hz-display-and-dimensity-8300-opens-for-pre-order.1482735.0.html",
@@ -11531,8 +12017,13 @@
       "analysis_meta": {
         "rule_version": "v2-phase1-1",
         "input_hash": "13e4fd162786e16c3d33ed235b2bc68a082cb122568818481f24eddeeddc4ff2",
-        "discovery_hash": ""
-      }
+        "discovery_hash": "",
+        "release_date_rule_version": "absolute-event-v1"
+      },
+      "release_date": "",
+      "release_date_kind": "",
+      "release_date_source": "",
+      "release_date_evidence": ""
     },
     {
       "url": "https://www.notebookcheck.net/a-great-laptop-with-one-major-issue-samsung-galaxy-book6-pro-14-core-ultra-x7-review.1475726.0.html",
@@ -11742,8 +12233,13 @@
       "analysis_meta": {
         "rule_version": "v2-phase1-1",
         "input_hash": "0d7e5ed971568ebea963aab6f5bd7448c9adaf0fa680d335e44f45e6c93d8405",
-        "discovery_hash": "aef5ee85150bfcecfef72f346a33c4b1107e8ecfd4b528d3b2af05111be8b475"
-      }
+        "discovery_hash": "aef5ee85150bfcecfef72f346a33c4b1107e8ecfd4b528d3b2af05111be8b475",
+        "release_date_rule_version": "absolute-event-v1"
+      },
+      "release_date": "",
+      "release_date_kind": "",
+      "release_date_source": "",
+      "release_date_evidence": ""
     },
     {
       "url": "https://www.notebookcheck.net/compact-fanless-mini-pc-with-up-to-128-gb-ram-and-arc-b390-igpu-detailed-ahead-of-launch.1482390.0.html",
@@ -12481,8 +12977,13 @@
       "analysis_meta": {
         "rule_version": "v2-phase1-1",
         "input_hash": "08838ea2d27d759ba4343adbe9e6804df659ce4c0539361b7ae2d2ab977167f4",
-        "discovery_hash": "3bc1e28db573d1c298f3308b8e77c30a76952bf8d731b5846bd780bf148f4bc4"
-      }
+        "discovery_hash": "3bc1e28db573d1c298f3308b8e77c30a76952bf8d731b5846bd780bf148f4bc4",
+        "release_date_rule_version": "absolute-event-v1"
+      },
+      "release_date": "",
+      "release_date_kind": "",
+      "release_date_source": "",
+      "release_date_evidence": ""
     },
     {
       "url": "https://www.notebookcheck.net/Palm-sized-Intel-mini-PC-goes-global-with-triple-M-2-slots-and-2-5GbE-port.1483378.0.html",
@@ -12541,8 +13042,13 @@
       "analysis_meta": {
         "rule_version": "v2-phase1-1",
         "input_hash": "13e4fd162786e16c3d33ed235b2bc68a082cb122568818481f24eddeeddc4ff2",
-        "discovery_hash": "f9f83eed558d040de650b2744ef60dcfe356c11ba36f934539f2c3dfd31b6b5d"
-      }
+        "discovery_hash": "f9f83eed558d040de650b2744ef60dcfe356c11ba36f934539f2c3dfd31b6b5d",
+        "release_date_rule_version": "absolute-event-v1"
+      },
+      "release_date": "",
+      "release_date_kind": "",
+      "release_date_source": "",
+      "release_date_evidence": ""
     },
     {
       "url": "https://www.phonearena.com/news/garmin-vivoactive-6-50-usd-off_id185658",
@@ -13827,8 +14333,13 @@
       "analysis_meta": {
         "rule_version": "v2-phase1-1",
         "input_hash": "123a747fe77883f6d85860861b54e65759cde6d7d95c97add847340dfc2b4d7b",
-        "discovery_hash": "a4f06a6a833a4fdc9662e4dfdd9f5e4b1d0dcb423bf91fb04181d4fd5922da22"
-      }
+        "discovery_hash": "a4f06a6a833a4fdc9662e4dfdd9f5e4b1d0dcb423bf91fb04181d4fd5922da22",
+        "release_date_rule_version": "absolute-event-v1"
+      },
+      "release_date": "",
+      "release_date_kind": "",
+      "release_date_source": "",
+      "release_date_evidence": ""
     },
     {
       "url": "https://www.notebookcheck.net/xiaomi-s-harman-kardon-tuned-bluetooth-speaker-gets-a-stunning-red-variant.1482580.0.html",
@@ -14121,8 +14632,13 @@
       "analysis_meta": {
         "rule_version": "v2-phase1-1",
         "input_hash": "eaf8ad3ec699459218ad5d8c02f4c34b064cca88c9c4aa8529c21524a164cb2d",
-        "discovery_hash": "a87e3a82492f818cdf296e0d58a241a0bc5298526096df23c511e0fb7e4683ec"
-      }
+        "discovery_hash": "a87e3a82492f818cdf296e0d58a241a0bc5298526096df23c511e0fb7e4683ec",
+        "release_date_rule_version": "absolute-event-v1"
+      },
+      "release_date": "",
+      "release_date_kind": "",
+      "release_date_source": "",
+      "release_date_evidence": ""
     },
     {
       "url": "https://www.notebookcheck.net/oneplus-launches-140w-triple-port-gan-charger-for-50.1481750.0.html",
@@ -14271,8 +14787,13 @@
       "analysis_meta": {
         "rule_version": "v2-phase1-1",
         "input_hash": "b4832eef319dbe0648889c9a3ad14e1b22cbc523a894e4742714a597afeec3f5",
-        "discovery_hash": "bc61705803ba59836bea180be0b72077f45567415e3828e00540b2436adf2572"
-      }
+        "discovery_hash": "bc61705803ba59836bea180be0b72077f45567415e3828e00540b2436adf2572",
+        "release_date_rule_version": "absolute-event-v1"
+      },
+      "release_date": "",
+      "release_date_kind": "",
+      "release_date_source": "",
+      "release_date_evidence": ""
     },
     {
       "url": "https://www.notebookcheck.net/lenovo-gaming-laptop-leaks-with-up-to-128-gb-ram-20-core-cpu-and-nvidia-blackwell-gpu.1481230.0.html",
@@ -14896,8 +15417,13 @@
       "analysis_meta": {
         "rule_version": "v2-phase1-1",
         "input_hash": "53aa319c10692aa635f9c08335c8ba5e1c1b01f78ce54a4db7541639fd050cb4",
-        "discovery_hash": "7eaa126070c132b9892bf5c3bf996470f4cd151cb18fa8dec30a44c5a82bbb80"
-      }
+        "discovery_hash": "7eaa126070c132b9892bf5c3bf996470f4cd151cb18fa8dec30a44c5a82bbb80",
+        "release_date_rule_version": "absolute-event-v1"
+      },
+      "release_date": "",
+      "release_date_kind": "",
+      "release_date_source": "",
+      "release_date_evidence": ""
     },
     {
       "url": "https://www.phonearena.com/news/google-releases-android-18-beta-2_id185656",
@@ -16321,8 +16847,13 @@
       "analysis_meta": {
         "rule_version": "v2-phase1-1",
         "input_hash": "f697956250fdb62664e071eebbcedc07344b2f09da61663776db038aa9d09d10",
-        "discovery_hash": "fc82855caf702a9f186735b35af88f3885879a465e81a9724881edecf06840a9"
-      }
+        "discovery_hash": "fc82855caf702a9f186735b35af88f3885879a465e81a9724881edecf06840a9",
+        "release_date_rule_version": "absolute-event-v1"
+      },
+      "release_date": "",
+      "release_date_kind": "",
+      "release_date_source": "",
+      "release_date_evidence": ""
     },
     {
       "url": "https://www.notebookcheck.net/budget-friendly-smartphone-from-huawei-leaks-with-massive-battery.1481234.0.html",
@@ -16921,8 +17452,13 @@
       "analysis_meta": {
         "rule_version": "v2-phase1-1",
         "input_hash": "b3fc80a1f598c94f4239d4c7c4d6d9b0fd3cf95d0e84a278d59ff1e67ce3e3aa",
-        "discovery_hash": "51535ad054b55bfb8b3a08cf42134b3a47302abcf4237e0a0363388a0db7da68"
-      }
+        "discovery_hash": "51535ad054b55bfb8b3a08cf42134b3a47302abcf4237e0a0363388a0db7da68",
+        "release_date_rule_version": "absolute-event-v1"
+      },
+      "release_date": "",
+      "release_date_kind": "",
+      "release_date_source": "",
+      "release_date_evidence": ""
     },
     {
       "url": "https://www.notebookcheck.net/new-garmin-high-end-smartwatch-update-now-rolling-out.1481503.0.html",
@@ -17102,8 +17638,13 @@
       "analysis_meta": {
         "rule_version": "v2-phase1-1",
         "input_hash": "2f5c76db6c3b8f235adfc12f4d4444a38737a34b014eb03238f9a17b238d3668",
-        "discovery_hash": "412fd8cecc61d0b577990de2e48f5269009d8a8d6fcac3c6b9f1562fc5cc096d"
-      }
+        "discovery_hash": "412fd8cecc61d0b577990de2e48f5269009d8a8d6fcac3c6b9f1562fc5cc096d",
+        "release_date_rule_version": "absolute-event-v1"
+      },
+      "release_date": "",
+      "release_date_kind": "",
+      "release_date_source": "",
+      "release_date_evidence": ""
     },
     {
       "url": "https://www.phonearena.com/news/deleting-data-on-your-galaxy-watch-might-not-be-enough.-samsung-has-a-fix_id185635",
@@ -17178,8 +17719,13 @@
       "analysis_meta": {
         "rule_version": "v2-phase1-1",
         "input_hash": "f890019ab0c3d8c32eee7c632945016e7447a40fc4ee7f472f6d1163afe07d5f",
-        "discovery_hash": "f6f604227e972c3717f208fe1cb36b40609ae46394ffa315f050722d5ca77915"
-      }
+        "discovery_hash": "f6f604227e972c3717f208fe1cb36b40609ae46394ffa315f050722d5ca77915",
+        "release_date_rule_version": "absolute-event-v1"
+      },
+      "release_date": "",
+      "release_date_kind": "",
+      "release_date_source": "",
+      "release_date_evidence": ""
     },
     {
       "url": "https://www.notebookcheck.net/lenovo-teases-compact-8-8-inch-5g-tablet-with-165-hz-display-and-up-to-12-gb-ram.1480673.0.html",
@@ -17526,8 +18072,13 @@
       "analysis_meta": {
         "rule_version": "v2-phase1-1",
         "input_hash": "cf684166af8868bb8e33db33b28c471ac1eb08b80e39109d300b01363a09f82d",
-        "discovery_hash": "93e3384dd9fa2a6b95e502baf2f55ad7522c624cfdcb8c352a72cba013e86ea3"
-      }
+        "discovery_hash": "93e3384dd9fa2a6b95e502baf2f55ad7522c624cfdcb8c352a72cba013e86ea3",
+        "release_date_rule_version": "absolute-event-v1"
+      },
+      "release_date": "",
+      "release_date_kind": "",
+      "release_date_source": "",
+      "release_date_evidence": ""
     },
     {
       "url": "https://www.notebookcheck.net/ultra-compact-mini-pc-with-24-gb-ram-and-plenty-of-ports-detailed-ahead-of-launch.1480969.0.html",
@@ -17586,8 +18137,13 @@
       "analysis_meta": {
         "rule_version": "v2-phase1-1",
         "input_hash": "a7812d8dbe0fbefe31e5122c4b6a31655954b81937516c3c9277ba7c17c4816b",
-        "discovery_hash": "023b41c94ec661965ee785932f7433e5ac9c283b8bb08138d745d79dc47c24d5"
-      }
+        "discovery_hash": "023b41c94ec661965ee785932f7433e5ac9c283b8bb08138d745d79dc47c24d5",
+        "release_date_rule_version": "absolute-event-v1"
+      },
+      "release_date": "",
+      "release_date_kind": "",
+      "release_date_source": "",
+      "release_date_evidence": ""
     },
     {
       "url": "https://www.notebookcheck.net/japanese-brand-launches-lightweight-gaming-laptop-with-64-gb-ram-support-240-hz-display-and-rtx-graphics.1480528.0.html",
@@ -17616,8 +18172,13 @@
       "analysis_meta": {
         "rule_version": "v2-phase1-1",
         "input_hash": "a687ae630ebd0761469ef6c40cf09a5721f0e6d94e44f2a85639f1b7741306b1",
-        "discovery_hash": "f1e75b940e161214e8acd62974fc3dc79daccbd1e1a982f3b23b3edccffad4b4"
-      }
+        "discovery_hash": "f1e75b940e161214e8acd62974fc3dc79daccbd1e1a982f3b23b3edccffad4b4",
+        "release_date_rule_version": "absolute-event-v1"
+      },
+      "release_date": "",
+      "release_date_kind": "",
+      "release_date_source": "",
+      "release_date_evidence": ""
     },
     {
       "url": "https://www.notebookcheck.net/ultra-compact-lenovo-mini-pc-launches-with-80-gb-system-ram-and-powerful-dnpu.1480034.0.html",
@@ -17706,8 +18267,13 @@
       "analysis_meta": {
         "rule_version": "v2-phase1-1",
         "input_hash": "b3168a154e7571d9fee139225c9be91c2de4239a12efd596c3521a104f005d24",
-        "discovery_hash": "82512d66f933f28cef39a6a3241e67d7abcdcf2d8e8d79626e8131e0f246a042"
-      }
+        "discovery_hash": "82512d66f933f28cef39a6a3241e67d7abcdcf2d8e8d79626e8131e0f246a042",
+        "release_date_rule_version": "absolute-event-v1"
+      },
+      "release_date": "",
+      "release_date_kind": "",
+      "release_date_source": "",
+      "release_date_evidence": ""
     },
     {
       "url": "https://www.androidheadlines.com/2026/12/gta-6-dlc-isnt-confirmed-yet-but-has-been-talked-about-by-the-cast.html",
@@ -17909,8 +18475,13 @@
       "analysis_meta": {
         "rule_version": "v2-phase1-1",
         "input_hash": "891c29f00801467bc97e969f18980b93cede655fc31b0ef9fefbe77defb2298b",
-        "discovery_hash": "c63fc9a2a6b46dae680472c02a06657410a29810b5b20d6a1c53b9644cfe84a8"
-      }
+        "discovery_hash": "c63fc9a2a6b46dae680472c02a06657410a29810b5b20d6a1c53b9644cfe84a8",
+        "release_date_rule_version": "absolute-event-v1"
+      },
+      "release_date": "",
+      "release_date_kind": "",
+      "release_date_source": "",
+      "release_date_evidence": ""
     },
     {
       "url": "https://www.notebookcheck.net/epic-games-store-s-second-mystery-free-game-leaks-ahead-of-official-reveal.1481890.0.html",
@@ -18121,8 +18692,13 @@
       "analysis_meta": {
         "rule_version": "v2-phase1-1",
         "input_hash": "7492508348cbeff5e91ba9fe4f31d8a12e184298cac05c996eb583abc2b6fffb",
-        "discovery_hash": "600e7e48938e3d730c38253951b89aefe74e425db9072a3a236a3b295bb420ca"
-      }
+        "discovery_hash": "600e7e48938e3d730c38253951b89aefe74e425db9072a3a236a3b295bb420ca",
+        "release_date_rule_version": "absolute-event-v1"
+      },
+      "release_date": "",
+      "release_date_kind": "",
+      "release_date_source": "",
+      "release_date_evidence": ""
     },
     {
       "url": "https://www.notebookcheck.net/steam-deck-update-fixes-a-frustrating-offline-mode-limitation-dating-back-to-2022.1481718.0.html",
@@ -19600,8 +20176,13 @@
       "analysis_meta": {
         "rule_version": "v2-phase1-1",
         "input_hash": "2a945b821bd22df1ef34a0526fc8d8a879d8948631828b9b911b9a678567e14e",
-        "discovery_hash": "96f297afd751ad5bba877cd4325272bd7a4e10be286f47dd61be58f9a2098951"
-      }
+        "discovery_hash": "96f297afd751ad5bba877cd4325272bd7a4e10be286f47dd61be58f9a2098951",
+        "release_date_rule_version": "absolute-event-v1"
+      },
+      "release_date": "",
+      "release_date_kind": "",
+      "release_date_source": "",
+      "release_date_evidence": ""
     },
     {
       "url": "https://www.techadvisor.com/article/3315725/motorola-razr-flex-27-release-date-price-specs-rumours.html",
@@ -19975,8 +20556,13 @@
       "analysis_meta": {
         "rule_version": "v2-phase1-1",
         "input_hash": "476fd9b998e3fb5757626963ebcb2cc636880c85b61194cc035b632c1ac469ba",
-        "discovery_hash": "22165c91dfdddd20aa66177aec8ec07f7d59dd13713208ee1c32404fd91993f7"
-      }
+        "discovery_hash": "22165c91dfdddd20aa66177aec8ec07f7d59dd13713208ee1c32404fd91993f7",
+        "release_date_rule_version": "absolute-event-v1"
+      },
+      "release_date": "",
+      "release_date_kind": "",
+      "release_date_source": "",
+      "release_date_evidence": ""
     },
     {
       "url": "https://www.notebookcheck.net/honor-magic-9-pro-max-arrives-in-lucky-red.1480840.0.html",
@@ -20065,8 +20651,13 @@
       "analysis_meta": {
         "rule_version": "v2-phase1-1",
         "input_hash": "7dff53f57beaf177a556a1f89bd99e125a38b3ad842e388a5cd56d079dfcda14",
-        "discovery_hash": "d4e48ad7f14a16869ab5053c5e07da1886957dfea86ef79c7be8b9c096ae81f0"
-      }
+        "discovery_hash": "d4e48ad7f14a16869ab5053c5e07da1886957dfea86ef79c7be8b9c096ae81f0",
+        "release_date_rule_version": "absolute-event-v1"
+      },
+      "release_date": "",
+      "release_date_kind": "",
+      "release_date_source": "",
+      "release_date_evidence": ""
     },
     {
       "url": "https://www.notebookcheck.net/samsung-galaxy-s27-ultra-what-cinematic-video-will-look-like.1480678.0.html",
@@ -20125,8 +20716,13 @@
       "analysis_meta": {
         "rule_version": "v2-phase1-1",
         "input_hash": "719d7a660ba99261dbae1e67c3d358b8ab3f01bdfd6622e4e90bcac50020cfea",
-        "discovery_hash": "68d8149f958ee9b79ed3b2347d3ace8ed268eb45d92ea5cc76fe3cf41dedd07a"
-      }
+        "discovery_hash": "68d8149f958ee9b79ed3b2347d3ace8ed268eb45d92ea5cc76fe3cf41dedd07a",
+        "release_date_rule_version": "absolute-event-v1"
+      },
+      "release_date": "",
+      "release_date_kind": "",
+      "release_date_source": "",
+      "release_date_evidence": ""
     },
     {
       "url": "https://www.notebookcheck.net/apple-iphone-duo-stuns-with-exceptional-durability-after-over-1-08-million-folds.1479835.0.html",
@@ -20215,8 +20811,13 @@
       "analysis_meta": {
         "rule_version": "v2-phase1-1",
         "input_hash": "a73fa8759f2473e40b56adc38d7ddab3bf02c78df2f60e1d29994e6b021070ee",
-        "discovery_hash": "a97988c38d620c7dd7ca47eb6d94fec19eb475d24f545b5aa8ba6cf03ca45c6e"
-      }
+        "discovery_hash": "a97988c38d620c7dd7ca47eb6d94fec19eb475d24f545b5aa8ba6cf03ca45c6e",
+        "release_date_rule_version": "absolute-event-v1"
+      },
+      "release_date": "",
+      "release_date_kind": "",
+      "release_date_source": "",
+      "release_date_evidence": ""
     },
     {
       "url": "https://www.notebookcheck.net/hmd-solo-2-leaks-as-affordable-mid-range-smartphone-with-unusual-design.1480104.0.html",
@@ -20672,8 +21273,13 @@
       "analysis_meta": {
         "rule_version": "v2-phase1-1",
         "input_hash": "a232a4bc1b28cc743ed4e6d432747024ab9e9e150d78a50136f97d41a0a87b0b",
-        "discovery_hash": "f6545291c2e12a1b9574c59a82f1c09e591dbb5f96a3a5ac333cf7619b220b73"
-      }
+        "discovery_hash": "f6545291c2e12a1b9574c59a82f1c09e591dbb5f96a3a5ac333cf7619b220b73",
+        "release_date_rule_version": "absolute-event-v1"
+      },
+      "release_date": "",
+      "release_date_kind": "",
+      "release_date_source": "",
+      "release_date_evidence": ""
     },
     {
       "url": "https://www.notebookcheck.net/casio-s-kevlar-strapped-gravitymaster-pilot-watch-with-tough-mvt-2-now-available-in-the-us.1480922.0.html",
@@ -21222,8 +21828,13 @@
       "analysis_meta": {
         "rule_version": "v2-phase1-1",
         "input_hash": "e48a32cfb2a25b36518f585122b95cb8129a3f0af5c617b86472a514b7927a4a",
-        "discovery_hash": "f08c3bcbe4935f3f51ce7fe2badfa17352c654cfd09249ab3438ef66bffdfd39"
-      }
+        "discovery_hash": "f08c3bcbe4935f3f51ce7fe2badfa17352c654cfd09249ab3438ef66bffdfd39",
+        "release_date_rule_version": "absolute-event-v1"
+      },
+      "release_date": "",
+      "release_date_kind": "",
+      "release_date_source": "",
+      "release_date_evidence": ""
     },
     {
       "url": "https://www.notebookcheck.net/new-49-g-magnesium-skeleton-gaming-mouse-launches-with-8k-polling-preorders-open.1480470.0.html",
@@ -21342,8 +21953,13 @@
       "analysis_meta": {
         "rule_version": "v2-phase1-1",
         "input_hash": "5440e118aa219c5c214c6bf3b578e3f584b925981cd2afc0014a7fcbd7f8dd26",
-        "discovery_hash": "d788fc63e418b644b311a7325f8d9f53ab87d5b9c947b81309f482c32d015af6"
-      }
+        "discovery_hash": "d788fc63e418b644b311a7325f8d9f53ab87d5b9c947b81309f482c32d015af6",
+        "release_date_rule_version": "absolute-event-v1"
+      },
+      "release_date": "",
+      "release_date_kind": "",
+      "release_date_source": "",
+      "release_date_evidence": ""
     },
     {
       "url": "https://www.notebookcheck.net/philips-intros-premium-gaming-monitor-with-penta-tandem-qd-oled-panel-and-lots-of-ports.1480045.0.html",
@@ -22689,8 +23305,13 @@
       "analysis_meta": {
         "rule_version": "v2-phase1-1",
         "input_hash": "82747bde72d2ed24757591924c7d059952000f9d31b2619aa9fe2742be1e3a2e",
-        "discovery_hash": "75c312b1c8a69e232bfad36305bf46c2cbc3df5d18b49c36b420463467be11f7"
-      }
+        "discovery_hash": "75c312b1c8a69e232bfad36305bf46c2cbc3df5d18b49c36b420463467be11f7",
+        "release_date_rule_version": "absolute-event-v1"
+      },
+      "release_date": "",
+      "release_date_kind": "",
+      "release_date_source": "",
+      "release_date_evidence": ""
     },
     {
       "url": "https://www.phonearena.com/news/galaxy-watch-8-amazon-limited-time-deal_id185622",
@@ -23246,8 +23867,13 @@
       "analysis_meta": {
         "rule_version": "v2-phase1-1",
         "input_hash": "00d42c305c8f9c55a42706868d9cbfa05c77362c0f67881b2698f4a0fae3fc1e",
-        "discovery_hash": "37cd9ddff08e6d330fb2bcf61b83b9ecb90f599cd4ab18a90da416c2e859a7c7"
-      }
+        "discovery_hash": "37cd9ddff08e6d330fb2bcf61b83b9ecb90f599cd4ab18a90da416c2e859a7c7",
+        "release_date_rule_version": "absolute-event-v1"
+      },
+      "release_date": "",
+      "release_date_kind": "",
+      "release_date_source": "",
+      "release_date_evidence": ""
     },
     {
       "url": "https://www.notebookcheck.net/lg-unveils-new-micro-rgb-tv-with-four-color-backlight-ahead-of-ces-2027.1480471.0.html",

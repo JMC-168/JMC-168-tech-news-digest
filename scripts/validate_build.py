@@ -1,0 +1,40 @@
+"""Offline acceptance checks for placeholders, V19 controls and inline JavaScript."""
+import re
+import subprocess
+import sys
+import tempfile
+from pathlib import Path
+
+from bs4 import BeautifulSoup
+
+
+def validate(path):
+    text = Path(path).read_text(encoding="utf-8")
+    assert not re.search(r"__[A-Z][A-Z0-9_]*__|\{\{[A-Z_]+\}\}", text), "Unresolved placeholder"
+    soup = BeautifulSoup(text, "html.parser")
+    items = soup.select("section.cat-section:not(#history-favs-section) .feat-card, section.cat-section:not(#history-favs-section) .row-item")
+    assert items, "Empty article page"
+    assert len(soup.select("details.ev-fold")) == len(items), "Missing article evidence"
+    for fold in soup.select("details.ev-fold"):
+        assert not fold.has_attr("open"), "Evidence must default to collapsed"
+        quotes = fold.select(".ev-quote")
+        assert len(quotes) <= 2 and all(len(quote.get_text()) <= 180 for quote in quotes), "Evidence limit exceeded"
+    for selector in ("#mobile-filter-btn", "#mobile-filter-badge", "#fold-evidence", ".hb-ev-strip", "#home-version-tag", "#home-updated-tag"):
+        assert soup.select_one(selector), f"Missing V19/V2 control: {selector}"
+    assert len(soup.select("#overview > details.fold-panel")) == 4
+    assert not soup.select_one("#fold-evidence").has_attr("open")
+    for marker in ("hot-cluster-fav-btn", "导出全部 CSV", "bottom: 24px", "aspect-ratio: 16 / 10", "is-expanded"):
+        assert marker in text, f"Missing preserved V19 behavior: {marker}"
+    scripts = soup.find_all("script", src=False)
+    with tempfile.TemporaryDirectory(prefix="digest-js-") as directory:
+        for index, script in enumerate(scripts):
+            if script.get("type") in ("application/json", "application/ld+json"):
+                continue
+            js_file = Path(directory) / f"inline-{index}.js"
+            js_file.write_text(script.get_text(), encoding="utf-8")
+            subprocess.run(["node", "--check", str(js_file)], check=True)
+    print(f"[PASS] {len(items)} articles; collapsed evidence, V19 controls, placeholders and {len(scripts)} inline JS checked")
+
+
+if __name__ == "__main__":
+    validate(sys.argv[1] if len(sys.argv) > 1 else "index.html")

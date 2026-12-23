@@ -3022,6 +3022,115 @@ section, .cat-section, .overview, .fold-panel, #overview, #search-empty {
   }
 }
 
+/* === V20 Phase 1: Evidence fold & light Home coverage strip === */
+.hb-ev-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 8px;
+  padding: 6px 8px;
+  border-radius: 8px;
+  background: #f8fafc;
+  border: 1px dashed #e2e8f0;
+  font-size: 11.5px;
+  color: #64748b;
+}
+.hb-ev-strip b { color: #334155; font-weight: 600; }
+.ev-fold {
+  margin-top: 6px;
+  border: 1px solid #eef2f6;
+  border-radius: 8px;
+  background: #fafbfc;
+}
+.ev-fold[open] {
+  background: #f8fafc;
+  border-color: #dbe3ec;
+}
+.ev-summary {
+  list-style: none;
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 4px 9px;
+  font-size: 11.5px;
+  color: #64748b;
+  cursor: pointer;
+  user-select: none;
+}
+.ev-summary::-webkit-details-marker { display: none; }
+.ev-summary::before {
+  content: "▸";
+  font-size: 10px;
+  color: #94a3b8;
+  transition: transform 0.15s ease;
+}
+.ev-fold[open] .ev-summary::before { transform: rotate(90deg); }
+.ev-pill {
+  padding: 1px 6px;
+  border-radius: 999px;
+  font-size: 10.5px;
+  font-weight: 600;
+  background: #e2e8f0;
+  color: #475569;
+}
+.ev-src-article_html, .ev-src-rss_fulltext { background: #dcfce7; color: #166534; }
+.ev-src-rss_summary { background: #e0f2fe; color: #075985; }
+.ev-src-title, .ev-src-legacy_rule { background: #f1f5f9; color: #64748b; }
+.ev-prov { background: #fef3c7; color: #92400e; }
+.ev-body {
+  padding: 6px 10px 8px;
+  border-top: 1px solid #eef2f6;
+  font-size: 12px;
+  color: #475569;
+}
+.ev-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 5px;
+  font-size: 11.5px;
+}
+.ev-kv b { color: #0f172a; }
+.ev-reason {
+  line-height: 1.5;
+  color: #334155;
+  margin-bottom: 4px;
+}
+.ev-quote {
+  margin: 4px 0 0;
+  padding: 4px 8px;
+  border-left: 2px solid #cbd5e1;
+  background: #ffffff;
+  color: #64748b;
+  font-size: 11.5px;
+  line-height: 1.45;
+  border-radius: 0 4px 4px 0;
+}
+
+
+.ev-legend-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 8px;
+}
+.ev-legend-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: #334155;
+}
+.ev-legend-list .ev-pill {
+  flex-shrink: 0;
+  min-width: 64px;
+  text-align: center;
+  margin-top: 2px;
+}
+
 </style>
 </head>
 <body id="top">
@@ -3047,7 +3156,7 @@ section, .cat-section, .overview, .fold-panel, #overview, #search-empty {
 <button aria-pressed="false" class="side-action-btn side-fav-btn" id="side-fav-filter" title="查看当前与往期收藏（完整快照保留 60 天自动清理）" type="button">★ 我的收藏 (<span id="side-fav-count">0</span>)</button>
 </div>
 <button aria-pressed="false" class="side-action-btn side-hot-btn" id="side-hot-btn" title="查看跨站多报与同款热点话题簇" type="button"><span>热点 / 多站报道</span><span class="side-hot-pill" id="side-hot-count">__HOT_CLUSTER_COUNT__ 簇</span></button>
-<button class="side-action-btn side-export-btn" id="side-export-csv" title="导出当前筛选结果（UTF-8 BOM CSV）" type="button">导出全部 CSV</button>
+<button class="side-action-btn side-export-btn" id="side-export-csv" title="导出全部文章与历史收藏（UTF-8 BOM CSV，17 列）" type="button">导出全部 CSV</button>
 <button class="side-action-btn side-reset-btn is-hidden" id="side-reset-btn" type="button">重置筛选</button>
 <div class="side-fav-ttl-note">收藏自动保存快照，保留 60 天到期清理</div>
 </div>
@@ -3124,10 +3233,21 @@ section, .cat-section, .overview, .fold-panel, #overview, #search-empty {
 <li><strong>收藏按国家分类</strong>：开启 <code>★ 只看收藏</code> 后，列表顶部与「历史收藏」区块会<strong>按文章的 <code>region</code>（国家/地区）自动生成分类标签与分组</strong>（如 <code>全部国家 (N)</code>、<code>美国 (N)</code>，未来新增其他国家后会自动出现），防止不同国家的收藏混点。</li>
 <li><strong>左侧多维筛选与重置</strong>：搜索框（空格多词 AND、<code>Esc</code> 清空）、新老产品、时间筛选、地区与网站、只看收藏支持<strong>五维实时 AND 联动</strong>。只要任意一项条件生效，搜索框下方即会出现 <strong><code>重置筛选</code></strong> 按钮，一键清空恢复全部。</li>
 <li><strong>同款报道合并标记</strong>：跨站或同站高度重合的报道会标记为 <code>同款 ×N</code>（保留全部原文条目不删除），点击徽章即可在条目下方展开/收起「相关同款报道」列表并直达各站点原文。</li>
-<li><strong>导出 CSV</strong>：点击左侧栏 <code>导出 CSV</code> 会导出<strong>当前筛选条件下可见的全部文章</strong>（切换到 <code>★ 我的收藏</code> 时含当前可见的历史收藏快照），采用 <strong>UTF-8 带 BOM</strong> 编码（Excel 直接打开不乱码），共 12 列（含 <code>收藏备注</code> 剩余天数与到期日）。</li>
+<li><strong>导出全部 CSV</strong>：导出当前数据集全部文章与未过期的历史收藏，不受页面筛选或热点页影响。采用 <strong>UTF-8 带 BOM</strong> 编码，共 17 列，含原有收藏备注及新增的产品阶段、事件类型、判断来源、判断依据、中文理由。</li>
 </ul>
 </div>
 </details>
+<details class="fold-panel" id="fold-evidence">
+<summary class="fold-summary"><span class="fold-title">查看判断来源与“待复核”说明</span><span class="fold-hint">点击展开</span></summary>
+<div class="fold-body ev-legend-list">
+<p><span class="ev-pill ev-src-article_html">正文判断</span> 从文章 HTML 提取正文后进行规则判断；不保存冗余全文。</p>
+<p><span class="ev-pill ev-src-rss_fulltext">RSS 全文</span> 使用 Tech Advisor 的完整 RSS 摘要或 Android Headlines 的 content:encoded；是否完整取决于来源。</p>
+<p><span class="ev-pill ev-src-rss_summary">摘要判断</span> 使用 RSS 摘要；信息有限，标记待复核。</p>
+<p><span class="ev-pill ev-src-title">标题判断</span> 只有标题可用，标记待复核。</p>
+<p><span class="ev-pill ev-src-legacy_rule">旧规则</span> 尚未补分析的历史缓存沿用原有分类，标记待复核。</p>
+<p><span class="ev-pill ev-prov">待复核</span> 来源较弱、主体不清、阶段冲突或缺乏直接证据。它不代表抓取失败；403 等抓取状态单独保存，不隐藏文章。</p>
+<p>每篇最多两条 180 字符以内的原文短句。当前为可配置规则判断，不等同人工核实；收藏仍保存在本机 60 天。</p>
+</div></details>
 <div class="home-version-wrap"><span class="home-version-tag" id="home-version-tag">__HOME_VERSION_TAG__</span> <span class="home-version-tag nowrap-phrase" id="home-updated-tag">最近更新：{{LAST_UPDATED_BJ}}（北京时间）</span></div>
 </section>
 <div aria-live="polite" class="search-empty is-hidden" id="search-empty" role="status">
@@ -3338,6 +3458,35 @@ __CAT_SECTIONS_HTML__
       }
     }
 
+    var analysisLabels = __ANALYSIS_LABELS_JSON__;
+    function normalizeAnalysis(value) {
+      var data = value || {};
+      var source = Object.prototype.hasOwnProperty.call(analysisLabels.source_labels, data.evidence_source) ? data.evidence_source : "legacy_rule";
+      return {
+        product_stage: data.product_stage || "unknown", event_type: data.event_type || "other",
+        evidence_source: source, evidence: Array.isArray(data.evidence) ? data.evidence.slice(0, 2).map(function (s) { return Array.from(String(s)).slice(0, 180).join(""); }) : [],
+        reason_zh: data.reason_zh || "历史缓存尚未补做本阶段分析，暂沿用原有分类。",
+        provisional: source === "legacy_rule" || data.provisional !== false
+      };
+    }
+    function readAnalysis(el) {
+      try { return normalizeAnalysis(JSON.parse(el.getAttribute("data-analysis") || "null")); }
+      catch (e) { return normalizeAnalysis(null); }
+    }
+    function analysisCsv(value) {
+      var data = normalizeAnalysis(value);
+      return [analysisLabels.stage_labels[data.product_stage] || "尚待确认", analysisLabels.event_labels[data.event_type] || "其他事件",
+        analysisLabels.source_labels[data.evidence_source], data.evidence.join(" | "), data.reason_zh];
+    }
+    function renderEvidence(value) {
+      var data = normalizeAnalysis(value), labels = analysisCsv(data);
+      return '<details class="ev-fold"><summary class="ev-summary"><span>判断依据</span><span class="ev-pill ev-src-' + data.evidence_source + '">' + escHtml(labels[2]) + '</span>' +
+        (data.provisional ? '<span class="ev-pill ev-prov">待复核</span>' : '') + '</summary><div class="ev-body"><div class="ev-tags">' +
+        '<span class="ev-kv">阶段：<b>' + escHtml(labels[0]) + '</b></span><span class="ev-kv">事件：<b>' + escHtml(labels[1]) + '</b></span>' +
+        '<span class="ev-kv">来源：<b>' + escHtml(labels[2]) + '</b></span></div><div class="ev-reason">' + escHtml(data.reason_zh) + '</div>' +
+        data.evidence.map(function (quote) { return '<blockquote class="ev-quote">' + escHtml(quote) + '</blockquote>'; }).join('') + '</div></details>';
+    }
+
     function extractSnapshot(el, savedAtMs) {
       var isFeat = el.classList.contains("feat-card");
       var aEl = el.querySelector(isFeat ? ".feat-title-link" : ".row-title");
@@ -3357,6 +3506,7 @@ __CAT_SECTIONS_HTML__
         source: el.getAttribute("data-source") || "",
         category: sec ? (sec.getAttribute("id") || "") : "",
         categoryName: h2 ? h2.textContent.trim() : "",
+        analysis: readAnalysis(el),
         lifecycle: lc,
         lifecycleLabel: lcLabelMap[lc] || "非硬件 / 其他",
         img: imgEl ? (imgEl.getAttribute("src") || "") : "",
@@ -3455,6 +3605,7 @@ __CAT_SECTIONS_HTML__
             '<div class="row-main">' +
             '<a class="row-title" href="' + escHtml(s.url) + '" target="_blank" rel="noopener noreferrer">' + escHtml(s.titleZh || s.url) + '</a>' +
             (s.titleEn ? '<div class="row-en">' + escHtml(s.titleEn) + '</div>' : '') +
+            renderEvidence(s.analysis) +
             '</div>' +
             '<div class="row-meta">' +
             '<span class="lc-pill ' + lcc + '">' + escHtml(s.lifecycleLabel) + '</span>' +
@@ -3690,6 +3841,7 @@ __CAT_SECTIONS_HTML__
             '<div class="row-main">' +
             '<a class="row-title" href="' + escHtml(s.url) + '" target="_blank" rel="noopener noreferrer">' + escHtml(s.titleZh || s.url) + '</a>' +
             (s.titleEn ? '<div class="row-en">' + escHtml(s.titleEn) + '</div>' : '') +
+            renderEvidence(s.analysis) +
             '</div>' +
             '<div class="row-meta">' +
             '<span class="hist-pill">往期收藏</span>' +
@@ -4229,7 +4381,7 @@ __CAT_SECTIONS_HTML__
       }
     });
 
-    // CSV export (UTF-8 BOM, 12 columns)
+    // CSV export (UTF-8 BOM, 17 columns; full data set, independent of page filters)
     function csvCell(val) {
       var s = String(val == null ? "" : val);
       return /[",\r\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
@@ -4238,21 +4390,13 @@ __CAT_SECTIONS_HTML__
     if (sideExportBtn) {
       sideExportBtn.addEventListener("click", function () {
         pruneExpiredFavs();
-        var header = ["发布日期","地区","来源","产品类目","新老阶段","同款标记","已收藏","收藏备注","中文标题","英文原标题","原文链接","配图链接"];
+        var header = ["发布日期","地区","来源","产品类目","新老阶段","同款标记","已收藏","收藏备注","中文标题","英文原标题","原文链接","配图链接","产品阶段","事件类型","判断来源","判断依据","中文理由"];
         var lines = [header.map(csvCell).join(",")];
-        var tokens = parseTokens(currentQuery);
 
         sectionIndex.forEach(function (entry) {
-          if (viewMode === "browse" && selectedCatId !== "all" && entry.id !== selectedCatId) return;
           var items = entry.feats.concat(entry.rows);
           items.forEach(function (item) {
-            var qMatch = tokens.length === 0 || matchesTokens(item.text, tokens);
-            var dMatch = currentDate === "all" || item.date === currentDate;
-            var lMatch = currentFilter === "all" || item.lc === currentFilter;
-            var gMatch = matchesGeo(item.region, item.source, currentRegion, currentSource);
-            if (!(qMatch && dMatch && lMatch && gMatch)) return;
             var favEntry = favMap[item.favKey];
-            if (viewMode === "fav" && (!favEntry || (favCountry !== "all" && item.region !== favCountry))) return;
             var el = item.el;
             var aEl = el.querySelector(item.isFeat ? ".feat-title-link" : ".row-title");
             var enEl = el.querySelector(item.isFeat ? ".feat-en" : ".row-en");
@@ -4271,15 +4415,15 @@ __CAT_SECTIONS_HTML__
               enEl ? enEl.textContent.trim() : "",
               aEl ? (aEl.getAttribute("href") || "") : "",
               imgEl ? (imgEl.getAttribute("src") || "") : ""
-            ].map(csvCell).join(","));
+            ].concat(analysisCsv(readAnalysis(el))).map(csvCell).join(","));
           });
         });
 
-        if (viewMode === "fav") {
+        {
           Object.keys(favMap).forEach(function (k) {
             if (currentPageMap[k]) return;
             var s = favMap[k];
-            if (!s || !matchesSnapshotFilters(s, tokens)) return;
+            if (!s) return;
             var exp = getExpiryInfo(s.savedAt);
             lines.push([
               s.date || "",
@@ -4294,7 +4438,7 @@ __CAT_SECTIONS_HTML__
               s.titleEn || "",
               s.url || "",
               s.img || ""
-            ].map(csvCell).join(","));
+            ].concat(analysisCsv(s.analysis)).map(csvCell).join(","));
           });
         }
 

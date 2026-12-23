@@ -1,0 +1,34 @@
+{
+  "rule_version": "v2-phase1-1",
+  "window_days": 7,
+  "html_limit": 100,
+  "budget_seconds": 360,
+  "request_timeout": 12,
+  "request_delay": 1,
+  "minimum_body_chars": 200,
+  "evidence_limit": 2,
+  "evidence_chars": 180,
+  "retry_hours": [12, 24, 72],
+  "sources": {
+    "Notebookcheck": {"feed": "https://www.notebookcheck.net/News.152.100.html", "fulltext_field": null, "html": true},
+    "Tech Advisor": {"feed": "https://www.techadvisor.com/feed", "fulltext_field": "description", "html": false},
+    "Android Headlines": {"feed": "https://www.androidheadlines.com/feed", "fulltext_field": "content", "html": false},
+    "PhoneArena": {"feed": "https://www.phonearena.com/feed", "fulltext_field": null, "html": false}
+  },
+  "stage_labels": {"upcoming": "即将发布", "just_released": "刚刚发布", "existing": "现有产品", "unknown": "尚待确认"},
+  "event_labels": {"leak": "爆料 / 传闻", "teaser": "预告 / 预售", "launch": "发布 / 首销", "regional_launch": "地区上市", "review": "评测 / 上手", "deal": "促销 / 降价", "update": "软件 / 固件更新", "other": "其他事件"},
+  "source_labels": {"article_html": "正文判断", "rss_fulltext": "RSS 全文", "rss_summary": "摘要判断", "title": "标题判断", "legacy_rule": "旧规则"},
+  "hardware_pattern": "\\b(?:phones?|smartphones?|iphone|galaxy|pixel|razr|foldable|tablets?|laptops?|notebooks?|watches?|smartwatch|earbuds?|headphones?|routers?|cameras?|gpu|cpu|ssd|keyboards?|monitors?|garmin|redmi|ring|console|handheld)\\b",
+  "software_pattern": "\\b(?:chatgpt|openai|claude|gemini|ios \\d|windows \\d|one ui \\d|android \\d|apps?|software|operating system)\\b",
+  "negation_pattern": "\\b(?:will not|won't|is not|isn't|has not|hasn't|no plans to|may not|might not|not expected to)\\b",
+  "background_pattern": "\\b(?:last year|previous generation|predecessor)\\b",
+  "rules": [
+    {"event": "update", "stage": "existing", "lifecycle": "old", "pattern": "\\b(?:firmware|patch|updates?)\\b", "reason": "报道已上市设备的软件或固件更新。"},
+    {"event": "regional_launch", "stage": "existing", "lifecycle": "old", "pattern": "\\b(?:wider release|wider rollout|new markets|previously launched|already available)\\b", "reason": "报道已有型号进入其他市场或扩大销售范围。"},
+    {"event": "leak", "stage": "upcoming", "lifecycle": "new", "pattern": "\\b(?:leaks?|leaked|rumou?rs?|renders?|certification|customs|geekbench|fcc|spotted)\\b", "reason": "命中爆料、传闻或认证线索，主要报道待发布产品。"},
+    {"event": "teaser", "stage": "upcoming", "lifecycle": "new", "pattern": "\\b(?:teases?|teaser|upcoming|will launch|set to launch|coming soon|pre-orders?)\\b", "reason": "正文或标题包含预告、预售或未来发布表达。"},
+    {"event": "launch", "stage": "just_released", "lifecycle": "new", "pattern": "\\b(?:announces?|announced|unveils?|unveiled|launch(?:es|ed)?|goes official|first sale)\\b", "reason": "主要报道新型号的发布或首次开售事件。"},
+    {"event": "review", "stage": "unknown", "lifecycle": null, "pattern": "\\b(?:review|hands-on|unboxing|teardown|tested)\\b", "reason": "报道评测或上手，首次发布时间不足以确认时保留原分类。"},
+    {"event": "deal", "stage": "existing", "lifecycle": "old", "pattern": "\\b(?:deals?|discount|sale|coupon|bundle)\\b|\\d+%\\s+off", "reason": "主要报道已有产品的促销或降价。"}
+  ]
+}

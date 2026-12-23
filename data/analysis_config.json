@@ -9,6 +9,13 @@
   "evidence_limit": 2,
   "evidence_chars": 180,
   "retry_hours": [12, 24, 72],
+  "release_dates": {
+    "rule_version": "absolute-event-v1",
+    "event_pattern": "\\b(?P<first_sale>first (?:went on sale|sale)|went on sale for the first time)\\b|\\b(?P<launch>announc(?:ed|es)|unveil(?:ed|s)|launch(?:ed|es)|debut(?:ed|s)|introduc(?:ed|es)|released)\\b",
+    "reject_pattern": "\\b(?:will|would|expected|scheduled|planned|rumou?rs?|leaks?|might|could|not|never|predecessor|last year|compared|versus|vs|unlike|whereas)\\b",
+    "gap_reject_pattern": "\\b(?:until|shipping|delivery|discount|coupon|pre-?orders?|firmware|update|updated|published|publication|modified|posted|written|by|author|expires?|deadline|ends?|offer|promotion|deal|sale|before|after|while|but)\\b",
+    "subject_stop_words": "a an the is are of to for and or in on with new best phone smartphone tablet laptop watch review price specs specifications support display announces announced unveils unveiled launches launched debuts introduced released officially first sale"
+  },
   "sources": {
     "Notebookcheck": {"feed": "https://www.notebookcheck.net/News.152.100.html", "fulltext_field": null, "html": true},
     "Tech Advisor": {"feed": "https://www.techadvisor.com/feed", "fulltext_field": "description", "html": false},

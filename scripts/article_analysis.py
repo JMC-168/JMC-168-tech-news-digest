@@ -12,10 +12,11 @@ from pathlib import Path
 import requests
 import trafilatura
 from bs4 import BeautifulSoup
+from release_dates import DATE_FIELDS, attach_release_date
 
 
 CONFIG_PATH = Path(__file__).resolve().parents[1] / "data" / "analysis_config.json"
-ANALYSIS_FIELDS = ("product_stage", "event_type", "evidence_source", "evidence", "reason_zh", "provisional")
+ANALYSIS_FIELDS = ("product_stage", "event_type", "evidence_source", "evidence", "reason_zh", "provisional") + DATE_FIELDS
 STOP_WORDS = set("a an the is are of to for and or in on with new best phone smartphone tablet laptop watch review price specs specifications support display".split())
 
 
@@ -91,6 +92,10 @@ def analyze_article(item, text, source, config):
                       reason_zh="存在否定表达或相互冲突的阶段线索，保留原分类并等待复核。")
     if source in ("article_html", "rss_fulltext") and len(text) < config["minimum_body_chars"]:
         result["provisional"] = True
+    dated = dict(item, **result)
+    attach_release_date(dated, text, source, config)
+    result.update({key: dated[key] for key in DATE_FIELDS})
+    result["evidence"] = dated["evidence"]
     return result
 
 
@@ -126,7 +131,8 @@ def enrich_articles(items, config, session, now=None, new_urls=(), html_limit=No
     budget = config["budget_seconds"] if budget_seconds is None else budget_seconds
     deadline = time.monotonic() + budget
     new_urls = set(new_urls)
-    ordered = sorted(items, key=lambda item: (item.get("norm_url") in new_urls, item.get("date", "")), reverse=True)
+    date_version = config["release_dates"]["rule_version"]
+    ordered = sorted(items, key=lambda item: (item.get("norm_url") in new_urls, item.get("product_stage") == "just_released" and (item.get("analysis_meta") or {}).get("release_date_rule_version") != date_version, item.get("date", "")), reverse=True)
     blocked_sources = set()
     requests_made = 0
     changed = 0
@@ -151,7 +157,17 @@ def enrich_articles(items, config, session, now=None, new_urls=(), html_limit=No
         has_html = item["evidence_source"] == "article_html"
         same_discovery = not fresh or meta.get("discovery_hash") == discovery_hash
         current = meta.get("rule_version") == config["rule_version"]
-        can_html = policy.get("html", False) and not fulltext and not (has_html and current and same_discovery)
+        dates_current = meta.get("release_date_rule_version") == date_version
+        if item["product_stage"] == "just_released" and not dates_current:
+            retained = dict(item)
+            if attach_release_date(retained, "\n".join(item.get("evidence", [])), item["evidence_source"], config):
+                item.update({key: retained[key] for key in DATE_FIELDS})
+                item["evidence"] = retained["evidence"]
+                meta = dict(meta, release_date_rule_version=date_version)
+                item["analysis_meta"] = meta
+                dates_current = True
+        needs_date_body = item["product_stage"] == "just_released" and not dates_current
+        can_html = policy.get("html", False) and not fulltext and (needs_date_body or not (has_html and current and same_discovery))
         attempted = False
         if can_html and is_due(retry, now) and retry.get("attempts", 0) <= len(config["retry_hours"]) and item.get("source") not in blocked_sources and requests_made < limit and deadline - time.monotonic() > 2:
             requests_made += 1
@@ -179,11 +195,17 @@ def enrich_articles(items, config, session, now=None, new_urls=(), html_limit=No
             item.pop("retry", None)
         preserve_html = has_html and input_source != "article_html"
         should_analyze = input_source == "article_html" or fresh or (attempted and item["evidence_source"] == "legacy_rule")
+        analyzed = False
         if should_analyze and not preserve_html:
             fingerprint = hashlib.sha256((config["rule_version"] + input_source + item.get("title_en", "") + input_text).encode("utf-8")).hexdigest()
             if fingerprint != meta.get("input_hash"):
                 item.update(analyze_article(item, input_text, input_source, config))
                 item["analysis_meta"] = {"rule_version": config["rule_version"], "input_hash": fingerprint, "discovery_hash": discovery_hash}
+                analyzed = True
+        if item["product_stage"] == "just_released" and not preserve_html and (input_source == "article_html" or fresh):
+            if not analyzed:
+                attach_release_date(item, input_text, input_source, config)
+            item.setdefault("analysis_meta", {})["release_date_rule_version"] = date_version
         after = json.dumps(item, sort_keys=True, ensure_ascii=False)
         changed += before != after
     return {"changed": changed, "html_requests": requests_made}

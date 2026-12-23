@@ -15,6 +15,15 @@ async function main() {
     const url = 'https://history.example/' + stage;
     historyRecords[url] = {...old,url,titleZh:stageLabels[stage],analysis:{product_stage:stage,event_type:'other',evidence_source:'rss_summary',evidence:[],reason_zh:'阶段快照',provisional:true}};
   }
+  Object.assign(historyRecords['https://history.example/just_released'].analysis, {
+    release_date:'2026-12-21', release_date_kind:'launch', release_date_source:'rss_summary',
+    release_date_evidence:'Samsung Galaxy S26 was unveiled on December 21, 2026.'
+  });
+  for (const [suffix,raw] of [['missing',''],['invalid','2026-02-30']]) {
+    const url='https://history.example/just-released-'+suffix;
+    historyRecords[url]={...historyRecords['https://history.example/just_released'],url,
+      analysis:{...historyRecords['https://history.example/just_released'].analysis,release_date:raw}};
+  }
   store.set('tech_news_digest_favs_v2', JSON.stringify({...historyRecords,'https://history.example/expired':{...old,savedAt:Date.now()-61*86400000}}));
   const window = {document, scrollTo(){}, requestAnimationFrame(fn){fn();}};
   const context = vm.createContext({window,document,Date,Blob,console,
@@ -29,17 +38,43 @@ async function main() {
   assert.ok(articles.length);
   for (const article of articles) {
     const data = JSON.parse(article.getAttribute('data-analysis'));
-    assert.equal(article.querySelector('.ev-summary .ev-stage').textContent,stageLabels[data.product_stage]);
+    assert.equal(article.querySelector('.ev-summary .ev-stage-label').textContent,stageLabels[data.product_stage]);
   }
   assert.equal(document.querySelectorAll('#overview > .fold-panel').length,5);
   assert.ok(document.getElementById('fold-evidence'));
   assert.ok(document.getElementById('fold-product-stage'));
+  const stageButton=stage=>document.querySelector('.stage-btn[data-stage-filter="'+stage+'"]');
+  const visibleArticles=()=>articles.filter(article=>!article.classList.contains('is-hidden'));
+  for (const stage of Object.keys(stageLabels)) {
+    click(stageButton(stage));
+    assert.equal(window.__v15State().currentStage,stage);
+    assert.equal(visibleArticles().length,articles.filter(article=>JSON.parse(article.getAttribute('data-analysis')).product_stage===stage).length);
+    assert.ok(visibleArticles().every(article=>article.getAttribute('data-product-stage')===stage));
+    assert.equal(stageButton(stage).getAttribute('aria-pressed'),'true');
+    assert.ok(!document.getElementById('mobile-filter-badge').classList.contains('is-hidden'));
+  }
+  click(document.querySelector('.lc-btn[data-filter="new"]'));
+  click(document.querySelector('.geo-btn[data-source-filter="Notebookcheck"]'));
+  assert.equal(visibleArticles().length,articles.filter(article=>article.getAttribute('data-product-stage')==='unknown' && article.getAttribute('data-lifecycle')==='new' && article.getAttribute('data-source')==='Notebookcheck').length);
+  click(document.getElementById('side-reset-btn'));
+  assert.equal(window.__v15State().currentStage,'all');
+  assert.equal(visibleArticles().length,articles.length);
   click(document.getElementById('side-fav-filter'));
-  assert.equal(document.querySelectorAll('.hist-fav-item').length,4,'Expired favorite must be pruned');
+  assert.equal(document.querySelectorAll('.hist-fav-item').length,Object.keys(historyRecords).length,'Expired favorite must be pruned');
   assert.ok(document.querySelector('.hist-fav-item .ev-src-legacy_rule'),'Old snapshot must show legacy evidence');
   for (const label of Object.values(stageLabels)) {
-    assert.ok([...document.querySelectorAll('.hist-fav-item .ev-summary .ev-stage')].some(badge=>badge.textContent===label),'Historical favorites must show '+label);
+    assert.ok([...document.querySelectorAll('.hist-fav-item .ev-summary .ev-stage-label')].some(badge=>badge.textContent===label),'Historical favorites must show '+label);
   }
+  assert.equal(document.querySelectorAll('.hist-fav-item .ev-release-date').length,1);
+  assert.equal(document.querySelector('.hist-fav-item .ev-release-date').getAttribute('datetime'),'2026-12-21');
+  click(stageButton('just_released'));
+  assert.equal(window.__v15State().viewMode,'fav');
+  assert.equal(document.querySelectorAll('.hist-fav-item').length,3);
+  assert.equal(document.querySelectorAll('.hist-fav-item .ev-release-date').length,1);
+  click(stageButton('unknown'));
+  assert.equal(document.querySelectorAll('.hist-fav-item').length,1);
+  assert.equal(document.querySelectorAll('.hist-fav-item .ev-release-date').length,0);
+  click(stageButton('all'));
   assert.equal(document.querySelectorAll('.ev-prov').length,0);
   click(document.getElementById('side-hot-btn'));
   assert.equal(window.__v15State().viewMode,'hot');
@@ -47,6 +82,12 @@ async function main() {
   assert.ok(hotRows.length);
   assert.equal(document.querySelectorAll('.hot-row-item .ev-fold').length, hotRows.length);
   assert.equal(document.querySelectorAll('.hot-row-item .ev-summary .ev-stage').length,hotRows.length);
+  const hotLabel=hotRows[0].querySelector('.ev-stage-label').textContent;
+  const hotStage=Object.keys(stageLabels).find(key=>stageLabels[key]===hotLabel);
+  click(stageButton(hotStage));
+  assert.equal(window.__v15State().viewMode,'hot');
+  assert.ok([...document.querySelectorAll('.hot-row-item .ev-stage-label')].every(badge=>badge.textContent===hotLabel));
+  click(stageButton('all'));
   const bulk = document.querySelector('.hot-cluster-fav-btn');
   click(bulk);
   let saved = JSON.parse(store.get('tech_news_digest_favs_v2'));
@@ -66,6 +107,12 @@ async function main() {
   const search = document.getElementById('home-search-input');
   search.value='impossible-token-for-zero-results-123456789';
   search.dispatchEvent(new Event('input',{bubbles:true}));
+  click(stageButton('just_released'));
+  assert.ok(!document.getElementById('empty-reset-stage-btn').classList.contains('is-hidden'));
+  click(document.getElementById('empty-reset-stage-btn'));
+  assert.equal(window.__v15State().currentStage,'all');
+  assert.equal(window.__v15State().currentQuery,search.value);
+  click(stageButton('just_released'));
   click(document.getElementById('side-export-csv'));
   const csv = await blobs.at(-1).text();
   const rows = [], row = []; let cell='', quoted=false;
@@ -77,7 +124,7 @@ async function main() {
     else cell+=ch;
   }
   row.push(cell);rows.push(row);
-  assert.equal(rows.length, articles.length+5, 'CSV must contain full data set and four historical favorites despite active filters');
+  assert.equal(rows.length, articles.length+Object.keys(historyRecords).length+1, 'CSV must contain full data set and historical favorites despite active filters');
   assert.ok(rows.every(row=>row.length===17),'CSV must have 17 columns');
   assert.deepEqual(rows[0].slice(-5),['产品阶段','事件类型','判断来源','判断依据','中文理由']);
   const legacyRow = rows.find(row=>row[10]===old.url);

@@ -3209,6 +3209,10 @@ section, .cat-section, .overview, .fold-panel, #overview, #search-empty {
 </button>
 </div>
 </details>
+<details class="side-group" id="side-group-stage">
+<summary class="side-group-summary"><span class="side-group-title">产品阶段</span><span class="side-group-meta" id="side-meta-stage">全部 · __KPI_TOTAL__</span></summary>
+<div aria-label="按产品发布阶段筛选" class="side-group-body side-lc-group" role="group">__SIDE_STAGE_LIST__</div>
+</details>
 <details class="side-group" id="side-group-date">
 <summary class="side-group-summary"><span class="side-group-title">时间筛选</span><span class="side-group-meta" id="side-meta-date">全部 · __KPI_TOTAL__</span></summary>
 <div aria-label="按发布日期筛选" class="side-group-body side-date-group" role="group">__SIDE_DATE_LIST__</div>
@@ -3303,6 +3307,8 @@ section, .cat-section, .overview, .fold-panel, #overview, #search-empty {
 <p><span class="ev-pill ev-stage ev-stage-upcoming">即将发布</span> <span class="ev-pill ev-stage ev-stage-just_released">刚刚发布</span> <span class="ev-pill ev-stage ev-stage-existing">现有产品</span> <span class="ev-pill ev-stage ev-stage-unknown">尚待确认</span></p>
 <p>“即将发布”和“刚刚发布”对应新品方向，“现有产品”对应已有产品；部分“尚待确认”的记录会先保留原有新老分类，具体阶段仍显示“尚待确认”。</p>
 <p class="ev-legend-note">当前“刚刚发布”按文章中的发布或首销事件识别，尚未设置“上市后多少天仍算新品”的统一期限。</p>
+<p>能从描述同一产品发布或首次开售的句子中取得完整日期时，标签后显示日期，例如“刚刚发布 · 2026-12-23”。首销日期会注明“首销”。没有可确认的完整日期时只显示“刚刚发布”，不添加空白日期、占位符或文章发布时间。</p>
+<p>左侧“产品阶段”可选择全部阶段或四种阶段，支持与搜索、文章时间、新老分类、来源和产品分类共同筛选；手机端在“筛选”抽屉内使用。现有“时间筛选”按文章发布日期，阶段标签后的日期属于产品发布或首销事件。导出全部 CSV 仍导出文章全集。</p>
 <p><strong>事件类型</strong>进一步说明文章主要讲什么：爆料、预告、发布、地区上市、评测、促销、软件或固件更新，以及其他事件。</p>
 </section>
 <section class="ev-legend-section" aria-label="阶段与来源组合说明">
@@ -3346,7 +3352,7 @@ section, .cat-section, .overview, .fold-panel, #overview, #search-empty {
 </svg>
 <h3 class="search-empty-title">未找到匹配的内容</h3>
 <p class="search-empty-desc" id="search-empty-desc">尝试更换关键词，或清空搜索词与筛选条件。</p>
-<div class="search-empty-actions"><button class="search-empty-btn" id="empty-clear-btn" type="button">清空搜索</button><button class="search-empty-btn search-empty-btn-secondary is-hidden" id="empty-reset-filter-btn" type="button">重置产品阶段</button><button class="search-empty-btn search-empty-btn-secondary is-hidden" id="empty-reset-date-btn" type="button">重置时间筛选</button><button class="search-empty-btn search-empty-btn-secondary is-hidden" id="empty-reset-geo-btn" type="button">重置地区/网站</button><button class="search-empty-btn search-empty-btn-secondary is-hidden" id="empty-reset-all-btn" type="button">全部重置</button></div>
+<div class="search-empty-actions"><button class="search-empty-btn" id="empty-clear-btn" type="button">清空搜索</button><button class="search-empty-btn search-empty-btn-secondary is-hidden" id="empty-reset-filter-btn" type="button">重置新老分类</button><button class="search-empty-btn search-empty-btn-secondary is-hidden" id="empty-reset-stage-btn" type="button">清除产品阶段</button><button class="search-empty-btn search-empty-btn-secondary is-hidden" id="empty-reset-date-btn" type="button">重置时间筛选</button><button class="search-empty-btn search-empty-btn-secondary is-hidden" id="empty-reset-geo-btn" type="button">重置地区/网站</button><button class="search-empty-btn search-empty-btn-secondary is-hidden" id="empty-reset-all-btn" type="button">全部重置</button></div>
 </div>
 <div aria-live="polite" class="browse-context-bar is-view-hidden" id="browse-context-bar"><span class="browse-context-label" id="browse-context-label">当前浏览：全部类目</span><div class="browse-context-actions"><button class="browse-ctx-btn is-hidden" id="browse-all-cats-btn" type="button">查看全部类目</button><button class="browse-ctx-btn browse-ctx-home" id="browse-back-home-btn" type="button">返回主页</button></div></div>
 <section aria-label="热点与多站报道" class="hot-section is-view-hidden" id="hot-section"><div class="hot-toolbar"><div class="hot-toolbar-left"><h2 class="hot-heading">热点 / 多站报道</h2><span class="hot-summary" id="hot-summary">共 18 簇 · 去重 53 篇（跨站 14 簇 / 39 篇）</span></div><div aria-label="热点筛选模式" class="hot-tabs" role="group"><button aria-pressed="true" class="hot-tab is-active" data-hot-scope="all" type="button">全部同款热点</button><button aria-pressed="false" class="hot-tab" data-hot-scope="cross" type="button">跨站多报</button><button class="browse-ctx-btn" id="hot-toggle-all-btn" type="button">展开全部</button><button class="browse-ctx-btn browse-ctx-home" id="hot-back-home-btn" type="button">返回主页</button></div></div><div class="hot-clusters" id="hot-clusters"></div></section>
@@ -3388,6 +3394,7 @@ __CAT_SECTIONS_HTML__
     var viewMode = "home";
     var selectedCatId = "all";
     var currentFilter = "all";
+    var currentStage = "all";
     var currentDate = "all";
     var currentRegion = "all";
     var currentSource = "all";
@@ -3402,6 +3409,7 @@ __CAT_SECTIONS_HTML__
     var browseBackHomeBtn = document.getElementById("browse-back-home-btn");
 
     var lcButtons = Array.prototype.slice.call(document.querySelectorAll(".lc-btn[data-filter]"));
+    var stageButtons = Array.prototype.slice.call(document.querySelectorAll(".stage-btn[data-stage-filter]"));
     var dateButtons = Array.prototype.slice.call(document.querySelectorAll(".date-btn[data-date-filter]"));
     var geoButtons = Array.prototype.slice.call(document.querySelectorAll(".geo-btn[data-region-filter]"));
     var sections = Array.prototype.slice.call(document.querySelectorAll("section.cat-section:not(#history-favs-section)"));
@@ -3443,10 +3451,12 @@ __CAT_SECTIONS_HTML__
     var emptyClearBtn = document.getElementById("empty-clear-btn");
     var emptyResetFilterBtn = document.getElementById("empty-reset-filter-btn");
     var emptyResetDateBtn = document.getElementById("empty-reset-date-btn");
+    var emptyResetStageBtn = document.getElementById("empty-reset-stage-btn");
     var emptyResetGeoBtn = document.getElementById("empty-reset-geo-btn");
     var emptyResetAllBtn = document.getElementById("empty-reset-all-btn");
 
     var sideMetaLc = document.getElementById("side-meta-lc");
+    var sideMetaStage = document.getElementById("side-meta-stage");
     var sideMetaDate = document.getElementById("side-meta-date");
     var sideMetaRegion = document.getElementById("side-meta-region");
     var sideMetaCat = document.getElementById("side-meta-cat");
@@ -3501,6 +3511,7 @@ __CAT_SECTIONS_HTML__
             isFeat: isFeat,
             favKey: el.getAttribute("data-fav-key") || "",
             lc: el.getAttribute("data-lifecycle") || "other",
+            stage: el.getAttribute("data-product-stage") || "unknown",
             date: el.getAttribute("data-date") || (dateEl ? dateEl.textContent.trim().slice(0, 10) : ""),
             region: regionVal,
             source: sourceVal,
@@ -3547,12 +3558,24 @@ __CAT_SECTIONS_HTML__
     }
 
     var analysisLabels = __ANALYSIS_LABELS_JSON__;
+    function releaseDate(data) {
+      var raw = data.release_date;
+      if (data.product_stage !== "just_released" || typeof raw !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(raw) ||
+          ["launch", "first_sale"].indexOf(data.release_date_kind) < 0 ||
+          ["article_html", "rss_fulltext", "rss_summary", "title"].indexOf(data.release_date_source) < 0 ||
+          typeof data.release_date_evidence !== "string" || !data.release_date_evidence.trim()) return "";
+      var parsed = new Date(raw + "T00:00:00Z");
+      return !isNaN(parsed.getTime()) && parsed.toISOString().slice(0, 10) === raw ? raw : "";
+    }
     function normalizeAnalysis(value) {
       var data = value || {};
       var source = Object.prototype.hasOwnProperty.call(analysisLabels.source_labels, data.evidence_source) ? data.evidence_source : "legacy_rule";
       var stage = typeof data.product_stage === "string" && Object.prototype.hasOwnProperty.call(analysisLabels.stage_labels, data.product_stage) ? data.product_stage : "unknown";
       return {
         product_stage: stage, event_type: data.event_type || "other",
+        release_date: releaseDate(Object.assign({}, data, {product_stage: stage})),
+        release_date_kind: data.release_date_kind || "", release_date_source: data.release_date_source || "",
+        release_date_evidence: typeof data.release_date_evidence === "string" ? Array.from(data.release_date_evidence).slice(0, 180).join("") : "",
         evidence_source: source, evidence: Array.isArray(data.evidence) ? data.evidence.slice(0, 2).map(function (s) { return Array.from(String(s)).slice(0, 180).join(""); }) : [],
         reason_zh: String(data.reason_zh || "历史缓存尚未补做本阶段分析，暂沿用原有分类。").replace(/保留原分类并(?:标记待复核|等待复核)/g, "产品阶段尚待确认"),
         provisional: source === "legacy_rule" || data.provisional !== false
@@ -3569,10 +3592,13 @@ __CAT_SECTIONS_HTML__
     }
     function renderEvidence(value) {
       var data = normalizeAnalysis(value), labels = analysisCsv(data);
+      var released = releaseDate(data), firstSale = data.release_date_kind === "first_sale";
+      var dateHtml = released ? '<time class="ev-release-date" datetime="' + released + '"> · ' + released + (firstSale ? '（首销）' : '') + '</time>' : '';
+      var dateDetail = released ? '<span class="ev-kv">' + (firstSale ? '首销日期' : '发布日期') + '：<b>' + released + '</b></span>' : '';
       return '<details class="ev-fold"><summary class="ev-summary"><span>判断依据</span><span class="ev-pill ev-src-' + data.evidence_source + '">' + escHtml(labels[2]) + '</span>' +
-        '<span class="ev-pill ev-stage ev-stage-' + data.product_stage + '" title="自动判断的产品阶段，点击查看依据">' + escHtml(labels[0]) + '</span></summary><div class="ev-body"><div class="ev-tags">' +
+        '<span class="ev-pill ev-stage ev-stage-' + data.product_stage + '" title="自动判断的产品阶段，点击查看依据"><span class="ev-stage-label">' + escHtml(labels[0]) + '</span>' + dateHtml + '</span></summary><div class="ev-body"><div class="ev-tags">' +
         '<span class="ev-kv">阶段：<b>' + escHtml(labels[0]) + '</b></span><span class="ev-kv">事件：<b>' + escHtml(labels[1]) + '</b></span>' +
-        '<span class="ev-kv">来源：<b>' + escHtml(labels[2]) + '</b></span></div><div class="ev-reason">' + escHtml(data.reason_zh) + '</div>' +
+        '<span class="ev-kv">来源：<b>' + escHtml(labels[2]) + '</b></span>' + dateDetail + '</div><div class="ev-reason">' + escHtml(data.reason_zh) + '</div>' +
         data.evidence.map(function (quote) { return '<blockquote class="ev-quote">' + escHtml(quote) + '</blockquote>'; }).join('') + '</div></details>';
     }
 
@@ -3826,6 +3852,7 @@ __CAT_SECTIONS_HTML__
       var reg = snap.region || "美国";
       if (viewMode === "fav" && favCountry !== "all" && reg !== favCountry) return false;
       if (currentFilter !== "all" && snap.lifecycle !== currentFilter) return false;
+      if (currentStage !== "all" && normalizeAnalysis(snap.analysis).product_stage !== currentStage) return false;
       if (currentDate !== "all" && snap.date !== currentDate) return false;
       if (!matchesGeo(reg, snap.source || "", currentRegion, currentSource)) return false;
       if (tokens.length > 0) {
@@ -3961,6 +3988,7 @@ __CAT_SECTIONS_HTML__
       return Boolean(
         currentQuery.trim() ||
         currentFilter !== "all" ||
+        currentStage !== "all" ||
         currentDate !== "all" ||
         currentRegion !== "all" ||
         currentSource !== "all" ||
@@ -3978,7 +4006,7 @@ __CAT_SECTIONS_HTML__
       var tokens = parseTokens(currentQuery);
       var hasQuery = tokens.length > 0;
       var hasGeo = currentRegion !== "all" || currentSource !== "all";
-      var isFiltered = hasQuery || currentFilter !== "all" || currentDate !== "all" || hasGeo;
+      var isFiltered = hasQuery || currentFilter !== "all" || currentStage !== "all" || currentDate !== "all" || hasGeo;
 
       // Mode buttons
       if (sideHomeBtn) {
@@ -4048,8 +4076,15 @@ __CAT_SECTIONS_HTML__
         btn.setAttribute("aria-pressed", active ? "true" : "false");
       });
 
+      stageButtons.forEach(function (btn) {
+        var active = btn.getAttribute("data-stage-filter") === currentStage;
+        btn.classList.toggle("is-active", active);
+        btn.setAttribute("aria-pressed", active ? "true" : "false");
+      });
+
       // Compute cross-filtered counts & item visibility
       var lcCounts = { all: 0, "new": 0, old: 0, other: 0 };
+      var stageCounts = {all: 0, upcoming: 0, just_released: 0, existing: 0, unknown: 0};
       var dateCounts = { all: 0 };
       var geoAllCount = 0;
       var regionCounts = {};
@@ -4069,23 +4104,28 @@ __CAT_SECTIONS_HTML__
           var qMatch = !hasQuery || matchesTokens(item.text, tokens);
           var dMatch = currentDate === "all" || item.date === currentDate;
           var lMatch = currentFilter === "all" || item.lc === currentFilter;
+          var pMatch = currentStage === "all" || item.stage === currentStage;
           var gMatch = matchesGeo(item.region, item.source, currentRegion, currentSource);
 
-          if (qMatch && dMatch && gMatch) {
+          if (qMatch && dMatch && gMatch && pMatch) {
             lcCounts.all++;
             if (lcCounts[item.lc] !== undefined) lcCounts[item.lc]++;
           }
-          if (qMatch && lMatch && gMatch) {
+          if (qMatch && dMatch && gMatch && lMatch) {
+            stageCounts.all++;
+            if (stageCounts[item.stage] !== undefined) stageCounts[item.stage]++;
+          }
+          if (qMatch && lMatch && gMatch && pMatch) {
             dateCounts.all++;
             dateCounts[item.date] = (dateCounts[item.date] || 0) + 1;
           }
-          if (qMatch && lMatch && dMatch) {
+          if (qMatch && lMatch && dMatch && pMatch) {
             geoAllCount++;
             regionCounts[item.region] = (regionCounts[item.region] || 0) + 1;
             sourceCounts[item.source] = (sourceCounts[item.source] || 0) + 1;
           }
 
-          var baseShow = qMatch && dMatch && lMatch && gMatch;
+          var baseShow = qMatch && dMatch && lMatch && gMatch && pMatch;
           item.el.classList.toggle("is-hidden", !baseShow);
           item.el.style.display = "";
 
@@ -4169,6 +4209,12 @@ __CAT_SECTIONS_HTML__
       var visibleHist = renderHistoryFavs(tokens);
       var visibleHotItems = renderHotSection(tokens);
 
+      stageButtons.forEach(function (btn) {
+        var key = btn.getAttribute("data-stage-filter");
+        var count = btn.querySelector(".nav-count");
+        if (count) count.textContent = String(stageCounts[key] || 0);
+      });
+
       // Dynamic filter counts on buttons
       lcButtons.forEach(function (btn) {
         var f = btn.getAttribute("data-filter");
@@ -4191,6 +4237,7 @@ __CAT_SECTIONS_HTML__
       });
 
       // Sidebar group summaries
+      if (sideMetaStage) sideMetaStage.textContent = (analysisLabels.stage_labels[currentStage] || "全部") + " · " + totalMatchingAllCats;
       if (sideMetaLc) sideMetaLc.textContent = (lcShortLabels[currentFilter] || "全部") + " · " + totalMatchingAllCats;
       if (sideMetaDate) sideMetaDate.textContent = (currentDate === "all" ? "全部" : currentDate.slice(5)) + " · " + totalMatchingAllCats;
       if (sideMetaRegion) {
@@ -4237,7 +4284,7 @@ __CAT_SECTIONS_HTML__
         } else {
           searchCount.classList.toggle("is-filtered", isFiltered && totalMatchingAllCats > 0);
           searchCount.classList.toggle("is-zero", totalMatchingAllCats === 0);
-          searchCount.textContent = (hasQuery || currentDate !== "all" || hasGeo ? "匹配 " : "共 ") + totalMatchingAllCats + " 篇";
+          searchCount.textContent = (hasQuery || currentStage !== "all" || currentDate !== "all" || hasGeo ? "匹配 " : "共 ") + totalMatchingAllCats + " 篇";
         }
       }
 
@@ -4256,6 +4303,7 @@ __CAT_SECTIONS_HTML__
           if (viewMode === "browse" && selectedCatId !== "all") activeConds.push("类目“" + getCatLabel(selectedCatId) + "”");
           if (hasQuery) activeConds.push("关键词“" + currentQuery.trim() + "”");
           if (currentFilter !== "all") activeConds.push("阶段“" + (lcShortLabels[currentFilter] || currentFilter) + "”");
+          if (currentStage !== "all") activeConds.push("产品阶段“" + analysisLabels.stage_labels[currentStage] + "”");
           if (currentDate !== "all") activeConds.push("日期“" + currentDate + "”");
           if (currentSource !== "all") activeConds.push("网站“" + currentSource + "”");
           else if (currentRegion !== "all") activeConds.push("地区“" + currentRegion + "”");
@@ -4263,9 +4311,10 @@ __CAT_SECTIONS_HTML__
         }
         if (emptyClearBtn) emptyClearBtn.classList.toggle("is-hidden", !hasQuery && currentQuery.length === 0);
         if (emptyResetFilterBtn) emptyResetFilterBtn.classList.toggle("is-hidden", currentFilter === "all");
+        if (emptyResetStageBtn) emptyResetStageBtn.classList.toggle("is-hidden", currentStage === "all");
         if (emptyResetDateBtn) emptyResetDateBtn.classList.toggle("is-hidden", currentDate === "all");
         if (emptyResetGeoBtn) emptyResetGeoBtn.classList.toggle("is-hidden", !hasGeo);
-        var activeCount = (hasQuery ? 1 : 0) + (currentFilter !== "all" ? 1 : 0) + (currentDate !== "all" ? 1 : 0) + (hasGeo ? 1 : 0) + (selectedCatId !== "all" ? 1 : 0);
+        var activeCount = (currentStage !== "all" ? 1 : 0) + (hasQuery ? 1 : 0) + (currentFilter !== "all" ? 1 : 0) + (currentDate !== "all" ? 1 : 0) + (hasGeo ? 1 : 0) + (selectedCatId !== "all" ? 1 : 0);
         if (emptyResetAllBtn) emptyResetAllBtn.classList.toggle("is-hidden", activeCount < 1);
       }
 
@@ -4284,6 +4333,7 @@ __CAT_SECTIONS_HTML__
 
     function resetAllFilters(targetView) {
       currentFilter = "all";
+      currentStage = "all";
       currentDate = "all";
       currentRegion = "all";
       currentSource = "all";
@@ -4295,6 +4345,14 @@ __CAT_SECTIONS_HTML__
       renderAll();
       scrollTopNow();
     }
+
+    stageButtons.forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        currentStage = btn.getAttribute("data-stage-filter") || "all";
+        enterBrowseIfHome();
+        renderAll();
+      });
+    });
 
     // Filter buttons: NO toggle-back-to-"all" on re-click!
     lcButtons.forEach(function (btn) {
@@ -4377,6 +4435,7 @@ __CAT_SECTIONS_HTML__
       });
     }
     if (emptyResetFilterBtn) emptyResetFilterBtn.addEventListener("click", function () { currentFilter = "all"; renderAll(); });
+    if (emptyResetStageBtn) emptyResetStageBtn.addEventListener("click", function () { currentStage = "all"; renderAll(); });
     if (emptyResetDateBtn) emptyResetDateBtn.addEventListener("click", function () { currentDate = "all"; renderAll(); });
     if (emptyResetGeoBtn) emptyResetGeoBtn.addEventListener("click", function () { currentRegion = "all"; currentSource = "all"; renderAll(); });
     if (emptyResetAllBtn) emptyResetAllBtn.addEventListener("click", function () { resetAllFilters("browse"); });
@@ -4606,6 +4665,7 @@ __CAT_SECTIONS_HTML__
       hotScope = scope || "all";
       hotHighlightIdx = typeof highlightIdx === "number" ? highlightIdx : -1;
       currentFilter = "all";
+      currentStage = "all";
       currentDate = "all";
       currentRegion = "all";
       currentSource = "all";
@@ -4704,6 +4764,7 @@ __CAT_SECTIONS_HTML__
         viewMode: viewMode,
         selectedCatId: selectedCatId,
         currentFilter: currentFilter,
+        currentStage: currentStage,
         currentDate: currentDate,
         currentRegion: currentRegion,
         currentSource: currentSource,
@@ -4720,6 +4781,7 @@ __CAT_SECTIONS_HTML__
     function countActiveFilters() {
       var cnt = 0;
       if (typeof currentFilter !== "undefined" && currentFilter !== "all") cnt++;
+      if (typeof currentStage !== "undefined" && currentStage !== "all") cnt++;
       if (typeof currentDate !== "undefined" && currentDate !== "all") cnt++;
       if ((typeof currentRegion !== "undefined" && currentRegion !== "all") || (typeof currentSource !== "undefined" && currentSource !== "all")) cnt++;
       if (typeof selectedCatId !== "undefined" && selectedCatId !== "all") cnt++;

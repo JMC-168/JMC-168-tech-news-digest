@@ -10,13 +10,17 @@ on:
         type: boolean
         default: false
 
-  # 每两天运行一次（UTC 02:30 ≈ 北京时间 10:30，美西冬令时前一日 18:30 / 夏令时 19:30）
-  # 说明：标准 5 字段 cron 的 */2 在月末/月初切换时可能出现间隔 1 天或 3 天的情况，属正常现象。
+  # 每 12 小时运行，北京时间 08:17 与 20:17。
   schedule:
-    - cron: "30 2 */2 * *"
+    - cron: "17 */12 * * *"
 
 permissions:
   contents: write
+  pages: write
+
+concurrency:
+  group: digest-main
+  cancel-in-progress: false
 
 jobs:
   update:
@@ -38,11 +42,11 @@ jobs:
       - name: Install dependencies
         run: pip install -r requirements.txt
 
+      - name: Check article analysis
+        run: python -m unittest discover -s tests -p 'test_article_analysis.py'
+
       - name: Run digest updater (RSS priority + incremental cache)
         env:
-          # 可选：在 Settings -> Secrets and variables -> Actions 中配置 GEMINI_API_KEY
-          # 未配置时脚本仍可正常运行（保留缓存中文标题，新文章用英文标题 + 规则式分类）
-          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           TZ: "America/Los_Angeles"
         run: |
           ARGS=""
@@ -65,3 +69,8 @@ jobs:
           git add index.html data/cache.json data/version.txt
           git commit -m "chore: auto update tech news digest to V${VER}"
           git push origin main
+
+      - name: Request GitHub Pages rebuild
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds"

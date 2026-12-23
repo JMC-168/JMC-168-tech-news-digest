@@ -244,7 +244,9 @@ def fetch_tech_advisor(timeout: int = 25) -> tuple[list[dict[str, Any]], str | N
 
     items_out: list[dict[str, Any]] = []
     seen = set()
-    for card in soup.select("article, .card, .item"):
+    cards = soup.select("article, .card, .item, li.river-item, .article-item")
+    print(f"[INFO] Tech Advisor HTTP {resp.status_code}: matched {len(cards)} candidate DOM nodes")
+    for card in cards:
         a = card.select_one("h2 a[href], h3 a[href], a[href*='/article/'], a[href*='/news/']")
         if not a:
             continue
@@ -341,6 +343,22 @@ def translate_with_gemini(new_items: list[dict[str, Any]], api_key: str) -> int:
 def esc(s: str) -> str:
     return html.escape(s or "", quote=True)
 
+def split_mixed_title(title_zh: str, title_en: str) -> tuple[str, str]:
+    """若中文标题末尾误拼接了整段英文原题（如 `中文（English...）`），自动拆分为独立中/英文。"""
+    tz = (title_zh or "").strip()
+    te = (title_en or "").strip()
+    m = re.match(r"^(.*?)（([A-Za-z0-9][^（）]{18,})）\s*$", tz)
+    if m:
+        cn_part = m.group(1).strip()
+        en_part = m.group(2).strip()
+        ascii_ratio = sum(1 for ch in en_part if ord(ch) < 128) / max(len(en_part), 1)
+        if cn_part and ascii_ratio > 0.85 and re.search(r"[\u4e00-\u9fff]", cn_part):
+            if not te or te == tz:
+                return cn_part, en_part
+            if en_part.lower() in te.lower() or te.lower() in en_part.lower():
+                return cn_part, te
+    return tz or te, te
+
 
 def build_dup_lookup(items: list[dict[str, Any]], clusters: list[dict[str, Any]]) -> tuple[dict[str, dict[str, Any]], list[dict[str, Any]]]:
     by_url = {it["norm_url"]: it for it in items}
@@ -402,8 +420,7 @@ def render_dup_html(dup: dict[str, Any] | None) -> tuple[str, str, str]:
 def render_feat_card(it: dict[str, Any], dup: dict[str, Any] | None) -> str:
     lc_cls, lc_lbl = LC_META.get(it["lifecycle"], LC_META["other"])
     s_cls = SITE_CLASS_MAP.get(it["source"], "site-nc")
-    t_zh = it["title_zh"] or it["title_en"]
-    t_en = it["title_en"]
+    t_zh, t_en = split_mixed_title(it.get("title_zh", ""), it.get("title_en", ""))
     attrs, dup_btn, dup_panel = render_dup_html(dup)
     media = (
         f'<div class="feat-media"><img alt="{esc(t_zh)}" class="feat-img" loading="lazy" '
@@ -432,8 +449,7 @@ def render_feat_card(it: dict[str, Any], dup: dict[str, Any] | None) -> str:
 def render_row_item(it: dict[str, Any], dup: dict[str, Any] | None) -> str:
     lc_cls, lc_lbl = LC_META.get(it["lifecycle"], LC_META["other"])
     s_cls = SITE_CLASS_MAP.get(it["source"], "site-nc")
-    t_zh = it["title_zh"] or it["title_en"]
-    t_en = it["title_en"]
+    t_zh, t_en = split_mixed_title(it.get("title_zh", ""), it.get("title_en", ""))
     attrs, dup_btn, dup_panel = render_dup_html(dup)
     thumb = (
         f'<img alt="{esc(t_zh)}" class="row-thumb" loading="lazy" referrerpolicy="no-referrer" src="{esc(it["img"])}"/>'
@@ -564,8 +580,104 @@ def render_html(items: list[dict[str, Any]], clusters: list[dict[str, Any]], ver
         + f' · 极简分类图文版（离线纯静态 HTML） · <span class="nowrap-phrase" id="footer-version-tag">{ver_label}</span>'
     )
 
+    # Dynamic lifecycle counts (100% synced with actual items)
+    lc_counts = Counter(x.get("lifecycle", "other") for x in items_sorted)
+    n_new = lc_counts.get("new", 0)
+    n_old = lc_counts.get("old", 0)
+    n_other = lc_counts.get("other", 0)
+    p_new = (n_new / total * 100) if total else 0.0
+    p_old = (n_old / total * 100) if total else 0.0
+    p_other = (n_other / total * 100) if total else 0.0
+
+    # Top 3 categories with most "new" articles
+    new_by_cat = Counter(x["category"] for x in items_sorted if x.get("lifecycle") == "new")
+    top3_new = "、".join(f"{CAT_NAME_MAP.get(cid, cid)} {cnt}" for cid, cnt in new_by_cat.most_common(3)) or "暂无"
+
+    # Latest full day (prefer latest non-CET date; fallback to max_d)
+    latest_day = main_max
+    latest_day_items = [x for x in items_sorted if x.get("date") == latest_day]
+    latest_day_new = sum(1 for x in latest_day_items if x.get("lifecycle") == "new")
+
+    # Top 5 hot clusters summary
+    cluster_rows = []
+    uniq_hot_urls = set()
+    cross_cluster_cnt = 0
+    cross_urls = set()
+    by_url_map = {x["norm_url"]: x for x in items_sorted}
+    for idx, c in enumerate(active_clusters):
+        c_matched = [by_url_map[norm_url(u)] for u in c.get("urls", []) if norm_url(u) in by_url_map]
+        srcs = sorted({x["source"] for x in c_matched if x.get("source")})
+        is_cross = len(srcs) > 1
+        for x in c_matched:
+            uniq_hot_urls.add(x["norm_url"])
+            if is_cross:
+                cross_urls.add(x["norm_url"])
+        if is_cross:
+            cross_cluster_cnt += 1
+        if idx < 5:
+            kind_cls = "hb-kind-cross" if is_cross else "hb-kind-same"
+            kind_lbl = "跨站" if is_cross else "同站"
+            src_txt = " · ".join(srcs)
+            cluster_rows.append(
+                f'<button class="hb-topic-item" data-hot-idx="{idx}" type="button">'
+                f'<span class="hb-kind {kind_cls}">{kind_lbl}</span>'
+                f'<span class="hb-topic-main">'
+                f'<span class="hb-topic-title">{esc(c.get("title", "热点事件"))}</span>'
+                f'<span class="hb-topic-sub">{esc(src_txt)}</span>'
+                f'</span><span class="hb-topic-num">{len(c_matched)} 篇</span></button>'
+            )
+
+    home_brief_inner = (
+        f'<div class="hb-header"><span class="hb-title">重点数据简报</span>'
+        f'<button class="hb-all-hot-btn" id="hb-all-hot-btn" type="button">查看全部热点 →</button></div>'
+        f'<div class="hb-grid">'
+        f'<div class="hb-col hb-col-lc">'
+        f'<div class="hb-subhead">产品阶段占比与最新动态</div>'
+        f'<button class="hb-stat-row" data-brief-lc="new" type="button">'
+        f'<div class="hb-stat-top"><span class="hb-stat-name">新品 / 即将发布</span><span class="hb-stat-val hb-val-new">{n_new} 篇 · {p_new:.1f}%</span></div>'
+        f'<div class="hb-bar"><span class="hb-bar-fill hb-fill-new" style="width:{p_new:.1f}%"></span></div>'
+        f'<div class="hb-stat-note">新品前三类目：{esc(top3_new)}</div></button>'
+        f'<button class="hb-stat-row" data-brief-lc="old" type="button">'
+        f'<div class="hb-stat-top"><span class="hb-stat-name">老产品 / 现有产品</span><span class="hb-stat-val">{n_old} 篇 · {p_old:.1f}%</span></div>'
+        f'<div class="hb-bar"><span class="hb-bar-fill hb-fill-old" style="width:{p_old:.1f}%"></span></div></button>'
+        f'<button class="hb-stat-row" data-brief-lc="other" type="button">'
+        f'<div class="hb-stat-top"><span class="hb-stat-name">非硬件 / 其他</span><span class="hb-stat-val">{n_other} 篇 · {p_other:.1f}%</span></div>'
+        f'<div class="hb-bar"><span class="hb-bar-fill hb-fill-other" style="width:{p_other:.1f}%"></span></div></button>'
+        f'<button class="hb-stat-row hb-latest-row" data-brief-date="{esc(latest_day)}" type="button">'
+        f'<span class="hb-stat-name">最新一日动态（{esc(latest_day)}）</span>'
+        f'<span class="hb-latest-val">{len(latest_day_items)} 篇（新品 {latest_day_new}）→</span></button>'
+        f'</div>'
+        f'<div class="hb-col hb-col-hot">'
+        f'<div class="hb-subhead">多站/多次报道热点 Top 5 <span class="hb-subhead-meta">共 {len(active_clusters)} 簇 · 去重 {len(uniq_hot_urls)} 篇（跨站 {cross_cluster_cnt} 簇 / {len(cross_urls)} 篇）</span></div>'
+        f'<div class="hb-topic-list">{"".join(cluster_rows)}</div>'
+        f'</div></div>'
+    )
+
+    hq_lc_row = (
+        f'<button class="hq-lc-btn is-active" data-home-lc="all" type="button"><span>全部资讯</span><span class="hq-lc-num">{total}</span></button>'
+        f'<button class="hq-lc-btn" data-home-lc="new" type="button"><span>新品 / 即将发布</span><span class="hq-lc-num hq-num-new">{n_new}</span></button>'
+        f'<button class="hq-lc-btn" data-home-lc="old" type="button"><span>老产品 / 现有产品</span><span class="hq-lc-num">{n_old}</span></button>'
+        f'<button class="hq-lc-btn" data-home-lc="other" type="button"><span>非硬件 / 其他</span><span class="hq-lc-num">{n_other}</span></button>'
+    )
+
+    hq_cat_tiles = []
+    for cid, cname, _ in CAT_ORDER:
+        c_items = [x for x in items_sorted if x["category"] == cid]
+        c_feat = sum(1 for x in c_items if x.get("is_featured"))
+        c_img = sum(1 for x in c_items if x.get("img"))
+        meta_txt = f"{c_feat} 篇详稿 · {c_img} 图" if c_feat > 0 else f"{c_img} 张实图"
+        hq_cat_tiles.append(
+            f'<button class="home-cat-tile" data-cat-target="{cid}" type="button">'
+            f'<div class="home-cat-top"><span class="home-cat-name">{esc(cname)}</span><span class="home-cat-num">{len(c_items)}</span></div>'
+            f'<div class="home-cat-meta">{meta_txt}</div></button>'
+        )
+    hq_cat_grid = "".join(hq_cat_tiles)
+
     replacements = {
         "__DATE_RANGE_SHORT__": short_range,
+        "__HOME_BRIEF_INNER__": home_brief_inner,
+        "__HQ_LC_ROW__": hq_lc_row,
+        "__HQ_CAT_GRID__": hq_cat_grid,
         "__HERO_KICKER__": kicker,
         "__HERO_SUB__": hero_sub,
         "__KPI_TOTAL__": str(total),

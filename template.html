@@ -633,7 +633,7 @@
   .fab-top {
     position: fixed;
     right: 24px;
-    bottom: 76px;
+    bottom: 24px;
     z-index: 60;
     display: inline-flex;
     align-items: center;
@@ -661,7 +661,7 @@
   @media (max-width: 600px) {
     .fab-top {
       right: 16px;
-      bottom: 72px;
+      bottom: 20px;
       padding: 8px 13px;
       font-size: 12.5px;
     }
@@ -1630,7 +1630,7 @@ section, .cat-section, .overview, .fold-panel, #overview, #search-empty {
     scroll-margin-top: 16px !important;
   }
   .back-to-top {
-    bottom: 72px;
+    bottom: 20px;
   }
 }
 
@@ -2060,7 +2060,7 @@ section, .cat-section, .overview, .fold-panel, #overview, #search-empty {
   font-size: 18px !important;
   font-weight: 700 !important;
   line-height: 1 !important;
-  bottom: 76px !important;
+  bottom: 24px !important;
   right: 18px !important;
   box-shadow: 0 6px 18px rgba(15, 23, 42, 0.14) !important;
 }
@@ -2068,7 +2068,7 @@ section, .cat-section, .overview, .fold-panel, #overview, #search-empty {
   .fab-top {
     width: 38px !important;
     height: 38px !important;
-    bottom: 72px !important;
+    bottom: 20px !important;
     right: 14px !important;
   }
 }
@@ -2679,6 +2679,37 @@ section, .cat-section, .overview, .fold-panel, #overview, #search-empty {
   margin: 0;
   padding: 0;
 }
+
+/* === V17 Patch: footer clearance, horizontal row-main stability, category tile spacing === */
+.site-footer {
+  padding-bottom: 56px !important;
+}
+.row-main {
+  flex: 1 1 260px !important;
+  min-width: 0 !important;
+}
+.row-title, .row-en, .feat-title, .feat-en {
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+.row-item {
+  align-items: flex-start;
+}
+.feat-body {
+  min-width: 0;
+  flex: 1 1 auto;
+}
+.home-cat-tile {
+  padding-right: 12px;
+}
+.home-cat-top {
+  gap: 8px;
+}
+.home-cat-name {
+  min-width: 0;
+  overflow-wrap: break-word;
+}
+
 </style>
 </head>
 <body id="top">
@@ -2746,8 +2777,8 @@ section, .cat-section, .overview, .fold-panel, #overview, #search-empty {
 </div>
 </header>
 <section class="overview-sec" id="overview">
-<div aria-label="重点数据简报" class="home-brief-card" id="home-brief-card"><div class="hb-header"><span class="hb-title">重点数据简报</span><button class="hb-all-hot-btn" id="hb-all-hot-btn" type="button">查看全部热点 →</button></div><div class="hb-grid"><div class="hb-col hb-col-lc"><div class="hb-subhead">产品阶段占比与最新动态</div><button class="hb-stat-row" data-brief-lc="new" type="button"><div class="hb-stat-top"><span class="hb-stat-name">新品 / 即将发布</span><span class="hb-stat-val hb-val-new">325 篇 · 41.8%</span></div><div class="hb-bar"><span class="hb-bar-fill hb-fill-new" style="width:41.8%"></span></div><div class="hb-stat-note">新品前三类目：手机 146、笔记本与 PC 硬件 62、手表与穿戴 42</div></button><button class="hb-stat-row" data-brief-lc="old" type="button"><div class="hb-stat-top"><span class="hb-stat-name">老产品 / 现有产品</span><span class="hb-stat-val">198 篇 · 25.4%</span></div><div class="hb-bar"><span class="hb-bar-fill hb-fill-old" style="width:25.4%"></span></div></button><button class="hb-stat-row" data-brief-lc="other" type="button"><div class="hb-stat-top"><span class="hb-stat-name">非硬件 / 其他</span><span class="hb-stat-val">255 篇 · 32.8%</span></div><div class="hb-bar"><span class="hb-bar-fill hb-fill-other" style="width:32.8%"></span></div></button><button class="hb-stat-row hb-latest-row" data-brief-date="2026-12-21" type="button"><span class="hb-stat-name">最新一日动态（2026-12-21）</span><span class="hb-latest-val">130 篇（新品 56）→</span></button></div><div class="hb-col hb-col-hot"><div class="hb-subhead">多站/多次报道热点 Top 5 <span class="hb-subhead-meta">共 18 簇 · 去重 53 篇（跨站 14 簇 / 39 篇）</span></div><div class="hb-topic-list"><button class="hb-topic-item" data-hot-idx="0" type="button"><span class="hb-kind hb-kind-cross">跨站</span><span class="hb-topic-main"><span class="hb-topic-title">Razr Flex 27 欧洲与美国定价曝光，低于苹果三星竞品</span><span class="hb-topic-sub">Android Headlines · Notebookcheck · PhoneArena</span></span><span class="hb-topic-count">5 篇</span></button><button class="hb-topic-item" data-hot-idx="1" type="button"><span class="hb-kind hb-kind-cross">跨站</span><span class="hb-topic-main"><span class="hb-topic-title">摩托罗拉预热 Razr Flex 27，确认 1 月 6 日 CES 2027 发布</span><span class="hb-topic-sub">Android Headlines · Notebookcheck · PhoneArena</span></span><span class="hb-topic-count">4 篇</span></button><button class="hb-topic-item" data-hot-idx="2" type="button"><span class="hb-kind hb-kind-cross">跨站</span><span class="hb-topic-main"><span class="hb-topic-title">三星 Galaxy S27 FE 海关数据库首次现身曝光</span><span class="hb-topic-sub">Android Headlines · Notebookcheck · PhoneArena</span></span><span class="hb-topic-count">3 篇</span></button><button class="hb-topic-item" data-hot-idx="3" type="button"><span class="hb-kind hb-kind-cross">跨站</span><span class="hb-topic-main"><span class="hb-topic-title">三星 Galaxy S27 Ultra 或取消 LPDDR6 与 UFS 5.0 升级</span><span class="hb-topic-sub">Android Headlines · Notebookcheck · PhoneArena</span></span><span class="hb-topic-count">3 篇</span></button><button class="hb-topic-item" data-hot-idx="4" type="button"><span class="hb-kind hb-kind-cross">跨站</span><span class="hb-topic-main"><span class="hb-topic-title">摩托罗拉 Razr Flex 27 实拍图与开箱上手视频泄露</span><span class="hb-topic-sub">Android Headlines · Notebookcheck · PhoneArena</span></span><span class="hb-topic-count">3 篇</span></button></div></div></div></div>
-<div aria-label="快捷总览看板" class="home-quick-board" id="home-quick-board"><div class="hq-search-row"><div class="hq-search-field"><svg aria-hidden="true" class="hq-search-icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.1" viewbox="0 0 24 24"><circle cx="11" cy="11" r="7"></circle><line x1="20" x2="16.2" y1="20" y2="16.2"></line></svg><input autocomplete="off" class="hq-search-input" id="home-search-input" placeholder="搜索中英文标题、摘要、品牌、来源或日期..." spellcheck="false" type="search"/></div><span class="hq-count-pill" id="home-search-count">共 778 篇</span></div><div aria-label="按产品阶段快捷筛选" class="hq-lc-row" role="group"><button class="hq-lc-btn is-active" data-home-lc="all" type="button"><span>全部资讯</span><span class="hq-lc-num">778</span></button><button class="hq-lc-btn" data-home-lc="new" type="button"><span>新品 / 即将发布</span><span class="hq-lc-num hq-num-new">325</span></button><button class="hq-lc-btn" data-home-lc="old" type="button"><span>老产品 / 现有产品</span><span class="hq-lc-num">198</span></button><button class="hq-lc-btn" data-home-lc="other" type="button"><span>非硬件 / 其他</span><span class="hq-lc-num">255</span></button></div><div aria-label="10 大类目快捷入口" class="home-cat-grid"><button class="home-cat-tile" data-cat-target="cat-phone" type="button"><div class="home-cat-top"><span class="home-cat-name">手机</span><span class="home-cat-num">194</span></div><div class="home-cat-meta">18 篇详稿 · 193 图</div></button><button class="home-cat-tile" data-cat-target="cat-wearable" type="button"><div class="home-cat-top"><span class="home-cat-name">手表与穿戴</span><span class="home-cat-num">80</span></div><div class="home-cat-meta">3 篇详稿 · 79 图</div></button><button class="home-cat-tile" data-cat-target="cat-tablet" type="button"><div class="home-cat-top"><span class="home-cat-name">平板与阅读器</span><span class="home-cat-num">28</span></div><div class="home-cat-meta">4 篇详稿 · 28 图</div></button><button class="home-cat-tile" data-cat-target="cat-audio" type="button"><div class="home-cat-top"><span class="home-cat-name">音频与耳机</span><span class="home-cat-num">9</span></div><div class="home-cat-meta">9 张实图</div></button><button class="home-cat-tile" data-cat-target="cat-pc" type="button"><div class="home-cat-top"><span class="home-cat-name">笔记本与 PC 硬件</span><span class="home-cat-num">90</span></div><div class="home-cat-meta">6 篇详稿 · 90 图</div></button><button class="home-cat-tile" data-cat-target="cat-gaming" type="button"><div class="home-cat-top"><span class="home-cat-name">游戏与主机</span><span class="home-cat-num">104</span></div><div class="home-cat-meta">4 篇详稿 · 104 图</div></button><button class="home-cat-tile" data-cat-target="cat-ai-soft" type="button"><div class="home-cat-top"><span class="home-cat-name">AI、系统与软件</span><span class="home-cat-num">90</span></div><div class="home-cat-meta">4 篇详稿 · 90 图</div></button><button class="home-cat-tile" data-cat-target="cat-deals-carrier" type="button"><div class="home-cat-top"><span class="home-cat-name">促销与运营商</span><span class="home-cat-num">110</span></div><div class="home-cat-meta">5 篇详稿 · 86 图</div></button><button class="home-cat-tile" data-cat-target="cat-home-mobility" type="button"><div class="home-cat-top"><span class="home-cat-name">电视、影像与智能硬件</span><span class="home-cat-num">33</span></div><div class="home-cat-meta">1 篇详稿 · 33 图</div></button><button class="home-cat-tile" data-cat-target="cat-other" type="button"><div class="home-cat-top"><span class="home-cat-name">其他科技资讯</span><span class="home-cat-num">40</span></div><div class="home-cat-meta">2 篇详稿 · 40 图</div></button></div></div>
+<div aria-label="重点数据简报" class="home-brief-card" id="home-brief-card">__HOME_BRIEF_INNER__</div>
+<div aria-label="快捷总览看板" class="home-quick-board" id="home-quick-board"><div class="hq-search-row"><div class="hq-search-field"><svg aria-hidden="true" class="hq-search-icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.1" viewbox="0 0 24 24"><circle cx="11" cy="11" r="7"></circle><line x1="20" x2="16.2" y1="20" y2="16.2"></line></svg><input autocomplete="off" class="hq-search-input" id="home-search-input" placeholder="搜索中英文标题、摘要、品牌、来源或日期..." spellcheck="false" type="search"/></div><span class="hq-count-pill" id="home-search-count">共 __KPI_TOTAL__ 篇</span></div><div aria-label="按产品阶段快捷筛选" class="hq-lc-row" role="group">__HQ_LC_ROW__</div><div aria-label="10 大类目快捷入口" class="home-cat-grid">__HQ_CAT_GRID__</div></div>
 <details class="fold-panel" id="fold-stats"><summary class="fold-summary"><span class="fold-title">查看按日收录统计表（PhoneArena、Notebookcheck、Android Headlines &amp; Tech Advisor）</span><span class="fold-hint">点击展开</span></summary><div class="fold-body">__FOLD_STATS_BODY__</div></details>
 <details class="fold-panel" id="fold-basis"><summary class="fold-summary"><span class="fold-title">查看分类依据与新品/老产品判断说明</span><span class="fold-hint">点击展开</span></summary><div class="fold-body"><div class="basis-card" id="cat-basis">
 <h3>分类依据说明</h3>

@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
-  "last_updated": "2026-12-23T08:17:40+00:00",
-  "last_status": "新增 6 篇；分析/重试已同步",
+  "last_updated": "2026-12-23T08:20:59+00:00",
+  "last_status": "新增 0 篇；分析/重试已同步",
   "clusters": [
     {
       "title": "Razr Flex 27 欧洲与美国定价曝光，低于苹果三星竞品",
@@ -10169,16 +10169,17 @@
       "img": "https://www.notebookcheck.net/fileadmin/_processed_/a/2/csm_Mario-Kart-World-on-MacBook_32b95b52b4.jpg",
       "product_stage": "unknown",
       "event_type": "review",
-      "evidence_source": "rss_summary",
+      "evidence_source": "article_html",
       "evidence": [
-        "The open-source nxnative project now lists 68 Nintendo Switch 2 games tested on Macs, including Mario Kart World and Donkey Kong Bananza."
+        "According to a community-maintained compatibility tracker, the project has now tested 684 games across both Nintendo Switch generations, with its GitHub repository listing 68 Switc",
+        "Those interested in running a particular game can consult a searchable compatibility database for tested versions, performance figures and known issues."
       ],
       "reason_zh": "报道评测或上手，首次发布时间不足以确认时保留原分类。",
       "provisional": true,
-      "fetch_status": "not_requested",
+      "fetch_status": "ok",
       "analysis_meta": {
         "rule_version": "v2-phase1-1",
-        "input_hash": "b5463a65b47cf6a1554b697a31726a8656a47139f9ad7fead12a70d54be4c50d",
+        "input_hash": "e9ba75e698545851731ddc4c01f28f2fdac314f07e404955f6fe7be1b430fd31",
         "discovery_hash": "bf0bbf1570a9fac35476369fbf2bd112ad87095f26ca80146b1b4f6dc69b4dd9"
       }
     },
@@ -10199,16 +10200,16 @@
       "img": "https://www.notebookcheck.net/fileadmin/_processed_/9/0/csm_proart_gr1x_20_d6d22cef53.jpg",
       "product_stage": "unknown",
       "event_type": "other",
-      "evidence_source": "rss_summary",
+      "evidence_source": "article_html",
       "evidence": [
-        "The compact Asus ProArt GR1X features Nvidia’s RTX Spark N1X and up to 128 GB of RAM."
+        "The Asus ProArt GR1X is one of the fastest mini PCs"
       ],
       "reason_zh": "缺少一致的产品阶段线索，保留原分类并标记待复核。",
       "provisional": true,
-      "fetch_status": "not_requested",
+      "fetch_status": "ok",
       "analysis_meta": {
         "rule_version": "v2-phase1-1",
-        "input_hash": "5ee16ad8dc640f8bc4a20b1656053fc3206a9d6f62c2a47b76494387d5297e4d",
+        "input_hash": "28255c2ecd88d26617c0be9f84d150cadcb81fe82eabb3763345899693b27643",
         "discovery_hash": "e575e0281c03377b10ef588e436dce6b77d728e25b407b0d3e895b7f150e2b72"
       }
     },
@@ -10229,16 +10230,16 @@
       "img": "https://www.notebookcheck.net/fileadmin/_processed_/0/a/csm_GTA-VI-PC-layer-Vodka_5e5026893b.jpg",
       "product_stage": "unknown",
       "event_type": "other",
-      "evidence_source": "rss_summary",
+      "evidence_source": "article_html",
       "evidence": [
-        "An unofficial GTA VI compatibility layer for PC just picked up a console-inspired graphics option, plus fixes for modders and ultrawide players."
+        "Unofficial GTA VI PC layer Vodka 0.8 adds PS5 Pro profile and fixes"
       ],
       "reason_zh": "缺少一致的产品阶段线索，保留原分类并标记待复核。",
       "provisional": true,
-      "fetch_status": "not_requested",
+      "fetch_status": "ok",
       "analysis_meta": {
         "rule_version": "v2-phase1-1",
-        "input_hash": "aefa77042b6c6e32f6183cc1b253244cc410bc368df0b09280909d000de11b1c",
+        "input_hash": "dd0386799b6cf0e2a5389aedaa45c735fafb63523fb2aa7f5882a2dddc7623dd",
         "discovery_hash": "20ae2229283328799f9b89dc92bbf37eb4d7d881ef43f1a07935e4b6ab619a7d"
       }
     },
@@ -10258,17 +10259,17 @@
       "is_featured": false,
       "img": "https://www.notebookcheck.net/fileadmin/_processed_/8/e/csm_Nintendo-sets-December-22-Direct-for-first-Zelda-movie-footage_e9035b7b2e.jpg",
       "product_stage": "unknown",
-      "event_type": "other",
-      "evidence_source": "rss_summary",
+      "event_type": "launch",
+      "evidence_source": "article_html",
       "evidence": [
-        "Nintendo streams The Legend of Zelda (Movie) Direct on December 22 at 6 AM PT with first live-action footage, no game news, and its April 30, 2027 release details."
+        "The Legend of Zelda opens in theaters worldwide on April 30, 2027, a week earlier than the previously announced May 7 date."
       ],
-      "reason_zh": "缺少一致的产品阶段线索，保留原分类并标记待复核。",
+      "reason_zh": "发布线索的硬件主体尚未确认，保留原分类。",
       "provisional": true,
-      "fetch_status": "not_requested",
+      "fetch_status": "ok",
       "analysis_meta": {
         "rule_version": "v2-phase1-1",
-        "input_hash": "d9be44fd57701e5878f7ae88cadfc54e78d0d34653ab837d1209b7da1c09a4a0",
+        "input_hash": "00cc3f97a7c6fc541040943ab5d3c7b25d077a05946eca1eed20d095c9ddb11c",
         "discovery_hash": "03da74ea481667b02ad39b84a3dfff919dbdd5677500841dd235471709f19f53"
       }
     },
@@ -10289,16 +10290,16 @@
       "img": "https://www.notebookcheck.net/fileadmin/_processed_/3/1/csm_Mortal-Kombat-Platinum-Title-Screen_9b9f61c735.png",
       "product_stage": "unknown",
       "event_type": "other",
-      "evidence_source": "rss_summary",
+      "evidence_source": "article_html",
       "evidence": [
-        "Vista Larga Games has released a free preview of Mortal Kombat Platinum for PC, Mac and Android."
+        "Original Mortal Kombat returns in an unofficial HD remaster for PC and mobile"
       ],
       "reason_zh": "缺少一致的产品阶段线索，保留原分类并标记待复核。",
       "provisional": true,
-      "fetch_status": "not_requested",
+      "fetch_status": "ok",
       "analysis_meta": {
         "rule_version": "v2-phase1-1",
-        "input_hash": "d7b52418883fd4f60164262c7d86444b3a42324ff16c8958931dea8388c1c77c",
+        "input_hash": "e1e7cdac6be2d6b8944610846daf45c32693b4616c0184c0ef839890d124c3c5",
         "discovery_hash": "2c535674aae26ac83474367320cfc17440b7801f4fff80869c9d22e7fe8224af"
       }
     },
@@ -10319,16 +10320,16 @@
       "img": "https://www.notebookcheck.net/fileadmin/_processed_/a/6/csm_Epic-Games-Store-fifth-mystery-free-game-leaks_1d287ee317.jpg",
       "product_stage": "existing",
       "event_type": "update",
-      "evidence_source": "rss_summary",
+      "evidence_source": "article_html",
       "evidence": [
-        "Update | Epic Games Store is set to reveal the fifth mystery free game for this holiday season."
+        "Update December 20, 2026 UTC 16:00"
       ],
       "reason_zh": "报道已上市设备的软件或固件更新。",
-      "provisional": true,
-      "fetch_status": "not_requested",
+      "provisional": false,
+      "fetch_status": "ok",
       "analysis_meta": {
         "rule_version": "v2-phase1-1",
-        "input_hash": "aab10971188038d40b9cc10ff56d5ab2919eec1c7249074a1b44c22c1b453e0f",
+        "input_hash": "69b0f291cbce1aae8ccbae2d24825c857d0664646bd46eab2ffb97e08cd0eefa",
         "discovery_hash": "73e2094f5785b7cf87f903c2a75b0b053a0236bebce6e55c22b91a149256d23e"
       }
     },
@@ -10349,16 +10350,16 @@
       "img": "https://www.notebookcheck.net/fileadmin/_processed_/8/5/csm_KontronSBC-PTL3.5_6ce6dedd11.jpg",
       "product_stage": "unknown",
       "event_type": "other",
-      "evidence_source": "rss_summary",
+      "evidence_source": "article_html",
       "evidence": [
-        "With fast networking and up to 128 GB of RAM, a new single-board computer can also be equipped with additional slots."
+        "New single-board computer offers powerful SoCs, up to 128 GB RAM, and modular expansion"
       ],
       "reason_zh": "缺少一致的产品阶段线索，保留原分类并标记待复核。",
       "provisional": true,
-      "fetch_status": "not_requested",
+      "fetch_status": "ok",
       "analysis_meta": {
         "rule_version": "v2-phase1-1",
-        "input_hash": "430c092e4446b44c145e8c1c51eb9becc6c2a77515b87373f5491734c1bf07ab",
+        "input_hash": "9f24689d7003e3a606cb7b68229783a8a605ec0404d01a930f1cd23f6f64172c",
         "discovery_hash": "cd0976dacffb2a32d901c1ff01019ffa8e7310d315c5333cbf577458058ea123"
       }
     },
@@ -10379,16 +10380,16 @@
       "img": "https://www.notebookcheck.net/fileadmin/_processed_/6/0/csm_PlayStationSupportHacker_000e1a7385.jpg",
       "product_stage": "unknown",
       "event_type": "other",
-      "evidence_source": "rss_summary",
+      "evidence_source": "article_html",
       "evidence": [
-        "A hacker stole a popular YouTuber’s PlayStation account, possibly with help from a support agent."
+        "After YouTuber suffers hack, PlayStation says support may be leaking PSN account logins"
       ],
       "reason_zh": "缺少一致的产品阶段线索，保留原分类并标记待复核。",
       "provisional": true,
-      "fetch_status": "not_requested",
+      "fetch_status": "ok",
       "analysis_meta": {
         "rule_version": "v2-phase1-1",
-        "input_hash": "0ed80d076eed62fe8e8f5a5a3def0a7c55c1df844f2d378fc1438773805a3333",
+        "input_hash": "fe33a04a5d5cb7a0359e12190a4b24a630ce0f6f2c817651217e27284576ba0e",
         "discovery_hash": "00e09f0cf82b83470b55bf272dd88ce0f4bdda79105c562d8ce92bbabcae2293"
       }
     },
@@ -10408,17 +10409,17 @@
       "is_featured": false,
       "img": "https://www.notebookcheck.net/fileadmin/_processed_/3/f/csm_Ciri-on-horseback-Witcher3-mod-Source-xSKYDWELLERx-Nexus-Mods_29b7943233.gif",
       "product_stage": "unknown",
-      "event_type": "other",
-      "evidence_source": "rss_summary",
+      "event_type": "launch",
+      "evidence_source": "article_html",
       "evidence": [
-        "Ciri can finally roam The Witcher 3 on her own terms."
+        "Wccftech expects the mod to stay relevant after launch, predicting that the studio will build witcher Ciri's moveset around her training rather than hard-to-balance Elder Blood pow"
       ],
-      "reason_zh": "缺少一致的产品阶段线索，保留原分类并标记待复核。",
+      "reason_zh": "发布线索的硬件主体尚未确认，保留原分类。",
       "provisional": true,
-      "fetch_status": "not_requested",
+      "fetch_status": "ok",
       "analysis_meta": {
         "rule_version": "v2-phase1-1",
-        "input_hash": "f170529934e97e19e2358ef2ea526d10889cd6ee186be83f3a8109694b49624c",
+        "input_hash": "34312e276b72b05fe9ae27a6128b4a7f4fecec89ae0cf72ef058273b1000e932",
         "discovery_hash": "f9d1c11a9fdb427738f87a7bccbd926a52a6ee9a01f60cb94f423d95e5744452"
       }
     },
@@ -10439,16 +10440,16 @@
       "img": "https://www.notebookcheck.net/fileadmin/_processed_/6/0/csm_James-Bond-in-007-First-Light_ac8a26cad7.jpg",
       "product_stage": "unknown",
       "event_type": "teaser",
-      "evidence_source": "rss_summary",
+      "evidence_source": "article_html",
       "evidence": [
-        "007 First Light is arriving on the Nintendo Switch 2 in a few months, and ahead of the release, IO Interactive has announced the game is getting a sequel."
+        "007 First Light has sold over 5 million copies across the PlayStation 5, Xbox Series X|S, and PC; a Nintendo Switch 2 version (available to pre-order on Amazon for $69.99) is sched"
       ],
       "reason_zh": "发布线索的硬件主体尚未确认，保留原分类。",
       "provisional": true,
-      "fetch_status": "not_requested",
+      "fetch_status": "ok",
       "analysis_meta": {
         "rule_version": "v2-phase1-1",
-        "input_hash": "1e2fa2a5bffafb6cefecc01574c85812d64d8037daa1008f093a2668382320ce",
+        "input_hash": "ef2b039e3c91262c4e71d84bfa5c505304e8acdbc2da59bf88dcccd539236ee8",
         "discovery_hash": "04c2f4b8ff40084745aeacd0c3da35a0bb6c14de0334fb9f949aa1b1176cd847"
       }
     },
@@ -10469,16 +10470,16 @@
       "img": "https://www.notebookcheck.net/fileadmin/_processed_/d/f/csm_anbernic-rg47g1-release_0d15cceb57.jpg",
       "product_stage": "unknown",
       "event_type": "other",
-      "evidence_source": "rss_summary",
+      "evidence_source": "article_html",
       "evidence": [
-        "Anbernic has released its first vertical handheld powered by a Qualcomm Snapdragon chipset."
+        "RG 47G1: Anbernic releases first vertical handheld with Snapdragon SoC and 120 Hz display"
       ],
       "reason_zh": "缺少一致的产品阶段线索，保留原分类并标记待复核。",
       "provisional": true,
-      "fetch_status": "not_requested",
+      "fetch_status": "ok",
       "analysis_meta": {
         "rule_version": "v2-phase1-1",
-        "input_hash": "607bdaf55ed376bb43849f15c4973b9c81b86e938d314e6bb9c088eec7b8224c",
+        "input_hash": "187e8fc1653134075c81fa3b10a6246d968ee5ae8363560673a39e7d77b64bbb",
         "discovery_hash": "f58549f6398c67d89283474552830a61652dd4438d2415e8167d95835cb9cd7d"
       }
     },
@@ -10499,16 +10500,16 @@
       "img": "https://www.notebookcheck.net/fileadmin/_processed_/6/a/csm_bsi-384-bit-teaser_923536c9b3.jpg",
       "product_stage": "unknown",
       "event_type": "other",
-      "evidence_source": "rss_summary",
+      "evidence_source": "article_html",
       "evidence": [
-        "Germany's BSI recommends replacing elliptic curves with 256-bit keys by curves of at least 384 bits as a precaution, because AI-assisted cryptanalysis could weaken them."
+        "BSI wants 256-bit curves gone: What changes in Chrome and Windows"
       ],
       "reason_zh": "缺少一致的产品阶段线索，保留原分类并标记待复核。",
       "provisional": true,
-      "fetch_status": "not_requested",
+      "fetch_status": "ok",
       "analysis_meta": {
         "rule_version": "v2-phase1-1",
-        "input_hash": "582516da58529b47e358e1d4e089ee72f4218bb113eedd9cd16f5f8ab710dbf4",
+        "input_hash": "0b7323025b3f320e0e2f038e6b478a17fcb27969712ce4c33c3f2d3f671e396c",
         "discovery_hash": "df622274e590628027bb7cfa008b66a19e4f87ad9a981366042a730a47b164d9"
       }
     },
@@ -10528,17 +10529,17 @@
       "is_featured": true,
       "img": "https://www.notebookcheck.net/fileadmin/_processed_/f/6/csm_meta-muse-interests-teaser_6b819609fb.jpg",
       "product_stage": "unknown",
-      "event_type": "other",
-      "evidence_source": "rss_summary",
+      "event_type": "launch",
+      "evidence_source": "article_html",
       "evidence": [
-        "Meta's new Interests connector lets its Muse AI agent pass a summary of your chats to Instagram and Facebook, for Reels now and for ads from March."
+        "The Muse privacy policy for Europe, in effect since the EU launch on December 7, says Muse does not share your conversations with Meta's ad systems, even if your account also holds"
       ],
-      "reason_zh": "缺少一致的产品阶段线索，保留原分类并标记待复核。",
+      "reason_zh": "发布线索的硬件主体尚未确认，保留原分类。",
       "provisional": true,
-      "fetch_status": "not_requested",
+      "fetch_status": "ok",
       "analysis_meta": {
         "rule_version": "v2-phase1-1",
-        "input_hash": "a45c538513a87d987230615b312e3ad1f0e46804a0ea43b99c2da3a09eea26e7",
+        "input_hash": "7f671612e9c87de950280c8fa9310916f8dd13d5f0802b69330036af7f9f14a8",
         "discovery_hash": "f4d96c61fa3624a8371825ece6afd615984020b48aeec774723fe23825f58302"
       }
     },
@@ -10559,16 +10560,16 @@
       "img": "https://www.notebookcheck.net/fileadmin/_processed_/1/0/csm_Code_aa8e048a68.jpg",
       "product_stage": "unknown",
       "event_type": "other",
-      "evidence_source": "rss_summary",
+      "evidence_source": "article_html",
       "evidence": [
-        "Artificial intelligence is useful not only for answering everyday questions but also, with newer models, for writing code."
+        "Cyberattacks are becoming more common: What you can do"
       ],
       "reason_zh": "缺少一致的产品阶段线索，保留原分类并标记待复核。",
       "provisional": true,
-      "fetch_status": "not_requested",
+      "fetch_status": "ok",
       "analysis_meta": {
         "rule_version": "v2-phase1-1",
-        "input_hash": "7447e3c480eeaeac390c747ee29110d7db084b1f1247f14903d1f22ff1fd8eb3",
+        "input_hash": "5e5795a50e2e445813464393963b0c77696ad87abe5567a47232bf92e1181850",
         "discovery_hash": "3023adf48b7971f1218861793dae56165d72801c81897f4429fb530fdf835736"
       }
     },
@@ -10635,16 +10636,17 @@
       "img": "https://www.notebookcheck.net/fileadmin/_processed_/b/9/csm_Steam-Deck-games-can-now-run-FSR-4_d4d304935a.jpg",
       "product_stage": "existing",
       "event_type": "deal",
-      "evidence_source": "rss_summary",
+      "evidence_source": "article_html",
       "evidence": [
-        "$15 Deal | Humble Bundle has added a new game bundle to its current collection."
+        "Humble Bundle's latest bundle — Shoot for Team Rubicon — has arrived packed with 21 items: 9 games, 2 DLCs, and 10 coupons.",
+        "The bundle is worth $154.89 and costs $15."
       ],
       "reason_zh": "主要报道已有产品的促销或降价。",
-      "provisional": true,
-      "fetch_status": "not_requested",
+      "provisional": false,
+      "fetch_status": "ok",
       "analysis_meta": {
         "rule_version": "v2-phase1-1",
-        "input_hash": "edb67610469e337fe228136bc3060a9bd4fa85ed4b8d1039251876b80eb9cfd5",
+        "input_hash": "b77b61e3eab1313f1dd7a85ffb1a65596a24d8ea75d69ccdf77b63b778eb36a1",
         "discovery_hash": "4c7a82818b43cfee109344ddd6a24d0510ba1e3556f15c81ab2a5a737e9a84b6"
       }
     },
@@ -10665,16 +10667,17 @@
       "img": "https://www.notebookcheck.net/fileadmin/_processed_/e/8/csm_Dell-XPS-13-2026-is-now-on-sale_3c552450c8.jpg",
       "product_stage": "existing",
       "event_type": "deal",
-      "evidence_source": "rss_summary",
+      "evidence_source": "article_html",
       "evidence": [
-        "Deal | The new Dell XPS 13 (2026) laptop with the latest Intel Wildcat Lake Core 5 320 CPU and a 13.4-inch IPS touchscreen has received a big 32% discount at Best Buy."
+        "Despite these qualities, the XPS 13 (2026) can now be yours for just $679.99, thanks to a respectable discount at Best Buy.",
+        "Best Buy’s “Last Minute Deal” has now shaved $320 off the new XPS 13."
       ],
       "reason_zh": "主要报道已有产品的促销或降价。",
-      "provisional": true,
-      "fetch_status": "not_requested",
+      "provisional": false,
+      "fetch_status": "ok",
       "analysis_meta": {
         "rule_version": "v2-phase1-1",
-        "input_hash": "86e0bd622d334be6f6bdc27b027adbcee09769480da4fae81c67789d56434b0b",
+        "input_hash": "e4dfef820074e4be05f6441783bacb62ca7670839431a262cbb7bc3ff4763f66",
         "discovery_hash": "39c182c4b909996bdd1fa2110e61fccbe1cbc2c71ab11354ef3af3b70b57d1b1"
       }
     },
@@ -10695,16 +10698,16 @@
       "img": "https://www.notebookcheck.net/fileadmin/_processed_/1/7/csm_Atomfall-Steam-deal_ba1dd33a5d.jpg",
       "product_stage": "existing",
       "event_type": "deal",
-      "evidence_source": "rss_summary",
+      "evidence_source": "article_html",
       "evidence": [
-        "Deal | Atomfall is a post-apocalyptic survival game inspired by the 1957 Windscale nuclear disaster."
+        "Deal | Now 80% off: Post-apocalyptic survival game hits its lowest price on Steam"
       ],
       "reason_zh": "主要报道已有产品的促销或降价。",
       "provisional": true,
-      "fetch_status": "not_requested",
+      "fetch_status": "ok",
       "analysis_meta": {
         "rule_version": "v2-phase1-1",
-        "input_hash": "1a22f812c6220f11fb03357915b61a097bc7b3ce3d23e399cda968dc9729dd95",
+        "input_hash": "fa38cfff158e2663bac8d952aa7f567c9b88fa15031612501352f0a56506cf20",
         "discovery_hash": "e5eb9fe0580609df1b9507b572b45d9de1322bb331e54a174e0f46822b57b778"
       }
     },
@@ -10723,13 +10726,20 @@
       "lifecycle": "old",
       "is_featured": false,
       "img": "https://www.notebookcheck.net/fileadmin/_processed_/b/3/csm_msi-crosshair-a16-hx-gaming-laptop_36db254745.jpg",
-      "product_stage": "unknown",
-      "event_type": "other",
-      "evidence_source": "legacy_rule",
-      "evidence": [],
-      "reason_zh": "历史缓存尚未补做本阶段分析，暂沿用原有分类。",
+      "product_stage": "existing",
+      "event_type": "deal",
+      "evidence_source": "article_html",
+      "evidence": [
+        "Deal | RTX 5060 gaming laptop from MSI with 240 Hz display gets a massive 48% discount"
+      ],
+      "reason_zh": "主要报道已有产品的促销或降价。",
       "provisional": true,
-      "fetch_status": "not_requested"
+      "fetch_status": "ok",
+      "analysis_meta": {
+        "rule_version": "v2-phase1-1",
+        "input_hash": "cf3496cdeb184257aa39eafe99f0fbe22214d8f723a4c24be9c6a640dc0d9dec",
+        "discovery_hash": ""
+      }
     },
     {
       "url": "https://www.notebookcheck.net/humble-bundle-offers-145-worth-of-steam-deck-friendly-games-for-15.1483875.0.html",
@@ -10748,17 +10758,16 @@
       "img": "https://www.notebookcheck.net/fileadmin/_processed_/a/4/csm_Steam-Deck-OLED-sitting-on-a-table_8197e5fbb8.jpg",
       "product_stage": "existing",
       "event_type": "deal",
-      "evidence_source": "rss_summary",
+      "evidence_source": "article_html",
       "evidence": [
-        "Deal | Humble Bundle has added a new game bundle to its current collection.",
-        "The new bundle, titled Handheld Verified Collection, contains seven games rated Steam Deck Verified."
+        "Humble Bundle's new game package — Handheld Verified Collection — has arrived loaded with seven Steam Deck-compatible games with a combined MSRP of $143.93."
       ],
       "reason_zh": "主要报道已有产品的促销或降价。",
-      "provisional": true,
-      "fetch_status": "not_requested",
+      "provisional": false,
+      "fetch_status": "ok",
       "analysis_meta": {
         "rule_version": "v2-phase1-1",
-        "input_hash": "4bfc329bbcc69753d720c3be38854b0dfe6339ad5911541c1329839a98fea8e9",
+        "input_hash": "dc943ca5e3c655737764d71b0e72617007cb73e0635d79a92da54c9da518fb23",
         "discovery_hash": "e2b0a7bc7e7567636f125c28f646e891d153b96c1b24db5ebc7b98b83704f779"
       }
     },
@@ -10779,16 +10788,16 @@
       "img": "https://www.notebookcheck.net/fileadmin/_processed_/d/6/csm_Xiaomi-Outdoor-Camera-CW401-Dual219_60b23de93e.jpg",
       "product_stage": "just_released",
       "event_type": "launch",
-      "evidence_source": "rss_summary",
+      "evidence_source": "article_html",
       "evidence": [
-        "Xiaomi’s new security camera is now available in additional markets."
+        "Xiaomi’s listing of the Outdoor Camera CW401 on its global website suggested it would launch in additional markets, and that rollout is now underway."
       ],
       "reason_zh": "主要报道新型号的发布或首次开售事件。",
-      "provisional": true,
-      "fetch_status": "not_requested",
+      "provisional": false,
+      "fetch_status": "ok",
       "analysis_meta": {
         "rule_version": "v2-phase1-1",
-        "input_hash": "eed6bfd5689db49d02c39e546ac11bdaf21c4de5d9aa38d263a46dc054ecc5b8",
+        "input_hash": "8450c9b243bf24b147ff7448ba3c224010f1ded8d34f90aca59b3ef2e2251400",
         "discovery_hash": "234f432c94a35efae6414568e7e5e333df5ba4fb54cfb54bbcae276e4ebb9333"
       }
     },
@@ -10809,16 +10818,16 @@
       "img": "https://www.notebookcheck.net/fileadmin/_processed_/webp/Notebooks/News/_nc5/Edifier-launches-Dolby-Audio-headphones-with-Hi-Res-Audio-LDAC-support-8-mic-ANC-and-unique-driver-configuration-q82-w672-h.webp",
       "product_stage": "just_released",
       "event_type": "launch",
-      "evidence_source": "rss_summary",
+      "evidence_source": "article_html",
       "evidence": [
-        "Edifier has launched the WH950NB Pro over-ear headphones with Dolby Audio, 8-mic adaptive noise cancellation, and up to 110 hours of rated runtime."
+        "Edifier has unveiled the WH950NB Pro Dolby Audio over-ear headphones with 8-microphone adaptive active noise cancellation and Hi-Res Audio LDAC support for high-resolution music pl"
       ],
       "reason_zh": "主要报道新型号的发布或首次开售事件。",
-      "provisional": true,
-      "fetch_status": "not_requested",
+      "provisional": false,
+      "fetch_status": "ok",
       "analysis_meta": {
         "rule_version": "v2-phase1-1",
-        "input_hash": "fe9c7017c031be4265595a3080b70da0f4339b8c5b8cb4088785d31b51f9cfd0",
+        "input_hash": "d3697d54073919b2b8b472c8804a64362c918dbef8e8467fbe54ed1f7e4470ca",
         "discovery_hash": "a0d747dc53481e079a0bbf09c0db3afec305f2c3384b6ffa3d7fabdccf5c0e11"
       }
     },
@@ -10839,16 +10848,16 @@
       "img": "https://www.notebookcheck.net/fileadmin/_processed_/webp/Notebooks/News/_nc5/msi-crosshair-a16-hx-gaming-laptop-q82-w672-h.webp",
       "product_stage": "existing",
       "event_type": "deal",
-      "evidence_source": "rss_summary",
+      "evidence_source": "article_html",
       "evidence": [
-        "Deal | The MSI Crosshair A16 HX offers a particularly compelling combination of gaming performance, display quality and upgradability at its discounted price."
+        "Deal | RTX 5060 gaming laptop from MSI with 240 Hz display gets a massive 48% discount"
       ],
       "reason_zh": "主要报道已有产品的促销或降价。",
-      "provisional": true,
-      "fetch_status": "not_requested",
+      "provisional": false,
+      "fetch_status": "ok",
       "analysis_meta": {
         "rule_version": "v2-phase1-1",
-        "input_hash": "c4db2fa31b32ef0b4f4d70cb0f70660434edbdc624a036e8fc938ea3a4d611d8",
+        "input_hash": "077f5f70c1967c0f1d54883713022312c1e0b7e37387a6cd25cd1f7d4fd2ead5",
         "discovery_hash": "4ffc1af0e11f2be3b5ed2051134885c530aee52dbd542da4032c4d297d55d431"
       }
     },
@@ -10867,18 +10876,18 @@
       "lifecycle": "old",
       "is_featured": false,
       "img": "https://www.notebookcheck.net/fileadmin/_processed_/webp/Notebooks/News/_nc5/Peladn-WO5-13500H-available-outside-the-Chinese-market-q82-w672-h.webp",
-      "product_stage": "unknown",
-      "event_type": "launch",
-      "evidence_source": "rss_summary",
+      "product_stage": "existing",
+      "event_type": "deal",
+      "evidence_source": "article_html",
       "evidence": [
-        "The Peladn WO5 with the Intel Core i5-13500H launched in China a couple of months ago, and now the mini PC is available to the global market on AliExpress."
+        "Of course, it's relatively less power-efficient, but that's not a big deal for a mini PC."
       ],
-      "reason_zh": "发布线索的硬件主体尚未确认，保留原分类。",
-      "provisional": true,
-      "fetch_status": "not_requested",
+      "reason_zh": "主要报道已有产品的促销或降价。",
+      "provisional": false,
+      "fetch_status": "ok",
       "analysis_meta": {
         "rule_version": "v2-phase1-1",
-        "input_hash": "002b59ba7203c16e65ba01b0ac26906524112a7b485bceea262dabd6903f8273",
+        "input_hash": "1d4fe38d4ea5239fc0f17473e5fc98c312b69d0badb8ac79f0b6bd134e8366f4",
         "discovery_hash": "8c50437c542b774f73d61417ec30b56ea560d68fb4d04f0715bb8d7f24adc5f0"
       }
     },
@@ -10899,16 +10908,17 @@
       "img": "https://www.notebookcheck.net/fileadmin/_processed_/webp/Notebooks/News/_nc5/oppo-reno-17-f-5g-smartphone-png-q82-w672-h.webp",
       "product_stage": "upcoming",
       "event_type": "teaser",
-      "evidence_source": "rss_summary",
+      "evidence_source": "article_html",
       "evidence": [
-        "Oppo has opened pre-orders for the Reno 17 F 5G ahead of its December 23 launch."
+        "Oppo has opened pre-orders for the Reno 17 F 5G ahead of its December 23 launch.",
+        "Pre-orders for the Oppo Reno 17 F 5G opened in Indonesia on December 11."
       ],
       "reason_zh": "正文或标题包含预告、预售或未来发布表达。",
-      "provisional": true,
-      "fetch_status": "not_requested",
+      "provisional": false,
+      "fetch_status": "ok",
       "analysis_meta": {
         "rule_version": "v2-phase1-1",
-        "input_hash": "1e94b35c16fee35b1a3b3ce8b8cd5d2876ae27444a249a54c829c37a678dccbe",
+        "input_hash": "9c9e8b39f3767ad4352567bacb17796f38e6a875312c4ae8c6f581757cc926c3",
         "discovery_hash": "3d12289ba6147c97626c32eb74bb8d1e584a55d4ab57c0103b9cf6743d33c8c0"
       }
     },
@@ -10929,16 +10939,17 @@
       "img": "https://www.notebookcheck.net/fileadmin/_processed_/webp/Notebooks/News/_nc5/Steam-Winter-Sale-2026-Best-Picks-to-Binge-Baldurs-Gate-3-It-Takes-Two-Kingdom-Come-Deliverance-II-Cyberpunk-2077-Red-Dead-Redemption-II-Image-Sources-Steam.jpg-jpeg-q82-w672-h.webp",
       "product_stage": "existing",
       "event_type": "deal",
-      "evidence_source": "rss_summary",
+      "evidence_source": "article_html",
       "evidence": [
-        "Deal | Steam's Winter Sale runs until January 4, 2027, and five long-form favorites cost less than $100 combined."
+        "Deal | Steam Winter Sale 2026: five big games worth your holiday binge",
+        "Steam's Winter Sale runs from December 17, 2026, to January 4, 2027, and ends at 10 a.m."
       ],
       "reason_zh": "主要报道已有产品的促销或降价。",
-      "provisional": true,
-      "fetch_status": "not_requested",
+      "provisional": false,
+      "fetch_status": "ok",
       "analysis_meta": {
         "rule_version": "v2-phase1-1",
-        "input_hash": "45301b595cbc4c56f3e72dac0ee2246746f23efbb9a0406fb197888b1af7e797",
+        "input_hash": "c34f04a95be3916db8f8c10a550cc5e116477a80e4aaac79cc6aa1846e623822",
         "discovery_hash": "7af26b6b98ad87e864e258534b8caf0b5b0cbb76d2519f7cd9a71622f17d8e9c"
       }
     },
@@ -10959,16 +10970,16 @@
       "img": "https://www.notebookcheck.net/fileadmin/_processed_/webp/Notebooks/News/_nc5/onlogic_helix_hx430_mini_pc_launch-q82-w672-h.webp",
       "product_stage": "unknown",
       "event_type": "other",
-      "evidence_source": "rss_summary",
+      "evidence_source": "article_html",
       "evidence": [
-        "OnLogic has introduced the Helix HX430 - an ultra-slim fanless mini PC with up to a 6-core CPU and 32 GB RAM."
+        "Ultra-slim mini PC hits shelves with up to 32 GB RAM and triple 2.5G Ethernet"
       ],
       "reason_zh": "缺少一致的产品阶段线索，保留原分类并标记待复核。",
       "provisional": true,
-      "fetch_status": "not_requested",
+      "fetch_status": "ok",
       "analysis_meta": {
         "rule_version": "v2-phase1-1",
-        "input_hash": "30d7a71da29492854eb9afad396452f8110bf52ae8f0b08e4411ce2d21aa28fa",
+        "input_hash": "53ed54e1f317795dd4427fc4c174ead4b03f1254eb9596e5f5191cf956cd3836",
         "discovery_hash": "7fa45e47afa61db9564a6f63660bef7e4a3a295f717fd0b21e42cd595c09f339"
       }
     },
@@ -11058,16 +11069,16 @@
       "img": "https://www.notebookcheck.net/fileadmin/_processed_/7/c/csm_OnePlus-16-series-to-feature-185Hz-displays_0c572980a0.jpg",
       "product_stage": "unknown",
       "event_type": "other",
-      "evidence_source": "rss_summary",
+      "evidence_source": "article_html",
       "evidence": [
-        "Firmware findings suggest the upcoming OnePlus 16R is a rebranded version of a gaming phone OnePlus launched in China just days ago."
+        "OnePlus’s next global phone may be a familiar face with one notable compromise"
       ],
-      "reason_zh": "缺少一致的产品阶段线索，保留原分类并标记待复核。",
+      "reason_zh": "存在否定表达或相互冲突的阶段线索，保留原分类并等待复核。",
       "provisional": true,
-      "fetch_status": "not_requested",
+      "fetch_status": "ok",
       "analysis_meta": {
         "rule_version": "v2-phase1-1",
-        "input_hash": "cff5e9688ef5c10ecbcd1f3d6a87aceb67dd57cc751541850d01db633daa2000",
+        "input_hash": "cb10ef7b937b234734b5d772528cc160222b74e06bc2c217ce770a66cb13dbf9",
         "discovery_hash": "0d358dca978e1ebb18c73c51740dc8c0ac8d25b9fc913ab6c01886f18af5de70"
       }
     },
@@ -11088,16 +11099,16 @@
       "img": "https://www.notebookcheck.net/fileadmin/_processed_/2/7/csm_Oppo-A7-Ultra-launch-date87_75ccbef2c2.jpg",
       "product_stage": "just_released",
       "event_type": "launch",
-      "evidence_source": "rss_summary",
+      "evidence_source": "article_html",
       "evidence": [
-        "Oppo has revealed the launch date for its new mid-range smartphone under its A series."
+        "Oppo smartphone with a ~12,000mAh battery gets a launch date"
       ],
       "reason_zh": "主要报道新型号的发布或首次开售事件。",
       "provisional": true,
-      "fetch_status": "not_requested",
+      "fetch_status": "ok",
       "analysis_meta": {
         "rule_version": "v2-phase1-1",
-        "input_hash": "48f1dc14ebcbf22fb96b49ea8723d10ba1cd951db46e2df7b3ebf42511fea30c",
+        "input_hash": "2a4d28b132d92e87e35723ac62e3040dac77c156c3caab35efca20e7707c4408",
         "discovery_hash": "f819db6f0858641abb37986b3fdce7495f4af07ba56a0f1961bd8bf3aefd55ca"
       }
     },
@@ -11118,16 +11129,16 @@
       "img": "https://www.notebookcheck.net/fileadmin/_processed_/3/3/csm_More-Redmi-Note-18-Pro-Max-core-specs-revealed-in-new-leak_fb8fe362c5.jpg",
       "product_stage": "upcoming",
       "event_type": "leak",
-      "evidence_source": "rss_summary",
+      "evidence_source": "article_html",
       "evidence": [
-        "A new leak from reliable tipster Digital Chat Station has now shared the other core specs of this unreleased upper-mid-range phone."
+        "With a new leak from Digital Chat Station, a reliable Weibo tipster, some of the other core specs of this unreleased mid-range phone have now come into focus."
       ],
       "reason_zh": "命中爆料、传闻或认证线索，主要报道待发布产品。",
-      "provisional": true,
-      "fetch_status": "not_requested",
+      "provisional": false,
+      "fetch_status": "ok",
       "analysis_meta": {
         "rule_version": "v2-phase1-1",
-        "input_hash": "636cbc03c612ea8f5c97758f551fd8b133582af1dc0506ba27b66e993239cee7",
+        "input_hash": "7e7d5cb4a98d60dc543dc964ac1cf183b2098da60134521808a4b2ffe2baedb8",
         "discovery_hash": "4b6ed3f076511ff2926f72601eaafad922902b91e96e1a02789501f4831f520c"
       }
     },
@@ -11146,18 +11157,18 @@
       "lifecycle": "old",
       "is_featured": false,
       "img": "https://www.notebookcheck.net/fileadmin/_processed_/3/1/csm_grapheneos-signature-27-teaser-4x3-1200x900_16e4083f11.jpg",
-      "product_stage": "existing",
-      "event_type": "deal",
-      "evidence_source": "rss_summary",
+      "product_stage": "unknown",
+      "event_type": "other",
+      "evidence_source": "article_html",
       "evidence": [
-        "Every Motorola Signature 27 on sale already supports bootloader unlocking without a Motorola account or an unlock code."
+        "Unlocking the Motorola Signature 27’s bootloader is easier now, but there’s a catch"
       ],
-      "reason_zh": "主要报道已有产品的促销或降价。",
+      "reason_zh": "存在否定表达或相互冲突的阶段线索，保留原分类并等待复核。",
       "provisional": true,
-      "fetch_status": "not_requested",
+      "fetch_status": "ok",
       "analysis_meta": {
         "rule_version": "v2-phase1-1",
-        "input_hash": "829fa726841265cec83f8b603db3a6c0332522088c958498d3aedaa68a889fd4",
+        "input_hash": "638bb2a51c7f8db97abc6909af732c24c4883660e7ea2a7e19119ce3ad34c2ec",
         "discovery_hash": "a8b0a7de7c2b7e644f872fbe1e7c15c8369fc21e51b10562de59d1ebad735f7d"
       }
     },
@@ -11176,18 +11187,18 @@
       "lifecycle": "new",
       "is_featured": false,
       "img": "https://www.notebookcheck.net/fileadmin/_processed_/b/e/csm_IMG_2732-1_0afca476bc.jpg",
-      "product_stage": "unknown",
-      "event_type": "other",
-      "evidence_source": "rss_summary",
+      "product_stage": "just_released",
+      "event_type": "launch",
+      "evidence_source": "article_html",
       "evidence": [
-        "A Chinese reviewer has published 15 real-life photos of the Motorola Razr X, the Chinese version of the Razr Flex 27."
+        "Weibo reviewer 小白测评 (Xiaobai Ceping) has posted 15 real-life photos of the Razr X, giving us our first clear look at what to expect from the Motorola Razr Flex 27 when it launches"
       ],
-      "reason_zh": "缺少一致的产品阶段线索，保留原分类并标记待复核。",
-      "provisional": true,
-      "fetch_status": "not_requested",
+      "reason_zh": "主要报道新型号的发布或首次开售事件。",
+      "provisional": false,
+      "fetch_status": "ok",
       "analysis_meta": {
         "rule_version": "v2-phase1-1",
-        "input_hash": "1ff80a7cd2d027e1cf44e7d1ba4d74db247a8f6ca3b2a66962287164d0efbfe8",
+        "input_hash": "ff34d523bc1eab65e0320799cf77403616bcac7c67c14de1f93faeeb7d3eb6ef",
         "discovery_hash": "f47656b066cf72157e81d25217c1b309ee0b5a7a2895a8c8416f07a87f367496"
       }
     },
@@ -11208,16 +11219,16 @@
       "img": "https://www.notebookcheck.net/fileadmin/_processed_/9/8/csm_Casio-Frogman_df2516adfa.png",
       "product_stage": "unknown",
       "event_type": "leak",
-      "evidence_source": "rss_summary",
+      "evidence_source": "article_html",
       "evidence": [
-        "First renders of Casio's upcoming G-Shock Frogman GWF-300 have leaked online."
+        "Back in September, a mysterious Casio G-Shock Frogman surfaced in Indonesia's certification database."
       ],
       "reason_zh": "发布线索的硬件主体尚未确认，保留原分类。",
       "provisional": true,
-      "fetch_status": "not_requested",
+      "fetch_status": "ok",
       "analysis_meta": {
         "rule_version": "v2-phase1-1",
-        "input_hash": "04df214873af1a8c9f71b5776e76e5038572c693cb83cf30eaed2b0e2903e780",
+        "input_hash": "f9212bdbbda434477ad049455d92899456ce94dadc2ca34405b56d7f5dd2c27c",
         "discovery_hash": "ec4091de47838b1ff84f44a37afa0227720580841236c234f9f88030f2cf273a"
       }
     },
@@ -11233,21 +11244,22 @@
       "source": "Notebookcheck",
       "category": "cat-wearable",
       "category_name": "手表与穿戴",
-      "lifecycle": "new",
+      "lifecycle": "old",
       "is_featured": false,
       "img": "https://www.notebookcheck.net/fileadmin/_processed_/9/4/csm_Timex-Marlin-California_6a3a3ac1cc.png",
-      "product_stage": "unknown",
-      "event_type": "launch",
-      "evidence_source": "rss_summary",
+      "product_stage": "existing",
+      "event_type": "deal",
+      "evidence_source": "article_html",
       "evidence": [
-        "Timex's new hand-wound Marlin California Dial Limited Edition TW6A28700 launched recently, but it has already sold out."
+        "The Marlin California Dial Limited Edition (TW6A28700) quietly went on sale in November for $299.",
+        "Numbers 101 to 200 then went on sale exclusively through Timex's US website."
       ],
-      "reason_zh": "发布线索的硬件主体尚未确认，保留原分类。",
-      "provisional": true,
-      "fetch_status": "not_requested",
+      "reason_zh": "主要报道已有产品的促销或降价。",
+      "provisional": false,
+      "fetch_status": "ok",
       "analysis_meta": {
         "rule_version": "v2-phase1-1",
-        "input_hash": "d251ee5845d8e46cfb70d2ce97d94a305660edd30d04bb33185ed62745157e99",
+        "input_hash": "e058a14e1e2e8cc34000b7a837e8f745a41c2e82c039a528fb2475b2e2f03599",
         "discovery_hash": "ca2b22dac215e98023f647b90d599b14e0301c41dd118e7484a1011da1beb35a"
       }
     },
@@ -11266,13 +11278,20 @@
       "lifecycle": "new",
       "is_featured": false,
       "img": "https://www.notebookcheck.net/fileadmin/_processed_/b/a/csm_oukitel-ot6-air-android-tablet_8b97e1ded4.png",
-      "product_stage": "unknown",
-      "event_type": "other",
-      "evidence_source": "legacy_rule",
-      "evidence": [],
-      "reason_zh": "历史缓存尚未补做本阶段分析，暂沿用原有分类。",
+      "product_stage": "just_released",
+      "event_type": "launch",
+      "evidence_source": "article_html",
+      "evidence": [
+        "Budget Android 17 tablet launches with 10.1-inch display, Wi-Fi 6 and expandable storage"
+      ],
+      "reason_zh": "主要报道新型号的发布或首次开售事件。",
       "provisional": true,
-      "fetch_status": "not_requested"
+      "fetch_status": "ok",
+      "analysis_meta": {
+        "rule_version": "v2-phase1-1",
+        "input_hash": "08838ea2d27d759ba4343adbe9e6804df659ce4c0539361b7ae2d2ab977167f4",
+        "discovery_hash": ""
+      }
     },
     {
       "url": "https://www.notebookcheck.net/compact-lenovo-5g-tablet-with-165-hz-display-and-dimensity-8300-opens-for-pre-order.1482735.0.html",
@@ -11291,16 +11310,16 @@
       "img": "https://www.notebookcheck.net/fileadmin/_processed_/4/a/csm_Lenovo-Mini-800-5G-tablet_675c107c21.jpg",
       "product_stage": "upcoming",
       "event_type": "teaser",
-      "evidence_source": "rss_summary",
+      "evidence_source": "article_html",
       "evidence": [
-        "Lenovo has opened reservations for the Mini 800 5G in China ahead of its expected launch on December 23."
+        "Compact Lenovo 5G tablet with 165 Hz display and Dimensity 8300 opens for pre-order"
       ],
       "reason_zh": "正文或标题包含预告、预售或未来发布表达。",
       "provisional": true,
-      "fetch_status": "not_requested",
+      "fetch_status": "ok",
       "analysis_meta": {
         "rule_version": "v2-phase1-1",
-        "input_hash": "cc5c0b38bce416ebc24693d8b1249574f8812d8c167b5d95b6b1130661367ab3",
+        "input_hash": "158f512d520b8b186ca23567db593161f8fe69da51a00db2b1661db0050ed787",
         "discovery_hash": "ca2fdcc3fa4a155cf77c0169b071a739e6c5b1370a6b0ecb5fa8e54f4201f6d0"
       }
     },
@@ -11319,13 +11338,20 @@
       "lifecycle": "new",
       "is_featured": false,
       "img": "https://www.notebookcheck.net/fileadmin/_processed_/e/a/csm_xiaomi-redmi-pad-3-tablet_0a625ff682.png",
-      "product_stage": "unknown",
-      "event_type": "other",
-      "evidence_source": "legacy_rule",
-      "evidence": [],
-      "reason_zh": "历史缓存尚未补做本阶段分析，暂沿用原有分类。",
+      "product_stage": "just_released",
+      "event_type": "launch",
+      "evidence_source": "article_html",
+      "evidence": [
+        "Entry-level Android tablet launches with 11-inch 2.5K display and 10,000 mAh battery"
+      ],
+      "reason_zh": "主要报道新型号的发布或首次开售事件。",
       "provisional": true,
-      "fetch_status": "not_requested"
+      "fetch_status": "ok",
+      "analysis_meta": {
+        "rule_version": "v2-phase1-1",
+        "input_hash": "13e4fd162786e16c3d33ed235b2bc68a082cb122568818481f24eddeeddc4ff2",
+        "discovery_hash": ""
+      }
     },
     {
       "url": "https://www.notebookcheck.net/a-great-laptop-with-one-major-issue-samsung-galaxy-book6-pro-14-core-ultra-x7-review.1475726.0.html",
@@ -11343,12 +11369,19 @@
       "is_featured": true,
       "img": "https://www.notebookcheck.net/fileadmin/_processed_/7/f/csm_galaxy_book6_pro_14_case_04_a10a6880e0.jpg",
       "product_stage": "unknown",
-      "event_type": "other",
-      "evidence_source": "legacy_rule",
-      "evidence": [],
-      "reason_zh": "历史缓存尚未补做本阶段分析，暂沿用原有分类。",
+      "event_type": "review",
+      "evidence_source": "article_html",
+      "evidence": [
+        "Verdict - Good performance, problematic screen"
+      ],
+      "reason_zh": "报道评测或上手，首次发布时间不足以确认时保留原分类。",
       "provisional": true,
-      "fetch_status": "not_requested"
+      "fetch_status": "ok",
+      "analysis_meta": {
+        "rule_version": "v2-phase1-1",
+        "input_hash": "3450ae1096353edcaad11b14b2ba6634417da11e6d096c39a17d3b2a9bcd6085",
+        "discovery_hash": ""
+      }
     },
     {
       "url": "https://www.notebookcheck.net/amd-radeon-users-report-video-stuttering-and-looping-after-adrenalin-26-12-1-update.1483789.0.html",
@@ -11367,16 +11400,17 @@
       "img": "https://www.notebookcheck.net/fileadmin/_processed_/6/b/csm_amd-radeon-rx-9070-xt-adrenalin-26-12-1_f49ad9c9f6.jpg",
       "product_stage": "existing",
       "event_type": "update",
-      "evidence_source": "rss_summary",
+      "evidence_source": "article_html",
       "evidence": [
-        "AMD Radeon RX 6000 and RX 7000 series owners are reporting video stuttering and repetitive frame loops following the Adrenalin 26.12.1 driver update."
+        "Graphics driver updates are supposed to make things run more smoothly, but some AMD Radeon owners are finding that even watching a YouTube video has become something of a challenge",
+        "However, a growing thread on Reddit suggests that the update may have introduced another video-related problem."
       ],
       "reason_zh": "报道已上市设备的软件或固件更新。",
-      "provisional": true,
-      "fetch_status": "not_requested",
+      "provisional": false,
+      "fetch_status": "ok",
       "analysis_meta": {
         "rule_version": "v2-phase1-1",
-        "input_hash": "f9d272ff45ee2ea96f79bd526619cef07e43690153a3efb4232ebf157d140a50",
+        "input_hash": "1d052190d8258e0bea77530880b525ae9c9acb679c3435e680d4ba0dd81dc19b",
         "discovery_hash": "045f4f89774a4a088539fe670e3c62fa3cbede81768640b1b85beb32f28ef569"
       }
     },
@@ -11397,17 +11431,16 @@
       "img": "https://www.notebookcheck.net/fileadmin/_processed_/3/d/csm_Anker-MagGo-Power-Bank-2-leak-FCC-US_921fe61b0d.jpg",
       "product_stage": "unknown",
       "event_type": "leak",
-      "evidence_source": "rss_summary",
+      "evidence_source": "article_html",
       "evidence": [
-        "Anker’s upcoming MagGo Power Bank 2 has leaked again.",
-        "A recent FCC filing confirms that this charging accessory is coming to the US and also reveals more of the product’s specifications."
+        "Now, the Anker MagGo Power Bank 2 has been spotted in a filing at the Federal Communications Commission (FCC) in the US."
       ],
       "reason_zh": "发布线索的硬件主体尚未确认，保留原分类。",
       "provisional": true,
-      "fetch_status": "not_requested",
+      "fetch_status": "ok",
       "analysis_meta": {
         "rule_version": "v2-phase1-1",
-        "input_hash": "2e09b1c8ee25907964fec48c1c9c9558649a525f07d73eab131b7274c623d572",
+        "input_hash": "720b80c941d9a45ed923a43e72e43492e8253c9faf3b1dd1ce3b6a98de19e190",
         "discovery_hash": "e6cfee74865ca46c719b664edb1891a062f371f575780d64446f2d9bbda35564"
       }
     },
@@ -11427,12 +11460,19 @@
       "is_featured": false,
       "img": "https://www.notebookcheck.net/fileadmin/_processed_/8/4/csm_GMK-M3-Pro-S-spotted-in-the-global-makret_9877300967.jpg",
       "product_stage": "unknown",
-      "event_type": "other",
-      "evidence_source": "legacy_rule",
-      "evidence": [],
-      "reason_zh": "历史缓存尚未补做本阶段分析，暂沿用原有分类。",
+      "event_type": "launch",
+      "evidence_source": "article_html",
+      "evidence": [
+        "The GMKtec M3 Pro S has recently launched in China, and it seems that the mini PC has been available in other markets for a while now."
+      ],
+      "reason_zh": "发布线索的硬件主体尚未确认，保留原分类。",
       "provisional": true,
-      "fetch_status": "not_requested"
+      "fetch_status": "ok",
+      "analysis_meta": {
+        "rule_version": "v2-phase1-1",
+        "input_hash": "d6cb59b70198a80b5f44f7358643772daa0368ce5f10d6ed1632f2887a3b359e",
+        "discovery_hash": ""
+      }
     },
     {
       "url": "https://www.notebookcheck.net/powercolor-s-new-radeon-card-hides-a-secret-that-only-shows-up-under-uv-light.1483594.0.html",
@@ -11450,17 +11490,17 @@
       "is_featured": false,
       "img": "https://www.notebookcheck.net/fileadmin/_processed_/5/9/csm_Power-Color-LE-GPU-Dec-2026_39676632ad.gif",
       "product_stage": "unknown",
-      "event_type": "launch",
-      "evidence_source": "rss_summary",
+      "event_type": "other",
+      "evidence_source": "article_html",
       "evidence": [
-        "PowerColor has launched a special edition of its Radeon RX 9070 XT Red Devil with a backplate covered in hieroglyphs that only become visible under ultraviolet light."
+        "PowerColor’s new Radeon card hides a secret that only shows up under UV light"
       ],
-      "reason_zh": "发布线索的硬件主体尚未确认，保留原分类。",
+      "reason_zh": "缺少一致的产品阶段线索，保留原分类并标记待复核。",
       "provisional": true,
-      "fetch_status": "not_requested",
+      "fetch_status": "ok",
       "analysis_meta": {
         "rule_version": "v2-phase1-1",
-        "input_hash": "f212e6c9788599ff74b49b025562a049716560489ada3f6201e91e938d5d77e4",
+        "input_hash": "56bfa049b8adac45ead510f245fe034d3315a83588fabf16568892657a5a675b",
         "discovery_hash": "cbdac4d36d1a142379600d864a5745722e1fc7dce16d1c9e7a737dadfe5adf5e"
       }
     },
@@ -11479,18 +11519,18 @@
       "lifecycle": "old",
       "is_featured": false,
       "img": "https://www.notebookcheck.net/fileadmin/_processed_/e/d/csm_hp-omnibook-3-snapdragon-c-199-dollar-laptop_917cf8d876.jpg",
-      "product_stage": "unknown",
-      "event_type": "other",
-      "evidence_source": "rss_summary",
+      "product_stage": "existing",
+      "event_type": "deal",
+      "evidence_source": "article_html",
       "evidence": [
-        "The Snapdragon C-powered HP OmniBook 3 is a low-budget ARM-based laptop, and while it struggles to run Windows 11, its emulation performance is quite surprising."
+        "With rising memory prices making affordable PCs harder to come by, a $199 Windows laptop sounds like a really good deal in 2026."
       ],
-      "reason_zh": "缺少一致的产品阶段线索，保留原分类并标记待复核。",
-      "provisional": true,
-      "fetch_status": "not_requested",
+      "reason_zh": "主要报道已有产品的促销或降价。",
+      "provisional": false,
+      "fetch_status": "ok",
       "analysis_meta": {
         "rule_version": "v2-phase1-1",
-        "input_hash": "b34c392e1593dc4a0c91fd7e62132eb93827eaacdd67f72d1918ca3d2da68348",
+        "input_hash": "40e9f88b67e2b0dd740f22fcbe41939a9983016120daee9ea3e3a67559216ca3",
         "discovery_hash": "00fe8b2324ca9bcf20e64c72e343f1633993feacf0d304d0c915c729c1cb5deb"
       }
     },
@@ -11511,16 +11551,16 @@
       "img": "https://www.notebookcheck.net/fileadmin/_processed_/a/f/csm_odroidr1_466bd45851.jpg",
       "product_stage": "just_released",
       "event_type": "launch",
-      "evidence_source": "rss_summary",
+      "evidence_source": "article_html",
       "evidence": [
-        "The Odroid-R1 is a new single-board computer and a viable alternative to the Raspberry Pi."
+        "New Raspberry Pi alternative launches with M.2 SSD slot and 2.5 Gbps Ethernet"
       ],
       "reason_zh": "主要报道新型号的发布或首次开售事件。",
       "provisional": true,
-      "fetch_status": "not_requested",
+      "fetch_status": "ok",
       "analysis_meta": {
         "rule_version": "v2-phase1-1",
-        "input_hash": "49fbb02139ba2c5e9cf8752ac0821982fe9b1f87130cc6893db5716503fa81d0",
+        "input_hash": "0d7e5ed971568ebea963aab6f5bd7448c9adaf0fa680d335e44f45e6c93d8405",
         "discovery_hash": "aef5ee85150bfcecfef72f346a33c4b1107e8ecfd4b528d3b2af05111be8b475"
       }
     },
@@ -11541,16 +11581,16 @@
       "img": "https://www.notebookcheck.net/fileadmin/_processed_/d/9/csm_kontron_mini_pc_launch_fanless_launch_1e7360364a.jpg",
       "product_stage": "unknown",
       "event_type": "launch",
-      "evidence_source": "rss_summary",
+      "evidence_source": "article_html",
       "evidence": [
-        "Kontron has revealed a new 1.55-liter mini PC equipped with powerful Panther Lake CPUs and up to 128 GB of RAM."
+        "Compact fanless mini PC with up to 128 GB RAM and Arc B390 iGPU detailed ahead of launch"
       ],
       "reason_zh": "发布线索的硬件主体尚未确认，保留原分类。",
       "provisional": true,
-      "fetch_status": "not_requested",
+      "fetch_status": "ok",
       "analysis_meta": {
         "rule_version": "v2-phase1-1",
-        "input_hash": "f50ade2dc237c3c56c19403c082a9a6f487ca635baed4ee75b5d7d24cd5668f3",
+        "input_hash": "dd79f27581bb90c94e7d5db16b095411e7b0a388566b31186b111ce0638020a9",
         "discovery_hash": "0d95ab73a4212555ce31c045f30da5184f5090fe8ecf512ce459f90f3b16d69d"
       }
     },
@@ -11569,18 +11609,18 @@
       "lifecycle": "old",
       "is_featured": false,
       "img": "https://www.notebookcheck.net/fileadmin/_processed_/1/a/csm_Retail-box-graphics-card-and-Doctor-Doom-figure_de0b245f64.jpg",
-      "product_stage": "existing",
-      "event_type": "deal",
-      "evidence_source": "rss_summary",
+      "product_stage": "unknown",
+      "event_type": "other",
+      "evidence_source": "article_html",
       "evidence": [
-        "MSI's Doctor Doom RTX 5070 is now on sale at Newegg for $939.99."
+        "MSI's Doctor Doom RTX 5070 hits US retailers at $939.99, with no extra performance in tow"
       ],
-      "reason_zh": "主要报道已有产品的促销或降价。",
+      "reason_zh": "存在否定表达或相互冲突的阶段线索，保留原分类并等待复核。",
       "provisional": true,
-      "fetch_status": "not_requested",
+      "fetch_status": "ok",
       "analysis_meta": {
         "rule_version": "v2-phase1-1",
-        "input_hash": "c23796dae978480274298782262fc40ce06194c4c59d95c779bf56286bd04fd4",
+        "input_hash": "5df68ece29a1708bb3eb27494af2d5fa0dda2e4fcbe3a966be9ec30731ed3a24",
         "discovery_hash": "65a28ed37189c7c3ff07b65351c6aa1c8a71671771db0cc09e994e89a2832c26"
       }
     },
@@ -11601,16 +11641,16 @@
       "img": "https://www.notebookcheck.net/fileadmin/_processed_/a/e/csm_PlayStationStoreGTA6-2_cd3a9fe65a.jpg",
       "product_stage": "existing",
       "event_type": "update",
-      "evidence_source": "rss_summary",
+      "evidence_source": "article_html",
       "evidence": [
-        "An offline PS5 gamer with the digital GTA 6 release date build suffered a scare."
+        "GTA 6 PS5 gamer risked losing PlayStation Store digital license after avoiding updates"
       ],
       "reason_zh": "报道已上市设备的软件或固件更新。",
-      "provisional": true,
-      "fetch_status": "not_requested",
+      "provisional": false,
+      "fetch_status": "ok",
       "analysis_meta": {
         "rule_version": "v2-phase1-1",
-        "input_hash": "226551e03049efaed76b3db83d499095ca237ec4b188888f916cf89ae77674dd",
+        "input_hash": "409ac6191e714773cb50d6bf0c2b4b9cc6000227d9a324ed72a09ed8894bb325",
         "discovery_hash": "6062ec3d00ea0c1bd4e1b788154d5c2ce908b8285905437ec080ac6f92cf98b7"
       }
     },
@@ -11630,17 +11670,18 @@
       "is_featured": false,
       "img": "https://www.notebookcheck.net/fileadmin/_processed_/e/1/csm_Palworld-Pulled-from-Epic_ea44165b46.jpg",
       "product_stage": "unknown",
-      "event_type": "other",
-      "evidence_source": "rss_summary",
+      "event_type": "deal",
+      "evidence_source": "article_html",
       "evidence": [
-        "Palworld can no longer be bought on the Epic Games Store, days after its debut, and a promised Fortnite crossover went with it."
+        "Palworld has been pulled from sale on the Epic Games Store less than three days after its December 15 debut there, and the Fortnite Depresso crossover that came with it is off.",
+        "Epic has not said whether Depresso will make its way to Fortnite later, whether the cosmetics will still be sold in the Item Shop, or whether the purchase bonus will return when Pa"
       ],
-      "reason_zh": "缺少一致的产品阶段线索，保留原分类并标记待复核。",
+      "reason_zh": "存在否定表达或相互冲突的阶段线索，保留原分类并等待复核。",
       "provisional": true,
-      "fetch_status": "not_requested",
+      "fetch_status": "ok",
       "analysis_meta": {
         "rule_version": "v2-phase1-1",
-        "input_hash": "f1097f094630e7e5a34079f2bafd1f42178172d3def497055419c4560da119b9",
+        "input_hash": "9b9a659141082809f8891a2cf18d130e78b88eb340b7c8e2ea4a4cc310d26924",
         "discovery_hash": "7232fca99e091198bf2f15fbce461dd451823131b5144e75110b4887a0b6299a"
       }
     },
@@ -11661,16 +11702,16 @@
       "img": "https://www.notebookcheck.net/fileadmin/_processed_/c/8/csm_CLUTCH-Review_cd9a26a909.jpg",
       "product_stage": "unknown",
       "event_type": "other",
-      "evidence_source": "rss_summary",
+      "evidence_source": "article_html",
       "evidence": [
-        "Chasing lap records on the racetrack by day, stealing luxury cars and outrunning the police by night: With CLUTCH, former Forza developers aim to breathe new life into the open-wor"
+        "Forza meets GTA: Former Forza developers bring a fresh twist to racing games"
       ],
       "reason_zh": "缺少一致的产品阶段线索，保留原分类并标记待复核。",
       "provisional": true,
-      "fetch_status": "not_requested",
+      "fetch_status": "ok",
       "analysis_meta": {
         "rule_version": "v2-phase1-1",
-        "input_hash": "847c08f38f7431e7fc035987f3941bac99991167a986f53f8cf55b2acfeca4e1",
+        "input_hash": "b826457cb5a0df6fc5e99584460f5724b8a0acd673eed615b112d977c3fc45e2",
         "discovery_hash": "09ddf24248008cdfc8249001cc850250e8a159f13a81ec737c991992584a67d2"
       }
     },
@@ -11690,17 +11731,17 @@
       "is_featured": false,
       "img": "https://www.notebookcheck.net/fileadmin/_processed_/f/7/csm_Browller-Steam-Deck-Plugin_6c7e0e9d43.jpg",
       "product_stage": "unknown",
-      "event_type": "other",
-      "evidence_source": "rss_summary",
+      "event_type": "review",
+      "evidence_source": "article_html",
       "evidence": [
-        "Looking something up on Google or following a YouTube guide without leaving a game isn't particularly convenient on the Steam Deck."
+        "The browser has also been tested on a TV using an Xbox controller, suggesting that it could eventually appeal to Steam Machine owners as well."
       ],
-      "reason_zh": "存在否定表达或相互冲突的阶段线索，保留原分类并等待复核。",
+      "reason_zh": "报道评测或上手，首次发布时间不足以确认时保留原分类。",
       "provisional": true,
-      "fetch_status": "not_requested",
+      "fetch_status": "ok",
       "analysis_meta": {
         "rule_version": "v2-phase1-1",
-        "input_hash": "7e360fd7c3a979c500c276084485e4e4d03a0a1183505fbfd77638cde9fca4e5",
+        "input_hash": "05cce7fcd2cb102744d4694d0cd0e8eb72d4b63cbbf46cdbb7f120ae531591d8",
         "discovery_hash": "1d23789d258e8d39b77fc9fa38020509c25ac3c20b5b3fc09c25e662d8bef60b"
       }
     },
@@ -11721,16 +11762,16 @@
       "img": "https://www.notebookcheck.net/fileadmin/_processed_/b/5/csm_GTA6ceaseanddesist_c9bff190e5.jpg",
       "product_stage": "unknown",
       "event_type": "other",
-      "evidence_source": "rss_summary",
+      "evidence_source": "article_html",
       "evidence": [
-        "Take-Two Interactive hasn’t given up trying to halt progress on unofficial GTA 6 PC builds."
+        "GTA 6 PC port devs receive cease-and-desist, as Take-Two escalates legal demands"
       ],
       "reason_zh": "缺少一致的产品阶段线索，保留原分类并标记待复核。",
       "provisional": true,
-      "fetch_status": "not_requested",
+      "fetch_status": "ok",
       "analysis_meta": {
         "rule_version": "v2-phase1-1",
-        "input_hash": "178d4895e372ebf2cf60a9faa891ef91167476e4f4b07755739c7d0332ecb1d8",
+        "input_hash": "daac783893f0e183a82fec7ec2f32ef495227063483b9d3c7c3b47d633a3407d",
         "discovery_hash": "360df1fd61912110963d11b906184490a82c193b9b348c26887a6cb6146e1fdb"
       }
     },
@@ -11751,16 +11792,16 @@
       "img": "https://www.notebookcheck.net/fileadmin/_processed_/0/0/csm_GodofWarLaufeyCollectorBox_d182370b6a.jpg",
       "product_stage": "unknown",
       "event_type": "teaser",
-      "evidence_source": "rss_summary",
+      "evidence_source": "article_html",
       "evidence": [
-        "Unlucky God of War Laufey pre-order customers are having to make other plans."
+        "Still, Alinea Analytics just revealed the PS5 game ranks first in pre-order revenue among all 2027 PlayStation titles."
       ],
       "reason_zh": "发布线索的硬件主体尚未确认，保留原分类。",
       "provisional": true,
-      "fetch_status": "not_requested",
+      "fetch_status": "ok",
       "analysis_meta": {
         "rule_version": "v2-phase1-1",
-        "input_hash": "144e8f9ea8ef092a38fa52c84ed55b9e8bd8f2043530ab24ccc8d4988f3cafe3",
+        "input_hash": "5024c6566976554bda9111c42ad9d31e69c4c79ffc3758f9115f8ac516b2e912",
         "discovery_hash": "09523a664a9d8d47bb6ce139859fff550726fd6573f522f87ec43954d7258c55"
       }
     },
@@ -11780,17 +11821,17 @@
       "is_featured": false,
       "img": "https://www.notebookcheck.net/fileadmin/_processed_/5/8/csm_Epic-Games-Store-countdown-to-fourth-giveaway_afb0c69f17.jpg",
       "product_stage": "unknown",
-      "event_type": "other",
-      "evidence_source": "rss_summary",
+      "event_type": "leak",
+      "evidence_source": "article_html",
       "evidence": [
-        "The Epic Games Store has started a countdown for its fourth mystery free game of the 2026 holiday season."
+        "However, reliable leaker MeguminShiro, who correctly leaked the previous two mystery games ahead of their official reveals, has shared an interesting detail about the upcoming titl"
       ],
-      "reason_zh": "缺少一致的产品阶段线索，保留原分类并标记待复核。",
+      "reason_zh": "发布线索的硬件主体尚未确认，保留原分类。",
       "provisional": true,
-      "fetch_status": "not_requested",
+      "fetch_status": "ok",
       "analysis_meta": {
         "rule_version": "v2-phase1-1",
-        "input_hash": "e9eb8378cdef065eefd3c9f8bc1f1a62d94c4f7de642fda78f92cfc4c0d3abfb",
+        "input_hash": "25a43b0d0c61df83a683f99671454f3088d6f156dd9099eb6015ba04852f7bb3",
         "discovery_hash": "ab1aa5179896642162bd38ca53472d0486668582a2a7ffd67d078b7926e3fe47"
       }
     },
@@ -11834,16 +11875,16 @@
       "img": "https://www.notebookcheck.net/fileadmin/_processed_/e/e/csm_chatgpt-live-video-teaser_d0ab45e984.jpg",
       "product_stage": "unknown",
       "event_type": "other",
-      "evidence_source": "rss_summary",
+      "evidence_source": "article_html",
       "evidence": [
-        "ChatGPT's voice mode can now use your camera and phone screen through GPT-Live-1.2, in the iOS and Android apps and only on paid plans."
+        "ChatGPT can now see through your camera: What happens to the video"
       ],
       "reason_zh": "缺少一致的产品阶段线索，保留原分类并标记待复核。",
       "provisional": true,
-      "fetch_status": "not_requested",
+      "fetch_status": "ok",
       "analysis_meta": {
         "rule_version": "v2-phase1-1",
-        "input_hash": "4e57cb8cc2cb655eff8a4b0eec2c766eb1a0cf985eacfdd6b5b935565f043024",
+        "input_hash": "a712c05d8308c0de64bbaa48b944dd62d2b5aad3ecefd15fafcc40208660c117",
         "discovery_hash": "09c1d3abf254de8c27b2ae4eea0fa81941f98cd7c2624a7a20d207e4236a5861"
       }
     },
@@ -11864,16 +11905,17 @@
       "img": "https://www.notebookcheck.net/fileadmin/_processed_/4/2/csm_gemini-helium-teaser_41fed36393.jpg",
       "product_stage": "unknown",
       "event_type": "other",
-      "evidence_source": "rss_summary",
+      "evidence_source": "article_html",
       "evidence": [
-        "Google has replaced Hydrogen in the Gemini app with Gemini Helium after five weeks."
+        "Gemini Helium started rolling out worldwide on December 18 and, according to the Gemini help center, takes the place of Gemini 4 Hydrogen, which launched in mid-November.",
+        "Helium is also the default model for the new Gemini agent, which launched on December 14."
       ],
       "reason_zh": "主要报道软件或 AI 服务，归为非硬件资讯。",
       "provisional": true,
-      "fetch_status": "not_requested",
+      "fetch_status": "ok",
       "analysis_meta": {
         "rule_version": "v2-phase1-1",
-        "input_hash": "221c2063527d70ad76d2fc7a9a03d959ef79ce3ef45b88842fb9339219892efd",
+        "input_hash": "a07d6a0e66c37f13d670ef928f39caeba661694d39e5b1efea8f90a69c5da32b",
         "discovery_hash": "1279ab6ffe6cc19b4ea144610f0767b39549ee5205d2eb328073738053ffd482"
       }
     },
@@ -11917,16 +11959,16 @@
       "img": "https://www.notebookcheck.net/fileadmin/_processed_/4/4/csm_Under-4-This-medieval-survival-city-builder-is-80-off-on-Steam_e91ea3d7ee.jpg",
       "product_stage": "existing",
       "event_type": "deal",
-      "evidence_source": "rss_summary",
+      "evidence_source": "article_html",
       "evidence": [
-        "Deal | In Patron, a city builder set in a medieval world, the goal is to turn a village into a prosperous city."
+        "The discounted price or deal mentioned in this item was available at the time of writing and may be subject to time restrictions and/or limited unit availability."
       ],
       "reason_zh": "主要报道已有产品的促销或降价。",
-      "provisional": true,
-      "fetch_status": "not_requested",
+      "provisional": false,
+      "fetch_status": "ok",
       "analysis_meta": {
         "rule_version": "v2-phase1-1",
-        "input_hash": "74a7a9adc06deeddef52b9d9616b389c616d5c55caa9b260e1e55932badb2674",
+        "input_hash": "bb07d48f7b1b4225c6760ea946faef6383039aaf8168dad18a3d64b00814c014",
         "discovery_hash": "cff351f3fc14c4e5e77c6256dfb18e3aac19e2522eb8221a0545d947f875b8a2"
       }
     },
@@ -11947,16 +11989,16 @@
       "img": "https://www.notebookcheck.net/fileadmin/_processed_/b/b/csm_Lenovo-Legion-Pro-5i-16-gaming-laptop-with-the-RTX-5070-12-GB-is-now-on-sale_18309e5331.jpg",
       "product_stage": "existing",
       "event_type": "deal",
-      "evidence_source": "rss_summary",
+      "evidence_source": "article_html",
       "evidence": [
-        "Deal | Best Buy has discounted the Lenovo Legion Pro 5i 16IAX10 gaming laptop by a respectable 21%."
+        "Another good thing is that Lenovo has refrained from shortchanging customers with just 16 GB of DDR5 RAM, as the Legion Pro 5i on sale packs 24 GB of DDR5 RAM."
       ],
       "reason_zh": "主要报道已有产品的促销或降价。",
-      "provisional": true,
-      "fetch_status": "not_requested",
+      "provisional": false,
+      "fetch_status": "ok",
       "analysis_meta": {
         "rule_version": "v2-phase1-1",
-        "input_hash": "dafc9706e34ac4ac346313fc911576dd32e183621d04d4b9fea6d8f8520c4c2b",
+        "input_hash": "776960a5d1738ac84b467278e4c25c77bd2b876bd9037669913038fb2bf8ab2c",
         "discovery_hash": "7e6ca00d976068539a4278546cd1f3b1b62498e21d457fe5cd05b40b95188fcf"
       }
     },
@@ -11977,16 +12019,16 @@
       "img": "https://www.notebookcheck.net/fileadmin/_processed_/a/5/csm_Vampire-Party-Steam-Deal_5841520f60.jpg",
       "product_stage": "existing",
       "event_type": "deal",
-      "evidence_source": "rss_summary",
+      "evidence_source": "article_html",
       "evidence": [
-        "Deal | Throwing rocks at friends?"
+        "The discounted price or deal mentioned in this item was available at the time of writing and may be subject to time restrictions and/or limited unit availability."
       ],
       "reason_zh": "主要报道已有产品的促销或降价。",
-      "provisional": true,
-      "fetch_status": "not_requested",
+      "provisional": false,
+      "fetch_status": "ok",
       "analysis_meta": {
         "rule_version": "v2-phase1-1",
-        "input_hash": "04cb52bdccf0e060e777bb7c87f1c4ba81c7b5a2789aa21654a42a9593a58a5d",
+        "input_hash": "a4803be593c0552ea648638afd75997f1b7164f93f16bb4e36d74f60834845f7",
         "discovery_hash": "af6671ee4c2df5213b48a78b0cc6c3f6add45d93afd043aa0ef4be97a4db7922"
       }
     },
@@ -12007,16 +12049,17 @@
       "img": "https://www.notebookcheck.net/fileadmin/_processed_/f/e/csm_Top-rated-Sony-WH-CH720N-ANC-headphones-with-music-enhancing-feature-drop-to-lowest-price-ever_38300160bf.jpg",
       "product_stage": "existing",
       "event_type": "deal",
-      "evidence_source": "rss_summary",
+      "evidence_source": "article_html",
       "evidence": [
-        "Deal | The Sony WH-CH720N headphones have dropped to their lowest price ever on Amazon following a huge 57% discount, making them one of the best budget ANC deals available."
+        "Amazon has given the Sony WH-CH720N headphones their biggest discount ever.",
+        "The Sony WH-CH720N headphones are now $78.00, a huge 57% discount off their $179.99 MSRP, with the Pink, White, and Black models at this sale price."
       ],
       "reason_zh": "主要报道已有产品的促销或降价。",
-      "provisional": true,
-      "fetch_status": "not_requested",
+      "provisional": false,
+      "fetch_status": "ok",
       "analysis_meta": {
         "rule_version": "v2-phase1-1",
-        "input_hash": "90dc08928430a8843ae98dba2edb5349b6ff73fac5ff38a53dbd7ca8c3a9b54e",
+        "input_hash": "58c7cad8affa5d8b35c90192e153c8fef36b430c97071bb86338c6c5ebaa518e",
         "discovery_hash": "43c5deb2288f2159c03bc5cee8ab703f0ee58da760c9f893abd100d583ed23cc"
       }
     },
@@ -12037,16 +12080,16 @@
       "img": "https://www.notebookcheck.net/fileadmin/_processed_/9/b/csm_teaser72_199ce48d7b.png",
       "product_stage": "existing",
       "event_type": "deal",
-      "evidence_source": "rss_summary",
+      "evidence_source": "article_html",
       "evidence": [
-        "Deal | Steam has cut the price of Circle Empires by 80%, but GOG is giving it away for free until December 21."
+        "The discounted price or deal mentioned in this item was available at the time of writing and may be subject to time restrictions and/or limited unit availability."
       ],
       "reason_zh": "主要报道已有产品的促销或降价。",
-      "provisional": true,
-      "fetch_status": "not_requested",
+      "provisional": false,
+      "fetch_status": "ok",
       "analysis_meta": {
         "rule_version": "v2-phase1-1",
-        "input_hash": "4463c7395347ad9f2bc64d050e163d93535b1f2bdd038f627ddea71da2098b4b",
+        "input_hash": "78fa4bd3676804591bc1dfa28d27877e916516a2d32c107138dba8f241baf281",
         "discovery_hash": "2ac068f7d4b3f6e263f5b481b62ac1ce781c996892b9e3158de8a2a59209e22d"
       }
     },
@@ -12067,16 +12110,16 @@
       "img": "https://www.notebookcheck.net/fileadmin/_processed_/6/2/csm_IKEA-Dubbelkisel-driver-for-wireless-control-launch_f029a4ec17.jpg",
       "product_stage": "unknown",
       "event_type": "other",
-      "evidence_source": "rss_summary",
+      "evidence_source": "article_html",
       "evidence": [
-        "IKEA is now selling its Dubbelkisel Driver for wireless control in the US."
+        "IKEA brings new Matter smart lighting driver to the US"
       ],
       "reason_zh": "缺少一致的产品阶段线索，保留原分类并标记待复核。",
       "provisional": true,
-      "fetch_status": "not_requested",
+      "fetch_status": "ok",
       "analysis_meta": {
         "rule_version": "v2-phase1-1",
-        "input_hash": "9985b2ba8ca45e48c22b712b53f2e5d0f3b195670fa0a9c150ff0631deb64246",
+        "input_hash": "9981b4b8029953e220d917a8cc5c57fadc32a8ab53654068a38e0f62ff46c882",
         "discovery_hash": "ce2263e85e06686144a9869fe0d8809e77c0445641d1f25b563644e8b9f809cf"
       }
     },
@@ -12096,17 +12139,17 @@
       "is_featured": false,
       "img": "https://www.notebookcheck.net/fileadmin/_processed_/3/3/csm_Warcraft-Serie_4f03738060.jpg",
       "product_stage": "unknown",
-      "event_type": "other",
-      "evidence_source": "rss_summary",
+      "event_type": "launch",
+      "evidence_source": "article_html",
       "evidence": [
-        "It's official: Microsoft has commissioned a series set in the Warcraft universe, bringing none other than the creators of the acclaimed Fallout series on board."
+        "As part of this expansion, Microsoft announced not only the first feature-length Halo movie but also a series based on Blizzard's Warcraft franchise."
       ],
-      "reason_zh": "缺少一致的产品阶段线索，保留原分类并标记待复核。",
+      "reason_zh": "发布线索的硬件主体尚未确认，保留原分类。",
       "provisional": true,
-      "fetch_status": "not_requested",
+      "fetch_status": "ok",
       "analysis_meta": {
         "rule_version": "v2-phase1-1",
-        "input_hash": "c1bc1e308ec9eba4ba24447444efd6390921aaf200a6a48ee3909ae11b170ac7",
+        "input_hash": "41391102a2eda3317a529f7e1c6de386e3a890fd9a6872ba23c8f0db03fb99f3",
         "discovery_hash": "45fcf9ccf3205de8a8bde969b5ed3efb586f0b332b0e068b95bc7917506e71c0"
       }
     },
@@ -12127,16 +12170,16 @@
       "img": "https://www.notebookcheck.net/fileadmin/_processed_/9/1/csm_ace-combat-8-wings-of-theve-free-demo_ecce70740d.jpg",
       "product_stage": "unknown",
       "event_type": "other",
-      "evidence_source": "rss_summary",
+      "evidence_source": "article_html",
       "evidence": [
-        "Bandai Namco has released a free demo of Ace Combat 8: Wings of Theve for PC, PS5 and Xbox Series X|S."
+        "Million-selling Ace Combat 8 lets players try its first four missions for free"
       ],
       "reason_zh": "缺少一致的产品阶段线索，保留原分类并标记待复核。",
       "provisional": true,
-      "fetch_status": "not_requested",
+      "fetch_status": "ok",
       "analysis_meta": {
         "rule_version": "v2-phase1-1",
-        "input_hash": "86be85092c08f759e4f9304acb78646d162b457280aac88ef2201a51cf6b79d2",
+        "input_hash": "5e1d76693998637c2061448a6124577d32fc7c77852bd7983250787bea2a944a",
         "discovery_hash": "b2dfcdf7f0099db7b98ae8c8bd88b45561690985c2676639a79f479b056f2772"
       }
     },
@@ -12157,16 +12200,16 @@
       "img": "https://www.notebookcheck.net/fileadmin/_processed_/a/7/csm_Fraimic-Mini-10-inch-color-E-Ink-photo-frame-unveiled-with-one-handy-feature_55e2221c74.jpg",
       "product_stage": "unknown",
       "event_type": "launch",
-      "evidence_source": "rss_summary",
+      "evidence_source": "article_html",
       "evidence": [
-        "The 10.1-inch Fraimic Mini picture frame uses a color E Ink display to showcase family photos with low power draw, enabling years-long runtimes."
+        "Fraimic has unveiled the smallest version of its digital photo frames—the 10.1-inch Fraimic Mini."
       ],
       "reason_zh": "发布线索的硬件主体尚未确认，保留原分类。",
       "provisional": true,
-      "fetch_status": "not_requested",
+      "fetch_status": "ok",
       "analysis_meta": {
         "rule_version": "v2-phase1-1",
-        "input_hash": "e3801d957ef2014b69ef2cf88e0860f7eef5f6870219b4280f2a1927503e5e35",
+        "input_hash": "041245f9f21be52ee554b8edacd997e97d740ad4368f02c703e62b040c6e8929",
         "discovery_hash": "7449bba1514cf59bad7555cd879a60728bf000e055f1707e7e51569eeef12243"
       }
     },
@@ -12187,16 +12230,16 @@
       "img": "https://www.notebookcheck.net/fileadmin/_processed_/6/5/csm_GrayZoneWarfare-Operation-Jingle-Shells-Promo-art-Source-Steam.jpg_2ffab8156d.jpg",
       "product_stage": "unknown",
       "event_type": "other",
-      "evidence_source": "rss_summary",
+      "evidence_source": "article_html",
       "evidence": [
-        "All three factions, one Christmas tree, a shared reward pool, and a sale."
+        "Gray Zone Warfare finally gets a Christmas event, and even the mortar shells are festive"
       ],
       "reason_zh": "缺少一致的产品阶段线索，保留原分类并标记待复核。",
       "provisional": true,
-      "fetch_status": "not_requested",
+      "fetch_status": "ok",
       "analysis_meta": {
         "rule_version": "v2-phase1-1",
-        "input_hash": "7d08c50d67974e909d6dffda17bc400649996408c4150dfe3f032451c35bdf1d",
+        "input_hash": "503644dfb04aa5ada4ddae69274ed7ef6aa83c3076fd3aaa4a3ee935a7758368",
         "discovery_hash": "b432f813bbb7128287749d0e2a2dae8d37274281bfd083961bc3ac2bde28a837"
       }
     },
@@ -12217,16 +12260,16 @@
       "img": "https://www.notebookcheck.net/fileadmin/_processed_/f/4/csm_8BitDo-controller-with-a-changeable-layout_b082b0b1b0.jpg",
       "product_stage": "unknown",
       "event_type": "teaser",
-      "evidence_source": "rss_summary",
+      "evidence_source": "article_html",
       "evidence": [
-        "The teaser video for the controller shows it has a changeable ABXY layout, asymmetrical thumbsticks, and a charging dock."
+        "According to the teaser video, the unnamed controller appears to be available in two variants — one with an Xbox layout and black ABXY buttons with colored fonts, while the other h"
       ],
       "reason_zh": "发布线索的硬件主体尚未确认，保留原分类。",
       "provisional": true,
-      "fetch_status": "not_requested",
+      "fetch_status": "ok",
       "analysis_meta": {
         "rule_version": "v2-phase1-1",
-        "input_hash": "a90b72e6912536d815fa7cbb8b787655430a2122428f7e9406f6955eb7313daf",
+        "input_hash": "5e08b84fdd52a5aface9b4e16fa6e522d86669296585165d9052d54925fb485a",
         "discovery_hash": "51af28da044a8429735d5e09d0812ad5a53d9af10c5ee867ca2b8b6f16a5d464"
       }
     },
@@ -12247,16 +12290,16 @@
       "img": "https://www.notebookcheck.net/fileadmin/_processed_/webp/Notebooks/News/_nc5/oukitel-ot6-air-android-tablet-png-q82-w672-h.webp",
       "product_stage": "just_released",
       "event_type": "launch",
-      "evidence_source": "rss_summary",
+      "evidence_source": "article_html",
       "evidence": [
-        "Oukitel has introduced the OT6 Air, an entry-level tablet powered by a five-core Allwinner A333 processor."
+        "Budget Android 17 tablet launches with 10.1-inch display, Wi-Fi 6 and expandable storage"
       ],
       "reason_zh": "主要报道新型号的发布或首次开售事件。",
       "provisional": true,
-      "fetch_status": "not_requested",
+      "fetch_status": "ok",
       "analysis_meta": {
         "rule_version": "v2-phase1-1",
-        "input_hash": "f79be00d9ae71b624c7bc2e97e4286ba98cbd3cafb83e3e3a8919acc17a3e466",
+        "input_hash": "08838ea2d27d759ba4343adbe9e6804df659ce4c0539361b7ae2d2ab977167f4",
         "discovery_hash": "3bc1e28db573d1c298f3308b8e77c30a76952bf8d731b5846bd780bf148f4bc4"
       }
     },
@@ -12276,17 +12319,17 @@
       "is_featured": false,
       "img": "https://www.notebookcheck.net/fileadmin/_processed_/webp/Notebooks/News/_nc5/GMK-M3-Pro-S-spotted-in-the-global-makret-q82-w672-h.webp",
       "product_stage": "unknown",
-      "event_type": "leak",
-      "evidence_source": "rss_summary",
+      "event_type": "launch",
+      "evidence_source": "article_html",
       "evidence": [
-        "Soon after the Chinese launch, the GMKtec M3 Pro S mini PC has now been spotted on Amazon US and DE."
+        "The GMKtec M3 Pro S has recently launched in China, and it seems that the mini PC has been available in other markets for a while now."
       ],
       "reason_zh": "发布线索的硬件主体尚未确认，保留原分类。",
       "provisional": true,
-      "fetch_status": "not_requested",
+      "fetch_status": "ok",
       "analysis_meta": {
         "rule_version": "v2-phase1-1",
-        "input_hash": "5f1cc96a7230bbf4e1d8245f00e5e86f09d8dcb5bf09ae9694ebddc42b7a5178",
+        "input_hash": "d6cb59b70198a80b5f44f7358643772daa0368ce5f10d6ed1632f2887a3b359e",
         "discovery_hash": "57946b32592274c582c3d12a522475d35546db7c770d29e5791797571960876f"
       }
     },
@@ -12307,16 +12350,16 @@
       "img": "https://www.notebookcheck.net/fileadmin/_processed_/webp/Notebooks/News/_nc5/xiaomi-redmi-pad-3-tablet-png-q82-w672-h.webp",
       "product_stage": "just_released",
       "event_type": "launch",
-      "evidence_source": "rss_summary",
+      "evidence_source": "article_html",
       "evidence": [
-        "Xiaomi has released the Redmi Pad 3 with a MediaTek Helio G100-Ultra+ processor and up to 256 GB of storage."
+        "Entry-level Android tablet launches with 11-inch 2.5K display and 10,000 mAh battery"
       ],
       "reason_zh": "主要报道新型号的发布或首次开售事件。",
       "provisional": true,
-      "fetch_status": "not_requested",
+      "fetch_status": "ok",
       "analysis_meta": {
         "rule_version": "v2-phase1-1",
-        "input_hash": "37d098305b7ad4116c78767701baa300e0e285802376f318923d2b1baf0cf432",
+        "input_hash": "13e4fd162786e16c3d33ed235b2bc68a082cb122568818481f24eddeeddc4ff2",
         "discovery_hash": "f9f83eed558d040de650b2744ef60dcfe356c11ba36f934539f2c3dfd31b6b5d"
       }
     },
@@ -12751,16 +12794,16 @@
       "img": "https://www.notebookcheck.net/fileadmin/_processed_/f/6/csm_iqoo-wide-phone-leak_5b106cb037.jpg",
       "product_stage": "unknown",
       "event_type": "leak",
-      "evidence_source": "rss_summary",
+      "evidence_source": "article_html",
       "evidence": [
-        "According to the leak, it could come with a much larger display than the Huawei Pura X View."
+        "The iQOO offering is going to be much bigger, at least if the rumors are accurate."
       ],
       "reason_zh": "发布线索的硬件主体尚未确认，保留原分类。",
       "provisional": true,
-      "fetch_status": "not_requested",
+      "fetch_status": "ok",
       "analysis_meta": {
         "rule_version": "v2-phase1-1",
-        "input_hash": "17c03f61029a467d9084057ed387c57d51e8981dcdd8310132c08c1ffa77aaec",
+        "input_hash": "623f9cf25690e3777e41a2e2dfb3c9787aac94c80c3979eeec1b57074e597389",
         "discovery_hash": "25b473dfeff95c8e67bc86ef3c31cd0141cab8a7da5117480eedf0804d9bfcd6"
       }
     },
@@ -12781,16 +12824,16 @@
       "img": "https://www.notebookcheck.net/fileadmin/_processed_/f/c/csm_Screenshot-2026-12-18-at-11.03.36PM_9043fb45e6.png",
       "product_stage": "unknown",
       "event_type": "other",
-      "evidence_source": "rss_summary",
+      "evidence_source": "article_html",
       "evidence": [
-        "A recent report has revealed marketing and promotional images for the upcoming Moto G Power affordable smartphone."
+        "Affordable smartphone arriving soon with 8-core SoC, 50 MP Sony camera, and fabric-coated rear panel"
       ],
       "reason_zh": "缺少一致的产品阶段线索，保留原分类并标记待复核。",
       "provisional": true,
-      "fetch_status": "not_requested",
+      "fetch_status": "ok",
       "analysis_meta": {
         "rule_version": "v2-phase1-1",
-        "input_hash": "5c4390f28c45221d33b06ae0a4448009df7167e6392204b3c7d8d3a88369ff59",
+        "input_hash": "c2ce91ba3b621f30003fe0cf319172b91c275607412fd4a64f9442727c9f8c3d",
         "discovery_hash": "cbb219b19a14eeb47af9917dd3d777c041cc90c0d7a0896fc4d5d961eb8d0039"
       }
     },
@@ -12811,16 +12854,16 @@
       "img": "https://www.notebookcheck.net/fileadmin/_processed_/d/0/csm_galaxy-s27-fe-trade_11f262bdad.jpg",
       "product_stage": "unknown",
       "event_type": "other",
-      "evidence_source": "rss_summary",
+      "evidence_source": "article_html",
       "evidence": [
-        "Samsung’s fifth phone in the Galaxy S27 lineup, the Galaxy S27 FE, has apparently popped up about a year in advance."
+        "Samsung Galaxy S27 FE makes its first appearance"
       ],
-      "reason_zh": "缺少一致的产品阶段线索，保留原分类并标记待复核。",
+      "reason_zh": "存在否定表达或相互冲突的阶段线索，保留原分类并等待复核。",
       "provisional": true,
-      "fetch_status": "not_requested",
+      "fetch_status": "ok",
       "analysis_meta": {
         "rule_version": "v2-phase1-1",
-        "input_hash": "64b7c329e18c61732b469007314f36b220532adce4a6206317a01123a3e76718",
+        "input_hash": "41d5f537490ba80fcbbb308cf324aa29df07dcd5d16a8729a029c963c7c0fb3d",
         "discovery_hash": "2d70b94bd61bab0ee884ec0c2087c5f8b7f6327128eaa783740e1f7f59da52a3"
       }
     },
@@ -12841,16 +12884,16 @@
       "img": "https://www.notebookcheck.net/fileadmin/_processed_/a/1/csm_iphone-18-redesign_9e9928aff8.jpg",
       "product_stage": "unknown",
       "event_type": "other",
-      "evidence_source": "rss_summary",
+      "evidence_source": "article_html",
       "evidence": [
-        "Samsung switched to a camera island design with the Galaxy S26, matching the iPhone 16, but it looks like Apple will now make its iPhone 18 take the Galaxy S23 approach and get rid"
+        "iPhone 18 camera redesign suggests a Samsung Galaxy S23 approach"
       ],
       "reason_zh": "缺少一致的产品阶段线索，保留原分类并标记待复核。",
       "provisional": true,
-      "fetch_status": "not_requested",
+      "fetch_status": "ok",
       "analysis_meta": {
         "rule_version": "v2-phase1-1",
-        "input_hash": "b068bb6a2cab8f4d20ba5ea22952d26464ff15498a3c2f725d1f7c9f02ca5527",
+        "input_hash": "d0864b3f3c9b20d8763f9c4d9fdc1a0c55cce88835ce1e71bda0f8e496a27d86",
         "discovery_hash": "6d46ae022cd0b9eb62064f688ae9be667c5ca96fcb5f6a8c1d94aff92d8ec7d7"
       }
     },
@@ -12871,16 +12914,16 @@
       "img": "https://www.notebookcheck.net/fileadmin/_processed_/c/8/csm_Samsung-Galaxy-A37-5G-lavender_860b53c715.png",
       "product_stage": "unknown",
       "event_type": "other",
-      "evidence_source": "rss_summary",
+      "evidence_source": "article_html",
       "evidence": [
-        "Case listings offer what could be the first look at the Galaxy A38 5G, and if they are accurate, Samsung is saving its changes for the inside."
+        "An accessory maker may have just shown us Samsung’s next mid-range Galaxy"
       ],
-      "reason_zh": "缺少一致的产品阶段线索，保留原分类并标记待复核。",
+      "reason_zh": "存在否定表达或相互冲突的阶段线索，保留原分类并等待复核。",
       "provisional": true,
-      "fetch_status": "not_requested",
+      "fetch_status": "ok",
       "analysis_meta": {
         "rule_version": "v2-phase1-1",
-        "input_hash": "dcd480f9701129da3e294bdb7cce523a1a58a0916b62cab6f7befc161339c579",
+        "input_hash": "b9fcaa158a0049ad25809d9a284356dfde759db8f462f19aeab77ccb8012dcf2",
         "discovery_hash": "4bd800731632296a1a9ded9ddfb3545b38bd43bf4898e59954ff401a9c274171"
       }
     },
@@ -12901,16 +12944,16 @@
       "img": "https://www.notebookcheck.net/fileadmin/_processed_/5/d/csm_Samsung-Galaxy-S27-Ultra-Etwas-schnelleres-Fast-Charging-und-potentiell-weniger-Kamera-Artefakte_b2aa4d841b.jpg",
       "product_stage": "unknown",
       "event_type": "leak",
-      "evidence_source": "rss_summary",
+      "evidence_source": "article_html",
       "evidence": [
-        "Ice Universe claims that all Galaxy S27 models, including the Ultra, will stick with older RAM and storage standards."
+        "A leaked die shot of the Exynos 2700 suggests that it supports LPDDR6, and the Snapdragon-powered Ultra isn’t expected to face a compatibility issue with LPDDR6 either."
       ],
       "reason_zh": "存在否定表达或相互冲突的阶段线索，保留原分类并等待复核。",
       "provisional": true,
-      "fetch_status": "not_requested",
+      "fetch_status": "ok",
       "analysis_meta": {
         "rule_version": "v2-phase1-1",
-        "input_hash": "dc0539da7c2f8205a23cdfe5108117cb72fc8ccbb3b57ad71db6f605418a49ea",
+        "input_hash": "88f52d723b5a2382d6b0eccc37359705b367e03e92caeab5aeb5c793fb545886",
         "discovery_hash": "0706cffea0f7ed08063ecb0f17a5b48b1abd2aa58a7a91ba16b95eef9ded6951"
       }
     },
@@ -12931,16 +12974,16 @@
       "img": "https://www.notebookcheck.net/fileadmin/_processed_/5/4/csm_note18-pro-max-battery-header-4x3-1200x900_4e82a25a7d.jpg",
       "product_stage": "upcoming",
       "event_type": "teaser",
-      "evidence_source": "rss_summary",
+      "evidence_source": "article_html",
       "evidence": [
-        "Redmi confirmed the Note 18 Pro Max’s 10,080 mAh battery today, and a Geekbench result hints at which chip will power the phone."
+        "This upcoming budget phone pairs Xiaomi’s biggest battery yet with a new MediaTek chip"
       ],
       "reason_zh": "正文或标题包含预告、预售或未来发布表达。",
       "provisional": true,
-      "fetch_status": "not_requested",
+      "fetch_status": "ok",
       "analysis_meta": {
         "rule_version": "v2-phase1-1",
-        "input_hash": "0ffb3e0f0280673317b534705d68ebf7e0e1a23ff5e6a0923f5c2d0e3debe9b8",
+        "input_hash": "7efb0fd62354323e4fe087c409f3dfbbe3b741c727fecda0c7f25d8db5b8d5eb",
         "discovery_hash": "70df939fca1f0474b0e7f98e6dbdbcce473d17655c2a7e7ff1a7d1c2af5996f9"
       }
     },
@@ -12961,16 +13004,16 @@
       "img": "https://www.notebookcheck.net/fileadmin/_processed_/0/1/csm_Google-Pixel-11a_effa113860.png",
       "product_stage": "upcoming",
       "event_type": "leak",
-      "evidence_source": "rss_summary",
+      "evidence_source": "article_html",
       "evidence": [
-        "It lists a Tensor G6 chip, 8 GB of RAM, a 3,300-nit screen, autofocus selfies and a 36+ hour battery, mostly matching earlier leaks."
+        "That particular leak also pointed to the Tensor G6 and 8 GB of RAM."
       ],
       "reason_zh": "命中爆料、传闻或认证线索，主要报道待发布产品。",
-      "provisional": true,
-      "fetch_status": "not_requested",
+      "provisional": false,
+      "fetch_status": "ok",
       "analysis_meta": {
         "rule_version": "v2-phase1-1",
-        "input_hash": "0129b270ac659fc713bb96dfd695661a321ece17e909140b921ed31fcdcf2dec",
+        "input_hash": "878de8f9ed6e8f0cc89dc058e7e58c80a3306125eb697253f6416424e5e2b2bd",
         "discovery_hash": "dea5b9333f797d314c410e34f5f4e9b42ded7bb493cc1a780f990c3c58875909"
       }
     },
@@ -12989,18 +13032,19 @@
       "lifecycle": "new",
       "is_featured": false,
       "img": "https://www.notebookcheck.net/fileadmin/_processed_/5/c/csm_header-4x3-warm-gold-1200x900_22d102ebdc.jpg",
-      "product_stage": "unknown",
-      "event_type": "other",
-      "evidence_source": "rss_summary",
+      "product_stage": "upcoming",
+      "event_type": "leak",
+      "evidence_source": "article_html",
       "evidence": [
-        "Leaker Evan Blass says the Razr Flex 27 uses an unannounced “Advanced” version of the Snapdragon 8 Gen 5 that appears to be the chip previously rumored to be called the Snapdragon"
+        "In November, Android Headlines reported on a security certification document that identifies the processor in the XT2761, the Razr Flex 27’s model number, as “SM8845 Pro”.",
+        "A Geekbench listing for the Razr Flex 27 shows its six performance cores running at 3.40 GHz, 80 MHz above the 3.32 GHz Qualcomm specifies for the Snapdragon 8 Gen 5."
       ],
-      "reason_zh": "缺少一致的产品阶段线索，保留原分类并标记待复核。",
-      "provisional": true,
-      "fetch_status": "not_requested",
+      "reason_zh": "命中爆料、传闻或认证线索，主要报道待发布产品。",
+      "provisional": false,
+      "fetch_status": "ok",
       "analysis_meta": {
         "rule_version": "v2-phase1-1",
-        "input_hash": "2ac12190d976f000cda376012deb4a3c60fa1403754b60f09d9b54c7cafa0eaf",
+        "input_hash": "c5eda987f3e64c9bea59dba72f09f89484bcb0be115f91ff3ee9affa4a12c496",
         "discovery_hash": "90752ca8c1804d073a4f8b869ee6a0f655a2f212929b5809a2d992d0774ddf21"
       }
     },
@@ -13021,16 +13065,17 @@
       "img": "https://www.notebookcheck.net/fileadmin/_processed_/a/5/csm_Rainbow_Six_Mobile_1920x1080_3bba664621.jpg",
       "product_stage": "unknown",
       "event_type": "launch",
-      "evidence_source": "rss_summary",
+      "evidence_source": "article_html",
       "evidence": [
-        "Rainbow Six Mobile spent three years in soft launch and less than a year worldwide."
+        "Ubisoft announced in October that it had made \"the difficult decision to sunset Rainbow Six Mobile,\" with the game remaining playable until January 15, 2027.",
+        "That's less than a year after its global launch on February 23, 2026."
       ],
       "reason_zh": "发布线索的硬件主体尚未确认，保留原分类。",
       "provisional": true,
-      "fetch_status": "not_requested",
+      "fetch_status": "ok",
       "analysis_meta": {
         "rule_version": "v2-phase1-1",
-        "input_hash": "3c957382f62805e4638ef870e77cc41931a7fa393d792181e2dd8dcc37388099",
+        "input_hash": "5f619004aaa6cba7545c52c6fdf24a69cbbb21c9d624be5b972637551fb4be94",
         "discovery_hash": "ddfe3fd24097435e611d744dbe940227e53e0aa22e1214eebfddf9338cc70fd2"
       }
     },
@@ -13051,16 +13096,16 @@
       "img": "https://www.notebookcheck.net/fileadmin/_processed_/d/4/csm_Screenshot-2026-12-18-at-10.03.59AM_9bb579065c.png",
       "product_stage": "existing",
       "event_type": "regional_launch",
-      "evidence_source": "rss_summary",
+      "evidence_source": "article_html",
       "evidence": [
-        "Vivo’s new camera-centric V80 FE midrange smartphone has officially launched in India, starting at ₹52,999 (~US$575)."
+        "Speaking of availability, the device is already available for pre-order, while open sales are scheduled to begin on December 23 via Vivo’s official website and Amazon."
       ],
       "reason_zh": "报道已有型号进入其他市场或扩大销售范围。",
-      "provisional": true,
-      "fetch_status": "not_requested",
+      "provisional": false,
+      "fetch_status": "ok",
       "analysis_meta": {
         "rule_version": "v2-phase1-1",
-        "input_hash": "aea5a0d8b0ed175d3fa3a9c9ca9edf8e426a614881b314e8119d3b8ff8be2dc4",
+        "input_hash": "750d29a1a8d5f53f32435eddfc1d321091bd3a8db133c912d61fe9b7a271e0e6",
         "discovery_hash": "ddf6874b4e9672f11757917a265c9249dd3017fd8ccc82accb077467373d1422"
       }
     },
@@ -13081,17 +13126,17 @@
       "img": "https://www.notebookcheck.net/fileadmin/_processed_/5/8/csm_Snapdragon-7-Gen-6-chip_1ff10023e4.png",
       "product_stage": "existing",
       "event_type": "update",
-      "evidence_source": "rss_summary",
+      "evidence_source": "article_html",
       "evidence": [
-        "Update | (Clarifications made) The latest Xiaomi 18 Pro Max update includes camera files for the SM7950, an unannounced Qualcomm chip we independently identified as the Snapdragon",
-        "Abhishek Yadav first reported the chip under the codename “coast.” The same firmware also lists the SM8A75, the next Qualcomm flagship chip we’ve been covering."
+        "Update: December 18, 2026, at 6:10 AM GMT",
+        "Qualcomm’s next mid-range chip has turned up somewhere unexpected: in the firmware for a Xiaomi flagship."
       ],
       "reason_zh": "报道已上市设备的软件或固件更新。",
-      "provisional": true,
-      "fetch_status": "not_requested",
+      "provisional": false,
+      "fetch_status": "ok",
       "analysis_meta": {
         "rule_version": "v2-phase1-1",
-        "input_hash": "32649aac839c3b12b8e082b165476e8d3f0c131598b6cd95aada7435a02b2a08",
+        "input_hash": "dc321a02fed2f502c209b5fb2c6d29511caabd3aee6a5425dc424474e7b820ac",
         "discovery_hash": "458756d984157bd54ad9f9a73bd4e024463707e840c49dc30470fe64753f9858"
       }
     },
@@ -13204,16 +13249,17 @@
       "img": "https://www.notebookcheck.net/fileadmin/_processed_/8/d/csm_system-software-826-fenix-9-release-kv_844474cc1e.jpg",
       "product_stage": "existing",
       "event_type": "update",
-      "evidence_source": "rss_summary",
+      "evidence_source": "article_html",
       "evidence": [
-        "Garmin has released a new stable update for many of its high-end smartwatches."
+        "However, one can skip Garmin's phased rollout by heading through the main menu to Settings, System and Software Update before tapping 'Check for Updates'.",
+        "Moreover, the new update changes Auto Lap prompts to announce lap numbers during workouts."
       ],
       "reason_zh": "报道已上市设备的软件或固件更新。",
-      "provisional": true,
-      "fetch_status": "not_requested",
+      "provisional": false,
+      "fetch_status": "ok",
       "analysis_meta": {
         "rule_version": "v2-phase1-1",
-        "input_hash": "0140c18ec2a84a0af79ce83afe8832692810314f5d367d6c7951aac09e7f6fbf",
+        "input_hash": "2c043a884255396d672a17f16e1cf9eb35dbe4174d36385754abef7d33fa803d",
         "discovery_hash": "755aefe903f577e6409d6331374e07875e62481f56a4367a897f440271115ae8"
       }
     },
@@ -13326,16 +13372,17 @@
       "img": "https://www.notebookcheck.net/fileadmin/_processed_/0/1/csm_Garmin-Forerunner-970-version-19.28-update-_1566e2397d.jpg",
       "product_stage": "existing",
       "event_type": "update",
-      "evidence_source": "rss_summary",
+      "evidence_source": "article_html",
       "evidence": [
-        "Garmin is rolling out a new update for some of its running smartwatches."
+        "The Garmin software version 19.28 update has been released to users of the Forerunner 70, Forerunner 170, Forerunner 570 and Forerunner 970 smartwatches.",
+        "Garmin’s software version 19.28 is a stable update, meaning that it is available for all users of the Forerunner 70, Forerunner 170, Forerunner 570 and Forerunner 970 (curr."
       ],
       "reason_zh": "报道已上市设备的软件或固件更新。",
-      "provisional": true,
-      "fetch_status": "not_requested",
+      "provisional": false,
+      "fetch_status": "ok",
       "analysis_meta": {
         "rule_version": "v2-phase1-1",
-        "input_hash": "9edb638d29bdc2c5ae97a21337bb4d7cfd129ea61234d41889c09b0108e3b9bb",
+        "input_hash": "f2ec0fb5d36eccf5e270d848176ed680aa859d3772802083b4de0704afe6cf49",
         "discovery_hash": "ed6806e88f17e7fb274a751227f629dfd53f07e5b29c95c81ae7bd0ab147e672"
       }
     },
@@ -13356,16 +13403,16 @@
       "img": "https://www.notebookcheck.net/fileadmin/_processed_/e/2/csm_Casio-x-Edifice-Hond-Type-R-Black-Edition-ECB-2300HTR-1A_feature_2_sp_9ecad25e77.jpg",
       "product_stage": "unknown",
       "event_type": "other",
-      "evidence_source": "rss_summary",
+      "evidence_source": "article_html",
       "evidence": [
-        "Casio’s Edifice x Honda Type R Black Edition has arrived in the US following its debut in Japan."
+        "Casio's new Honda Type R-inspired special edition racing watch lands in the US"
       ],
       "reason_zh": "缺少一致的产品阶段线索，保留原分类并标记待复核。",
       "provisional": true,
-      "fetch_status": "not_requested",
+      "fetch_status": "ok",
       "analysis_meta": {
         "rule_version": "v2-phase1-1",
-        "input_hash": "db1b49386aabbbe7d038a1602dba07adacaa783db45f4b6fc9e5a432e6ffe701",
+        "input_hash": "a14a0103c2499c243bdcb7e0978c3641881be4c0b9841f928660a42870b126f1",
         "discovery_hash": "9a7d74f32f0c8027be5450b40540a0869ff5a35676e0c4288ef3bb47e8cd5587"
       }
     },
@@ -13386,16 +13433,16 @@
       "img": "https://www.notebookcheck.net/fileadmin/_processed_/d/f/csm_Seiko-2_667e990dd9.png",
       "product_stage": "unknown",
       "event_type": "other",
-      "evidence_source": "rss_summary",
+      "evidence_source": "article_html",
       "evidence": [
-        "Seiko's HFH005P is a new 700-piece Sakura Blooming 2027 limited edition for Japan."
+        "Seiko debuts new slim, compact Japanese limited-edition watch with sapphire crystal"
       ],
       "reason_zh": "缺少一致的产品阶段线索，保留原分类并标记待复核。",
       "provisional": true,
-      "fetch_status": "not_requested",
+      "fetch_status": "ok",
       "analysis_meta": {
         "rule_version": "v2-phase1-1",
-        "input_hash": "70ab2a92418c084aae0b57aed2889872977dc4e229bdde6e5116f6cc8286c663",
+        "input_hash": "d4a899e7360cfb870e51e13bbf511f8ecb4d3b675d7834577ff0ba5a10aef195",
         "discovery_hash": "fb3493242d0edb2b2069b6827702b36077320a391995406a7bc00e8344a5da09"
       }
     },
@@ -13414,18 +13461,18 @@
       "lifecycle": "old",
       "is_featured": false,
       "img": "https://www.notebookcheck.net/fileadmin/_processed_/f/c/csm_Casio-G-Shock-GWR-B3000SC-1A-UK_1c4c90a8e8.jpg",
-      "product_stage": "unknown",
-      "event_type": "other",
-      "evidence_source": "rss_summary",
+      "product_stage": "existing",
+      "event_type": "regional_launch",
+      "evidence_source": "article_html",
       "evidence": [
-        "Casio’s G-Shock GWR-B3000SC-1A watch has been released in the UK."
+        "This latest addition to the brand’s Gravitymaster range is already available in other European countries, as well as the US."
       ],
-      "reason_zh": "缺少一致的产品阶段线索，保留原分类并标记待复核。",
-      "provisional": true,
-      "fetch_status": "not_requested",
+      "reason_zh": "报道已有型号进入其他市场或扩大销售范围。",
+      "provisional": false,
+      "fetch_status": "ok",
       "analysis_meta": {
         "rule_version": "v2-phase1-1",
-        "input_hash": "41dca8da80098bb0f7febed22261ed196a9ac2bd97f5be3bedaf3288472328a3",
+        "input_hash": "b933c25a1d233dc0c7a592a9f10b34368e800ece625216a38b7640641e696c7d",
         "discovery_hash": "bb7314e58f5aef5a87cbc374e5b095955d00153165a715dbf3533425c2dd93ed"
       }
     },
@@ -13446,16 +13493,16 @@
       "img": "https://www.notebookcheck.net/fileadmin/_processed_/c/0/csm_Polar-H12_b2cedb5f90.jpg",
       "product_stage": "unknown",
       "event_type": "leak",
-      "evidence_source": "rss_summary",
+      "evidence_source": "article_html",
       "evidence": [
-        "Almost ten years after the launch of the Polar H10, the heart rate chest strap is finally set to get a successor."
+        "Leak: Polar H10 gets successor with major upgrades after 10 years"
       ],
       "reason_zh": "发布线索的硬件主体尚未确认，保留原分类。",
       "provisional": true,
-      "fetch_status": "not_requested",
+      "fetch_status": "ok",
       "analysis_meta": {
         "rule_version": "v2-phase1-1",
-        "input_hash": "73590fce1e0c297059b655e183fb2d077f87daab24bc6f301c04e8011097b8d2",
+        "input_hash": "97834bd6b2d9781c2caa97c6cbcda2fe388473c7bb90e85ee5763ae1962c9f50",
         "discovery_hash": "05843ff684bd911370aaba2640ba0101f1c8395068c24f386ee48110d58737cb"
       }
     },
@@ -13476,16 +13523,16 @@
       "img": "https://www.notebookcheck.net/fileadmin/_processed_/3/3/csm_Timex-Deepwater-Meridian-200-GMT-TW2Y64000_-featured_4cd56493a7.jpg",
       "product_stage": "unknown",
       "event_type": "launch",
-      "evidence_source": "rss_summary",
+      "evidence_source": "article_html",
       "evidence": [
-        "Timex has brought three new Deepwater dive watches to India, including two automatic GMT variants and a particularly striking orange-dial titanium model."
+        "While the Deepwater Meridian 200 Automatic GMT originally launched in August in three colorways—black, blue, and green— only the black (ref."
       ],
       "reason_zh": "发布线索的硬件主体尚未确认，保留原分类。",
       "provisional": true,
-      "fetch_status": "not_requested",
+      "fetch_status": "ok",
       "analysis_meta": {
         "rule_version": "v2-phase1-1",
-        "input_hash": "6835503db17e36f90dcc7561bf94e4fd6c4a8be1bc339d54eb72773714072d02",
+        "input_hash": "9475f16efb0818783a7468fa41ed2c8acefc0c68616616c16347300de0a31e19",
         "discovery_hash": "6b3967aaec680a4fd768e73e039f5ccbf4df5b9c84fff5fc39e6032a7f9c0038"
       }
     },
@@ -13557,18 +13604,18 @@
       "lifecycle": "new",
       "is_featured": false,
       "img": "https://www.notebookcheck.net/fileadmin/_processed_/9/f/csm_honor-x10-note-compact-tablet_a3f4eb5885.png",
-      "product_stage": "upcoming",
-      "event_type": "teaser",
-      "evidence_source": "rss_summary",
+      "product_stage": "unknown",
+      "event_type": "other",
+      "evidence_source": "article_html",
       "evidence": [
-        "Honor has confirmed a 9,000 mAh battery for its upcoming Tablet X10 Note."
+        "Honor's pocket-sized 7.5-inch tablet revealed to feature 9,000 mAh battery"
       ],
-      "reason_zh": "正文或标题包含预告、预售或未来发布表达。",
+      "reason_zh": "缺少一致的产品阶段线索，保留原分类并标记待复核。",
       "provisional": true,
-      "fetch_status": "not_requested",
+      "fetch_status": "ok",
       "analysis_meta": {
         "rule_version": "v2-phase1-1",
-        "input_hash": "1775b52445a99e2b3467057e026a1db3d6f2a1118ee4135af2a750aa648beeb3",
+        "input_hash": "5014f7c423dfbe2b9d370245cb9174552ce6e86f3a9b245be9104603cf38e0d0",
         "discovery_hash": "06c1a668234daa5daa583fa0c058382872b3f3c12c3934c3b0f626e992ffa639"
       }
     },
@@ -13589,16 +13636,16 @@
       "img": "https://www.notebookcheck.net/fileadmin/_processed_/d/d/csm_aiwa-tab-wb10-2-windows-tablet_ec1525002c.png",
       "product_stage": "just_released",
       "event_type": "launch",
-      "evidence_source": "rss_summary",
+      "evidence_source": "article_html",
       "evidence": [
-        "Aiwa has introduced the Tab WB10-2, a Windows 11 Pro tablet with a 10.1-inch display."
+        "Japanese brand launches 10.1-inch Windows tablet with detachable backlit keyboard"
       ],
       "reason_zh": "主要报道新型号的发布或首次开售事件。",
       "provisional": true,
-      "fetch_status": "not_requested",
+      "fetch_status": "ok",
       "analysis_meta": {
         "rule_version": "v2-phase1-1",
-        "input_hash": "283f6d09559e3e5d9bbc634bc871de7157309a4bcb41075a41595eb33c6de58a",
+        "input_hash": "123a747fe77883f6d85860861b54e65759cde6d7d95c97add847340dfc2b4d7b",
         "discovery_hash": "a4f06a6a833a4fdc9662e4dfdd9f5e4b1d0dcb423bf91fb04181d4fd5922da22"
       }
     },
@@ -13618,17 +13665,17 @@
       "is_featured": false,
       "img": "https://www.notebookcheck.net/fileadmin/_processed_/f/c/csm_Xiaomi-Bluetooth-Speaker-Pro-Mocha-Red_e5e3409efe.jpg",
       "product_stage": "unknown",
-      "event_type": "launch",
-      "evidence_source": "rss_summary",
+      "event_type": "other",
+      "evidence_source": "article_html",
       "evidence": [
-        "The Xiaomi Bluetooth Speaker Pro has launched in a new colorway less than a month from its first anniversary."
+        "Xiaomi's Harman Kardon-tuned Bluetooth speaker gets a stunning red variant"
       ],
-      "reason_zh": "发布线索的硬件主体尚未确认，保留原分类。",
+      "reason_zh": "缺少一致的产品阶段线索，保留原分类并标记待复核。",
       "provisional": true,
-      "fetch_status": "not_requested",
+      "fetch_status": "ok",
       "analysis_meta": {
         "rule_version": "v2-phase1-1",
-        "input_hash": "0a5b43a189aaeda25f3d80c4aa54b883ab331b8c0094a329090787cf61ec47e7",
+        "input_hash": "8a1a7d7f6056f4b30cb9b80a4cb29a6d28e57ed921998239c5674cf0929b70bd",
         "discovery_hash": "be79226ee8af51a6a6e228af0509ea87113b5f9c1b28f6245e8d1b99eaaa59a3"
       }
     },
@@ -13648,12 +13695,19 @@
       "is_featured": false,
       "img": "https://www.notebookcheck.net/fileadmin/_processed_/2/7/csm_Hiby-FC-II-DAC_f7da652f3a.png",
       "product_stage": "unknown",
-      "event_type": "other",
-      "evidence_source": "legacy_rule",
-      "evidence": [],
-      "reason_zh": "历史缓存尚未补做本阶段分析，暂沿用原有分类。",
+      "event_type": "launch",
+      "evidence_source": "article_html",
+      "evidence": [
+        "FiiO rival launches USB DAC dongle with a 1.6-inch colour OLED and cool see-through back"
+      ],
+      "reason_zh": "发布线索的硬件主体尚未确认，保留原分类。",
       "provisional": true,
-      "fetch_status": "not_requested"
+      "fetch_status": "ok",
+      "analysis_meta": {
+        "rule_version": "v2-phase1-1",
+        "input_hash": "2aa3b046f5898aaa377fd0748146bbff5071fdfd881dbecfb18c2b2898ed1474",
+        "discovery_hash": ""
+      }
     },
     {
       "url": "https://www.androidheadlines.com/2026/12/qualcomm-snapdragon-coast-arth-artl-leak.html",
@@ -13695,16 +13749,16 @@
       "img": "https://www.notebookcheck.net/fileadmin/_processed_/1/3/csm_IMG_9556_64af5c4c52.jpg",
       "product_stage": "unknown",
       "event_type": "review",
-      "evidence_source": "rss_summary",
+      "evidence_source": "article_html",
       "evidence": [
-        "We’re currently testing two new Asus Vivobook models that use Snapdragon processors and aim to offer good build quality for everyday use at a starting price below €700."
+        "Currently in review: Asus Vivobook S14 and S16 for under €700"
       ],
       "reason_zh": "报道评测或上手，首次发布时间不足以确认时保留原分类。",
       "provisional": true,
-      "fetch_status": "not_requested",
+      "fetch_status": "ok",
       "analysis_meta": {
         "rule_version": "v2-phase1-1",
-        "input_hash": "ad81787b91b9b9e7afa6368ae00aaef9adf8fb5193c0630982e83a98104cb2c5",
+        "input_hash": "67161e3a6d0943bbeccbdeb7866547c683d09d79583cf61711b5ce0ff37e7848",
         "discovery_hash": "773828966ed400816a8b34f70cecae514e39646862c4541aba1fa859af3aac7e"
       }
     },
@@ -13725,16 +13779,16 @@
       "img": "https://www.notebookcheck.net/fileadmin/_processed_/b/3/csm_fsp-enerxcube-450m-550m-atx-power-supply-battery-backup_f0ef23a8f9.jpg",
       "product_stage": "unknown",
       "event_type": "launch",
-      "evidence_source": "rss_summary",
+      "evidence_source": "article_html",
       "evidence": [
-        "FSP has launched the EnerXCube 450-M and 550-M, two ATX power supplies with integrated 115.2 Wh batteries."
+        "FSP launches desktop PC power supplies with up to 25 minutes of battery backup"
       ],
       "reason_zh": "发布线索的硬件主体尚未确认，保留原分类。",
       "provisional": true,
-      "fetch_status": "not_requested",
+      "fetch_status": "ok",
       "analysis_meta": {
         "rule_version": "v2-phase1-1",
-        "input_hash": "fb428d9afea5afe646ee51196dbc76cadcb688494c89284175c0326a2762ceec",
+        "input_hash": "c7f80bf0536ca64c77225d4d156e86e803b92ee8de35d0b7e018781ec2bc39df",
         "discovery_hash": "d9f94f89789360c1639d505fb7a4e49d849cd829f7f20369d0beb822b4cc54bd"
       }
     },
@@ -13755,16 +13809,16 @@
       "img": "https://www.notebookcheck.net/fileadmin/_processed_/9/4/csm_Sanwa-Supply-HDMI-and-DisplayPort-hybrid-USB-C-dongle_007fb231f2.jpg",
       "product_stage": "unknown",
       "event_type": "launch",
-      "evidence_source": "rss_summary",
+      "evidence_source": "article_html",
       "evidence": [
-        "Japanese brand Sanwa Supply has launched an interesting USB-C display converter."
+        "Sanwa Supply, a Japanese brand known for its PC peripherals, has launched an interesting dongle."
       ],
       "reason_zh": "发布线索的硬件主体尚未确认，保留原分类。",
       "provisional": true,
-      "fetch_status": "not_requested",
+      "fetch_status": "ok",
       "analysis_meta": {
         "rule_version": "v2-phase1-1",
-        "input_hash": "d6bafdcdadd49797a1e1a53d4b1bfdf54fc4c39e5ff3c8de9cb30998a5707ab1",
+        "input_hash": "775c28e9cf96f1a76b240b97c0a0d4d311dfd3c90db9e51b040b31d15a12a9c1",
         "discovery_hash": "d41f3fb9cea315b6833871affafc8ea5bab8dfcb2e7aeb669351ab5390ad32eb"
       }
     },
@@ -13785,16 +13839,17 @@
       "img": "https://www.notebookcheck.net/fileadmin/_processed_/8/3/csm_nvidia-geforce-rtx-5090-gpu-supply-increase_3efa08e6bd.jpg",
       "product_stage": "unknown",
       "event_type": "launch",
-      "evidence_source": "rss_summary",
+      "evidence_source": "article_html",
       "evidence": [
-        "A new leak suggests Nvidia's high-end graphics card supply is improving, with some retailers receiving significantly larger RTX 5090 shipments."
+        "Additionally, the retailer received a small batch of RTX 5070 Ti graphics cards, which it was able to sell at their original launch price of $749.",
+        "However, shipment increases at individual retailers do not necessarily indicate a wider improvement in supply, and even the discounted RTX 5080 prices remain considerably higher th"
       ],
       "reason_zh": "发布线索的硬件主体尚未确认，保留原分类。",
       "provisional": true,
-      "fetch_status": "not_requested",
+      "fetch_status": "ok",
       "analysis_meta": {
         "rule_version": "v2-phase1-1",
-        "input_hash": "c67a841a68f039155af6d10b64ea13a4caddae8d09e7992cf393cdc43b7c724e",
+        "input_hash": "77a23d04d9a5ac1d491e124bef2df7b2d62a5c8f42422dcde4c179cf00a8fc91",
         "discovery_hash": "d65bd9365304fe00bd23e4c37a1f6886434e6f9e6d26e097a50837acbac4a606"
       }
     },
@@ -13814,17 +13869,17 @@
       "is_featured": false,
       "img": "https://www.notebookcheck.net/fileadmin/_processed_/1/3/csm_teaser298_e799e0ef32.png",
       "product_stage": "unknown",
-      "event_type": "launch",
-      "evidence_source": "rss_summary",
+      "event_type": "other",
+      "evidence_source": "article_html",
       "evidence": [
-        "Nextorage has launched a 14-in-1 Thunderbolt 5 dock in Japan with an estimated retail price of ¥47,980 (about $296)."
+        "Nextorage’s Thunderbolt 5 dock drives four displays"
       ],
-      "reason_zh": "发布线索的硬件主体尚未确认，保留原分类。",
+      "reason_zh": "缺少一致的产品阶段线索，保留原分类并标记待复核。",
       "provisional": true,
-      "fetch_status": "not_requested",
+      "fetch_status": "ok",
       "analysis_meta": {
         "rule_version": "v2-phase1-1",
-        "input_hash": "92ec6701ea461adf55a7a95ad53ed5a37239b823746e9daf07a26c1e8066beba",
+        "input_hash": "9a1212e49ec46712d4bf20e552b0135195f9a8048e3de7cfc3b4577e070dd57d",
         "discovery_hash": "25ae1f8dc12f314bfcca93cec17821ea154a987ba4dc4370e422fe67a35ad3ed"
       }
     },
@@ -13845,16 +13900,16 @@
       "img": "https://www.notebookcheck.net/fileadmin/_processed_/5/4/csm_Teaser63_2012fcbceb.png",
       "product_stage": "unknown",
       "event_type": "other",
-      "evidence_source": "rss_summary",
+      "evidence_source": "article_html",
       "evidence": [
-        "Hator has started shipping four new lightweight wireless gaming mice in the UK, with wider European availability expected from January 19, 2027."
+        "Hator's new 45 g gaming mouse offers 40,000 DPI for just £55"
       ],
       "reason_zh": "缺少一致的产品阶段线索，保留原分类并标记待复核。",
       "provisional": true,
-      "fetch_status": "not_requested",
+      "fetch_status": "ok",
       "analysis_meta": {
         "rule_version": "v2-phase1-1",
-        "input_hash": "15630fbc0f99e3440b66c66aa6b132ec65352d4b65c16459ac33c654c32950ff",
+        "input_hash": "36a2bfdd653b7422f95165359c744e6fcf2ccdb6183edc7f15a96271980bf283",
         "discovery_hash": "7a1bf9e24f2633a09f8df4ccfa662bc00298c86b415148c5a69773f7041527f8"
       }
     },
@@ -13875,16 +13930,16 @@
       "img": "https://www.notebookcheck.net/fileadmin/_processed_/e/9/csm_New-MSI-triple-mode-RGB-Stripe-monitors_4e19a9833f.jpg",
       "product_stage": "just_released",
       "event_type": "launch",
-      "evidence_source": "rss_summary",
+      "evidence_source": "article_html",
       "evidence": [
-        "MSI has announced two new 27-inch triple-mode RGB Stripe QD-OLED monitors ahead of CES 2027."
+        "Alongside an upgraded 49-inch ultrawide, the company has announced two new 27-inch models as part of what it calls the world's first lineup of triple-mode RGB Stripe QD-OLED gaming"
       ],
       "reason_zh": "主要报道新型号的发布或首次开售事件。",
-      "provisional": true,
-      "fetch_status": "not_requested",
+      "provisional": false,
+      "fetch_status": "ok",
       "analysis_meta": {
         "rule_version": "v2-phase1-1",
-        "input_hash": "e73b5e0c3a9a17fd185940b7f94795ca7a84969ba279d4226d224fc58f58c6e3",
+        "input_hash": "eaf8ad3ec699459218ad5d8c02f4c34b064cca88c9c4aa8529c21524a164cb2d",
         "discovery_hash": "a87e3a82492f818cdf296e0d58a241a0bc5298526096df23c511e0fb7e4683ec"
       }
     },
@@ -13905,16 +13960,16 @@
       "img": "https://www.notebookcheck.net/fileadmin/_processed_/1/7/csm_OnePlus-140W-Three-Port-Smart-Charger-featured-b_9cbf0db5c0.jpg",
       "product_stage": "unknown",
       "event_type": "launch",
-      "evidence_source": "rss_summary",
+      "evidence_source": "article_html",
       "evidence": [
-        "OnePlus has released a new multi-port charger in China."
+        "OnePlus launches 140W triple port GaN charger for ~$50"
       ],
       "reason_zh": "发布线索的硬件主体尚未确认，保留原分类。",
       "provisional": true,
-      "fetch_status": "not_requested",
+      "fetch_status": "ok",
       "analysis_meta": {
         "rule_version": "v2-phase1-1",
-        "input_hash": "27b36508eb7f5c87209c2101729145d67f49b47f4c386b69d9be240e5a873e72",
+        "input_hash": "bfe2b42d89b277fdcee98ce28f188c8eb4138f351c58c5552566a8baa63da7ad",
         "discovery_hash": "43109e0b32d575fc48cfb49cdcf0cfc74fe74850937b1a77fe2b32c46524338f"
       }
     },
@@ -13935,16 +13990,16 @@
       "img": "https://www.notebookcheck.net/fileadmin/_processed_/4/4/csm_amd_medusa_point_ryzen_vs_intel_4c0e4c0f6b.jpg",
       "product_stage": "unknown",
       "event_type": "leak",
-      "evidence_source": "rss_summary",
+      "evidence_source": "article_html",
       "evidence": [
-        "AMD's upcoming Medusa Point APU with a whopping 22-core setup has leaked on Geekbench, showing off promising numbers."
+        "Upcoming 22-core AMD Ryzen APU crushes Intel Core Ultra X9 in leaked Geekbench listing"
       ],
       "reason_zh": "发布线索的硬件主体尚未确认，保留原分类。",
       "provisional": true,
-      "fetch_status": "not_requested",
+      "fetch_status": "ok",
       "analysis_meta": {
         "rule_version": "v2-phase1-1",
-        "input_hash": "f9e40b238221318d6ee265eabe72d6d7fe2c4a7f6a6af2738f0e2a901b6eceff",
+        "input_hash": "933a537f8e3dc48484d95d6d4a083085d34a046d8fec6f0bfa224378f6ebff41",
         "discovery_hash": "a3a52b2ad33584cd297c68626fef60f8c7df8bc2cf2dda05b308c76e6ef11935"
       }
     },
@@ -19440,8 +19495,8 @@
       "fetch_status": "ok",
       "analysis_meta": {
         "rule_version": "v2-phase1-1",
-        "input_hash": "4ce565747bce6a350bb0ac550b7d3bfa52a4f1c4f4e34189477ce8eab4bb1988",
-        "discovery_hash": "e7a57ba00f6e9ac632edf612550ba42f4887f1d5eb07e3b227821755989b27be"
+        "input_hash": "fd4301c853cdd94ec5c9f2da370cd6d3e40463d1d49b80f1af3875edac2e1f7d",
+        "discovery_hash": "0dad83d87d64932e647e68c82d07cba9459012b696e818c54ea179b5b0ad8790"
       }
     },
     {

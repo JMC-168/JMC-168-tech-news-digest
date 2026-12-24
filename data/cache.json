@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
-  "last_updated": "2026-12-24T09:29:22+00:00",
-  "last_status": "新增 3 篇；分析/重试已同步",
+  "last_updated": "2026-12-24T09:42:48+00:00",
+  "last_status": "新增 1 篇；分析/重试已同步",
   "clusters": [
     {
       "title": "Razr Flex 27 欧洲与美国定价曝光，低于苹果三星竞品",
@@ -963,6 +963,43 @@
         "rule_version": "v2-phase1-1",
         "input_hash": "ff763a56d0f29df7c6128c031241fc79e188cdfa530688f20752c37c98e9190e",
         "discovery_hash": "7413afb0819702355c9fa448e95e4b2486f53bb9e39a1c6c5a900c89e88c3f7e"
+      }
+    },
+    {
+      "url": "https://www.techadvisor.com/article/3116211/samsung-galaxy-s27-release-date-price-specs-rumours.html",
+      "norm_url": "https://www.techadvisor.com/article/3116211/samsung-galaxy-s27-release-date-price-specs-rumours.html",
+      "title_zh": "",
+      "title_en": "Samsung Galaxy S27: Leaks suggest big changes for the S27 Ultra",
+      "summary": "Galaxy S27: In summary Samsung’s next flagship range of phones is expected early in 2027 There may be five phones in total, with Pro and Edge variants joining the mix A price increase is almost guara…",
+      "date": "2026-12-24",
+      "date_display": "2026-12-24",
+      "region": "美国",
+      "source": "Tech Advisor",
+      "category": "cat-phone",
+      "category_name": "手机",
+      "lifecycle": "new",
+      "is_featured": false,
+      "img": "https://www.techadvisor.com/wp-content/uploads/2026/11/3116211-0-01621200-1794574040-Samsung-Galaxy-S26-lineup-8.jpg?quality=50&strip=all",
+      "product_stage": "upcoming",
+      "event_type": "leak",
+      "evidence_source": "rss_fulltext",
+      "evidence": [
+        "The leak does suggest that the S27 Ultra will be in line for a price hike, but only within the realm of a single digit.",
+        "More recently, a separate rumour briefly emerged to suggest that in order to rein in costs, Samsung would revert to having a 128GB model as the entry option for the standard Galaxy"
+      ],
+      "reason_zh": "命中爆料、传闻或认证线索，主要报道待发布产品。",
+      "provisional": false,
+      "fetch_status": "ok",
+      "release_date": "",
+      "release_date_kind": "",
+      "release_date_source": "",
+      "release_date_evidence": "",
+      "release_date_precision": "",
+      "release_month_day": "",
+      "analysis_meta": {
+        "rule_version": "v2-phase1-1",
+        "input_hash": "aef1adf1eb3754d68aa7cd7182e7034be228cab8d9783753ba7cd39361660f53",
+        "discovery_hash": "65e21eabcdd2675287d72052aad3df02d636d301c769163286deda340fd8e5d0"
       }
     },
     {

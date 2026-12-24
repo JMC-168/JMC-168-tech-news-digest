@@ -60,13 +60,13 @@ jobs:
       - name: Commit data or explicit release changes
         run: |
           # Auto mode skips identical data; explicit releases also cover code/UI changes.
-          if git diff --quiet -- data/cache.json data/version.txt; then
+          if git diff --quiet -- data/cache.json data/products.json data/version.txt; then
             echo 'No material data change; skipping commit.'
             exit 0
           fi
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add index.html data/cache.json data/version.txt
+          git add index.html data/cache.json data/products.json data/version.txt
           VER="$(tr -d '[:space:]' < data/version.txt)"
           git commit -m "chore: update digest articles and evidence V${VER}"
           git push origin main

@@ -33,11 +33,13 @@ from bs4 import BeautifulSoup
 from article_analysis import ANALYSIS_FIELDS, enrich_articles, load_config, migrate_legacy
 from release_dates import date_display
 from versioning import bump_version, normalize_version
+from product_registry import ProductRegistry, links_from_html, render_products
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 TEMPLATE_PATH = BASE_DIR / "template.html"
 CACHE_PATH = BASE_DIR / "data" / "cache.json"
 VERSION_PATH = BASE_DIR / "data" / "version.txt"
+PRODUCTS_PATH = BASE_DIR / "data" / "products.json"
 DEFAULT_OUTPUT = BASE_DIR / "index.html"
 
 USER_AGENT = (
@@ -231,6 +233,7 @@ def fetch_rss(source_name: str, url: str, timeout: int = 25) -> tuple[list[dict[
             "img": img_url,
             "_rss_fulltext": clean_text(full_raw, max_len=0),
             "_rss_summary": clean_text(desc_raw, max_len=0),
+            "_rss_links": links_from_html(full_raw or desc_raw, link),
         })
     return items_out, None
 
@@ -469,7 +472,7 @@ def render_row_item(it: dict[str, Any], dup: dict[str, Any] | None) -> str:
     )
 
 
-def render_html(items: list[dict[str, Any]], clusters: list[dict[str, Any]], version: str | int, output_path: Path, updated_at: str = "") -> None:
+def render_html(items: list[dict[str, Any]], clusters: list[dict[str, Any]], version: str | int, output_path: Path, updated_at: str = "", product_data=None) -> None:
     tpl = TEMPLATE_PATH.read_text(encoding="utf-8")
     items_sorted = sorted(items, key=lambda x: (x.get("date", ""), 1 if x.get("is_featured") else 0), reverse=True)
 
@@ -695,6 +698,8 @@ def render_html(items: list[dict[str, Any]], clusters: list[dict[str, Any]], ver
     hq_cat_grid = "".join(hq_cat_tiles)
 
     replacements = {
+        "__PRODUCTS_TABLE__": render_products(product_data or {}),
+        "__PRODUCT_COUNT__": str(len((product_data or {}).get("products", []))),
         "__DATE_RANGE_SHORT__": short_range,
         "__HOME_BRIEF_INNER__": home_brief_inner,
         "__HQ_LC_ROW__": hq_lc_row,
@@ -739,6 +744,8 @@ def main() -> int:
     parser.add_argument("--output", default=str(DEFAULT_OUTPUT))
     parser.add_argument("--cache-file", type=Path, default=CACHE_PATH)
     parser.add_argument("--version-file", type=Path, default=VERSION_PATH)
+    parser.add_argument("--products-file", type=Path, help="型号汇总缓存；自定义文章缓存时默认使用同目录 products.json")
+    parser.add_argument("--verification-limit", type=int, default=None, help="本次最多核对的官方产品页面数")
     parser.add_argument("--analysis-limit", type=int, default=None, help="本次最多请求的 Notebookcheck 正文数")
     parser.add_argument("--analysis-budget", type=float, default=None, help="正文处理总预算（秒）")
     args = parser.parse_args()
@@ -747,6 +754,8 @@ def main() -> int:
         return 1
 
     cache = json.loads(args.cache_file.read_text(encoding="utf-8"))
+    products_path = args.products_file or (PRODUCTS_PATH if args.cache_file.resolve() == CACHE_PATH.resolve() else args.cache_file.parent / "products.json")
+    registry = ProductRegistry(json.loads(products_path.read_text(encoding="utf-8")) if products_path.exists() else None, analysis_config=ANALYSIS_CONFIG)
     original = json.loads(json.dumps(cache))
     try:
         version = normalize_version(args.version_file.read_text(encoding="utf-8")) if args.version_file.exists() else "15"
@@ -773,8 +782,8 @@ def main() -> int:
                     for field in ("img", "summary"):
                         if not old.get(field) and item.get(field):
                             old[field] = item[field]
-                    for field in ("_rss_fulltext", "_rss_summary"):
-                        old[field] = item[field]
+                    for field in ("_rss_fulltext", "_rss_summary", "_rss_links"):
+                        old[field] = item.get(field, [] if field == "_rss_links" else "")
                 else:
                     by_url[key] = item
                     new_items.append(item)
@@ -790,7 +799,9 @@ def main() -> int:
             session.headers.update({"User-Agent": USER_AGENT})
             status = enrich_articles(list(by_url.values()), ANALYSIS_CONFIG, session,
                                      new_urls=[item["norm_url"] for item in new_items],
-                                     html_limit=args.analysis_limit, budget_seconds=args.analysis_budget)
+                                     html_limit=args.analysis_limit, budget_seconds=args.analysis_budget, product_registry=registry)
+            registry.seed(list(by_url.values()))
+            registry.verify(list(by_url.values()), session, limit=args.verification_limit)
         print(f"[ANALYSIS] changed={status['changed']}, HTML requests={status['html_requests']}")
 
         # Keep the existing optional Chinese-title translation function and selection unchanged.
@@ -804,12 +815,14 @@ def main() -> int:
     else:
         print(f"[DRY-RUN] Offline; {len(by_url)} cached items, V{version}; cache/version remain unchanged.")
 
+    registry.seed(list(by_url.values()))
+    product_data = registry.build(list(by_url.values()))
     cache["schema_version"] = 2
     cache["items"] = sorted(by_url.values(), key=lambda item: item.get("date", ""), reverse=True)
     # Compare material data, ignoring execution-only metadata and clock time.
     def material(data):
         return {key: value for key, value in data.items() if key not in ("last_updated", "last_status")}
-    changed = material(cache) != material(original)
+    changed = material(cache) != material(original) or registry.changed()
     release_requested = args.release_level != "auto"
     save_update = not args.dry_run and (changed or release_requested)
     if save_update:
@@ -818,10 +831,12 @@ def main() -> int:
         cache["last_status"] = (f"新增 {sum(item['norm_url'] in by_url for item in new_items)} 篇；分析/重试已同步"
                                 if changed else f"手动发布{'主版本' if args.release_level == 'major' else '小版本'} V{version}")
     out_path = Path(args.output)
-    render_html(cache["items"], cache.get("clusters", []), version, out_path, cache.get("last_updated", ""))
+    render_html(cache["items"], cache.get("clusters", []), version, out_path, cache.get("last_updated", ""), product_data)
     if save_update:
         write_atomic(args.cache_file, json.dumps(cache, ensure_ascii=False, indent=2) + "\n")
         write_atomic(args.version_file, f"{version}\n")
+        write_atomic(products_path, json.dumps(product_data, ensure_ascii=False, indent=2) + "\n")
+    print(f"[PRODUCTS] models={len(product_data['products'])}, unresolved={len(product_data['unresolved'])}")
     print(f"[DONE] items={len(by_url)}, material_changed={changed}, V{version}, HTML={out_path.stat().st_size} bytes")
     for warning in warnings:
         print(f"[WARN] {warning}")

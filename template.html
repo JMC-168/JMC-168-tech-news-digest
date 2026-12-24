@@ -3166,6 +3166,34 @@ section, .cat-section, .overview, .fold-panel, #overview, #search-empty {
 .ev-help-panel .ev-legend-table .ev-pill { display: inline-block; margin: 2px 2px 2px 0; }
 .ev-help-panel .ev-legend-note { font-size: 12px; color: #64748b; }
 
+.products-section { background:#fff; border:1px solid #e3eaf3; border-radius:20px; padding:24px; margin-bottom:24px; }
+.product-toolbar { display:flex; align-items:center; justify-content:space-between; gap:16px; flex-wrap:wrap; }
+.product-toolbar h2 { margin:0; font-size:22px; }
+.product-intro,.product-muted,.product-article-title { color:#64748b; font-size:13px; line-height:1.65; }
+.product-muted,.product-article-title { display:block; margin-top:5px; }
+.product-table-scroll { overflow-x:auto; margin-top:20px; border:1px solid #e3eaf3; border-radius:12px; }
+.product-table { border-collapse:collapse; width:100%; min-width:1020px; font-size:14px; line-height:1.65; }
+.product-table th,.product-table td { text-align:left; vertical-align:top; padding:16px; border-bottom:1px solid #e3eaf3; overflow-wrap:anywhere; }
+.product-table thead th { background:#f1f5f9; color:#334155; white-space:nowrap; }
+.product-table tbody th { width:18%; font-weight:400; }
+.product-table td:nth-child(2),.product-table td:nth-child(3) { width:22%; }
+.product-table tbody tr:last-child>* { border-bottom:0; }
+.product-name { display:block; font-weight:700; color:#0f172a; }
+.product-table a,.product-unresolved a { color:#245bd8; text-underline-offset:3px; }
+.product-table summary,.product-unresolved summary { cursor:pointer; }
+.product-fact+.product-fact { margin-top:12px; }
+.product-fact ul,.product-sources { padding-left:16px; margin:8px 0 0; }
+.product-fact li,.product-sources li { margin-bottom:10px; }
+.product-official,.product-reported { display:inline-block; font-size:11px; border-radius:5px; padding:0 5px; font-weight:500; }
+.product-official { background:#dcfce7; color:#166534; }
+.product-reported { background:#eff6ff; color:#1d4ed8; }
+.product-empty { padding:24px 0; text-align:center; color:#64748b; }
+.product-unresolved { margin-top:20px; padding:16px; background:#f8fafc; border-radius:12px; font-size:14px; }
+.product-unresolved>ul { max-height:360px; overflow-y:auto; padding-left:20px; }
+.product-unresolved li { margin:12px 0; }
+.product-unresolved p { color:#64748b; }
+.side-products-btn { margin-top:8px; }
+@media(max-width:768px) { .products-section { padding:16px; border-radius:14px; } .product-toolbar h2 { font-size:20px; } .product-table th,.product-table td { padding:12px; } }
 </style>
 </head>
 <body id="top">
@@ -3191,6 +3219,7 @@ section, .cat-section, .overview, .fold-panel, #overview, #search-empty {
 <button aria-pressed="false" class="side-action-btn side-fav-btn" id="side-fav-filter" title="查看当前与往期收藏（完整快照保留 60 天自动清理）" type="button">★ 我的收藏 (<span id="side-fav-count">0</span>)</button>
 </div>
 <button aria-pressed="false" class="side-action-btn side-hot-btn" id="side-hot-btn" title="查看跨站多报与同款热点话题簇" type="button"><span>热点 / 多站报道</span><span class="side-hot-pill" id="side-hot-count">__HOT_CLUSTER_COUNT__ 簇</span></button>
+<button aria-pressed="false" class="side-action-btn side-hot-btn side-products-btn" id="side-products-btn" type="button"><span>产品发布汇总</span><span class="side-hot-pill">__PRODUCT_COUNT__ 款</span></button>
 <button class="side-action-btn side-export-btn" id="side-export-csv" title="导出全部文章与历史收藏（UTF-8 BOM CSV，17 列）" type="button">导出全部 CSV</button>
 <button class="side-action-btn side-reset-btn is-hidden" id="side-reset-btn" type="button">重置筛选</button>
 <div class="side-fav-ttl-note">收藏自动保存快照，保留 60 天到期清理</div>
@@ -3360,6 +3389,12 @@ section, .cat-section, .overview, .fold-panel, #overview, #search-empty {
 <span class="fav-country-label">收藏按国家分类：</span>
 <div class="fav-country-tabs" id="fav-country-tabs"></div>
 </div>
+<section id="products-section" class="products-section is-view-hidden" aria-label="产品发布汇总">
+<div class="product-toolbar"><h2>产品发布汇总 <span class="product-muted" id="product-summary"></span></h2><button class="browse-ctx-btn browse-ctx-home" id="products-back-home-btn" type="button">返回主页</button></div>
+<p class="product-intro">按当前收录报道中的“即将发布 / 刚刚发布”产品汇总，同型号合并，原有文章类目保持可用。支持左侧搜索与筛选；时间筛选指报道日期。时间和尺寸无明确依据则留空，不使用文章日期代替发布日期。预计时间保留原文精度，传闻可能变化；不同地区的发布与首销时间可能不同。</p>
+<p class="product-intro">点击时间、尺寸或来源可展开依据。<span class="product-official">官方资料</span> 仅表示该项信息已从型号匹配的官方页面提取；<span class="product-reported">报道信息</span> 尚未获得对应官方确认，不代表整行均已核实。</p>
+__PRODUCTS_TABLE__
+</section>
 __CAT_SECTIONS_HTML__
 
 
@@ -3388,7 +3423,7 @@ __CAT_SECTIONS_HTML__
     var TTL_DAYS = 60;
     var TTL_MS = TTL_DAYS * 24 * 60 * 60 * 1000;
 
-    // Explicit 4-view state machine: "home" | "browse" | "fav" | "hot"
+    // Independent views preserve all original article categories.
     var hotScope = "all";
     var hotHighlightIdx = -1;
     var viewMode = "home";
@@ -3425,6 +3460,9 @@ __CAT_SECTIONS_HTML__
     var sideFavBtn = document.getElementById("side-fav-filter");
     var sideHotBtn = document.getElementById("side-hot-btn");
     var sideHotCount = document.getElementById("side-hot-count");
+    var sideProductsBtn = document.getElementById("side-products-btn");
+    var productsSection = document.getElementById("products-section");
+    var productRows = Array.prototype.slice.call(document.querySelectorAll(".product-row"));
     var hotSection = document.getElementById("hot-section");
     var hotClustersEl = document.getElementById("hot-clusters");
     var hotSummaryEl = document.getElementById("hot-summary");
@@ -4015,6 +4053,28 @@ __CAT_SECTIONS_HTML__
       );
     }
 
+    function renderProducts(tokens) {
+      if (!productsSection) return 0;
+      productsSection.classList.toggle("is-view-hidden", viewMode !== "products");
+      var count = 0;
+      productRows.forEach(function (row) {
+        var product = JSON.parse(row.getAttribute("data-product-meta"));
+        var match = matchesTokens(product.search.toLowerCase(), tokens) && product.discoveries.some(function (discovery) {
+          var snap = Object.assign({}, discovery, {analysis:{product_stage:product.stage}});
+          return matchesSnapshotFilters(snap, []);
+        });
+        row.classList.toggle("is-hidden", !match);
+        if (match) count++;
+      });
+      document.getElementById("product-summary").textContent = "显示 " + count + " / " + productRows.length + " 款";
+      document.getElementById("product-empty").classList.toggle("is-hidden", count > 0);
+      if (sideProductsBtn) {
+        sideProductsBtn.classList.toggle("is-active", viewMode === "products");
+        sideProductsBtn.setAttribute("aria-pressed", viewMode === "products" ? "true" : "false");
+      }
+      return count;
+    }
+
     function renderAll() {
       pruneExpiredFavs();
       syncFavButtonsAndCounts();
@@ -4224,6 +4284,7 @@ __CAT_SECTIONS_HTML__
       renderFavCountryBar();
       var visibleHist = renderHistoryFavs(tokens);
       var visibleHotItems = renderHotSection(tokens);
+      var visibleProducts = renderProducts(tokens);
 
       stageButtons.forEach(function (btn) {
         var key = btn.getAttribute("data-stage-filter");
@@ -4287,7 +4348,11 @@ __CAT_SECTIONS_HTML__
 
       // Live result count pill
       if (searchCount) {
-        if (viewMode === "fav") {
+        if (viewMode === "products") {
+          searchCount.classList.toggle("is-filtered", isFiltered);
+          searchCount.classList.toggle("is-zero", visibleProducts === 0);
+          searchCount.textContent = "产品 " + visibleProducts + " 款";
+        } else if (viewMode === "fav") {
           var favTotalVis = displayedInViewCount + visibleHist;
           var cLabel = favCountry === "all" ? "" : " · " + favCountry;
           searchCount.classList.toggle("is-filtered", favTotalVis > 0);
@@ -4703,6 +4768,14 @@ __CAT_SECTIONS_HTML__
     if (sideHotBtn) {
       sideHotBtn.addEventListener("click", function () { openHotView("all", -1); });
     }
+    if (sideProductsBtn) {
+      sideProductsBtn.addEventListener("click", function () {
+        resetAllFilters("products");
+        scrollTopNow();
+      });
+    }
+    var productsBackHomeBtn = document.getElementById("products-back-home-btn");
+    if (productsBackHomeBtn) productsBackHomeBtn.addEventListener("click", function () { resetAllFilters("home"); });
     if (hbAllHotBtn) {
       hbAllHotBtn.addEventListener("click", function () { openHotView("all", -1); });
     }

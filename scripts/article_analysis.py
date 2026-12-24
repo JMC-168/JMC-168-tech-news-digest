@@ -125,7 +125,7 @@ def record_failure(item, retry, status, now, config):
     item["retry"] = state
 
 
-def enrich_articles(items, config, session, now=None, new_urls=(), html_limit=None, budget_seconds=None):
+def enrich_articles(items, config, session, now=None, new_urls=(), html_limit=None, budget_seconds=None, product_registry=None):
     now = now or datetime.now(timezone.utc)
     limit = config["html_limit"] if html_limit is None else html_limit
     budget = config["budget_seconds"] if budget_seconds is None else budget_seconds
@@ -142,6 +142,8 @@ def enrich_articles(items, config, session, now=None, new_urls=(), html_limit=No
         fresh = "_rss_fulltext" in item or "_rss_summary" in item
         fulltext = item.pop("_rss_fulltext", "")
         summary = item.pop("_rss_summary", "")
+        product_links = item.pop("_rss_links", [])
+        article_html = None
         migrate_legacy(item)
         if item.get("date", "") < cutoff:
             item.pop("retry", None)
@@ -167,7 +169,8 @@ def enrich_articles(items, config, session, now=None, new_urls=(), html_limit=No
                 item["analysis_meta"] = meta
                 dates_current = True
         needs_date_body = item["product_stage"] == "just_released" and not dates_current
-        can_html = policy.get("html", False) and not fulltext and (needs_date_body or not (has_html and current and same_discovery))
+        needs_product_body = product_registry is not None and product_registry.needs_body(item)
+        can_html = policy.get("html", False) and not fulltext and (needs_date_body or needs_product_body or not (has_html and current and same_discovery))
         attempted = False
         if can_html and is_due(retry, now) and retry.get("attempts", 0) <= len(config["retry_hours"]) and item.get("source") not in blocked_sources and requests_made < limit and deadline - time.monotonic() > 2:
             requests_made += 1
@@ -177,6 +180,7 @@ def enrich_articles(items, config, session, now=None, new_urls=(), html_limit=No
                 status = "blocked" if response.status_code in (403, 429) else "error"
                 body = ""
                 if response.status_code == 200:
+                    article_html = response.content
                     body, status = extract_body(response.content, config)
                 if status == "blocked":
                     blocked_sources.add(item.get("source"))
@@ -206,6 +210,9 @@ def enrich_articles(items, config, session, now=None, new_urls=(), html_limit=No
             if not analyzed:
                 attach_release_date(item, input_text, input_source, config)
             item.setdefault("analysis_meta", {})["release_date_rule_version"] = date_version
+        if product_registry is not None:
+            product_registry.observe(item, input_text, input_source, content=article_html,
+                                     complete=input_source in ("article_html", "rss_fulltext"), links=product_links)
         after = json.dumps(item, sort_keys=True, ensure_ascii=False)
         changed += before != after
     return {"changed": changed, "html_requests": requests_made}

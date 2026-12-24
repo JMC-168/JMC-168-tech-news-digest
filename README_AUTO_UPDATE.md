@@ -90,11 +90,27 @@ V19 字号、可展开英文原题、16:10 缩略图、固定收藏按钮、热�
 
 **导出全部 CSV** 不受当前页面、搜索、筛选或热点汇总影响，导出当前文章全集及未过期的历史收藏，按原键去重。原 12 列次序不变，追加 **产品阶段、事件类型、判断来源、判断依据、中文理由**，合计 17 列，UTF-8 BOM。
 
+## 产品发布汇总（独立视图）
+
+左栏新增 **产品发布汇总**，原有文章类目、阶段、热点、收藏和全部文章 CSV 保持可用。表格只从当前文章窗口内“即将发布 / 刚刚发布”的报道提取型号，不设产品发布后的 30/60 天时限，也不新增“是否新品”的结论。时间筛选仍表示报道日期。
+
+五列为：**产品型号、发布时间 / 预计月份、尺寸 / 屏幕、发现来源、核验来源**。同品牌同完整型号合并来源；Pro、Plus、Ultra、代数不同分别保留，容量和颜色不另建型号。完整型号无法识别的文章放在“待补型号的报道”，仍保留原文章类目。规则不能识别所有别名和型号；需要依据明确关系，在 `data/product_config.json` 的 `known_products` 添加别名，不自动把近似名字或不同地区型号视为同一产品。
+
+时间只取型号相关的原文直接依据；已发布产品保留原文年月日或月日精度，没有时间则留空，不使用文章发布时间。未发布产品有月份时显示“预计2027年3月发布”等；仅给月日、季度或年初/年末时保留该精度，缺年份不补年。发布日期和首销分开，预计时间不因日历经过就自动变成已发布。多个来源信息不同则分别保留，不按平均值猜测。尺寸只识别屏幕英寸、明确机身三围和厚度，不将镜头焦距、耳机单元或芯片制程当成机身尺寸。
+
+采集继续遵守四站策略：Notebookcheck 可在原有正文预算内为产品汇总补抓一次；其余三站只使用 RSS，不请求文章 HTML。正文不保存到仓库。`data/products.json` 只存滚动窗口内的型号观察、短证据、来源链接与核验重试状态；规则集中在 `data/product_config.json`。规则更新后递增其 `rule_version`，在预算内逐步重做观察。
+
+核验器只跟随报道中的厂家域名链接和配置中明确指定的官方产品页，每次默认最多 4 页、40 秒，不能访问的站点不绕过限制。须在页面标题/H1 匹配完整型号，不能用主页、竞品页或不同代产品页核验；重定向仍须在该品牌允许的域名内。成功后 14 天再查，失败 24 小时再试。页面分项显示 **官方资料 / 报道信息**：官方只证实尺寸时，发布时间仍为报道信息；仅型号匹配不等于全部信息核实。未抓到可用官方信息时明确显示“尚无已核对的官方资料”。这不是联网搜索引擎或人工验真，未链接官方资料的型号可能长期缺少官方核验。
+
+`--products-file` 指定独立产品缓存；自定义 `--cache-file` 时默认使用其同目录 `products.json`，避免预览污染正式缓存。`--verification-limit 0` 关闭当轮厂家页面请求。`--dry-run` 离线读取并渲染，不写三种数据文件。产品事实和实际核验重试变化计入提交判断；核验未到期、输入不变时不产生纯时间戳提交。既有中文翻译流程保持不变，全部功能无新增模型或付费 API。
+
+此项是较大功能，预览使用 **V29**；后续小修按 V29.1、V29.2 递增。
+
 ## 验证
 
 ```sh
 pip install -r requirements.txt
-python3 -m py_compile scripts/update_digest.py scripts/article_analysis.py scripts/release_dates.py scripts/versioning.py scripts/validate_build.py
+python3 -m py_compile scripts/update_digest.py scripts/article_analysis.py scripts/release_dates.py scripts/product_registry.py scripts/versioning.py scripts/validate_build.py
 python3 -m unittest discover -s tests -v
 python3 scripts/update_digest.py --dry-run --output /tmp/digest-preview.html
 python3 scripts/validate_build.py /tmp/digest-preview.html

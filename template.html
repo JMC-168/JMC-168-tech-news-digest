@@ -3307,7 +3307,7 @@ section, .cat-section, .overview, .fold-panel, #overview, #search-empty {
 <p><span class="ev-pill ev-stage ev-stage-upcoming">即将发布</span> <span class="ev-pill ev-stage ev-stage-just_released">刚刚发布</span> <span class="ev-pill ev-stage ev-stage-existing">现有产品</span> <span class="ev-pill ev-stage ev-stage-unknown">尚待确认</span></p>
 <p>“即将发布”和“刚刚发布”对应新品方向，“现有产品”对应已有产品；部分“尚待确认”的记录会先保留原有新老分类，具体阶段仍显示“尚待确认”。</p>
 <p class="ev-legend-note">当前“刚刚发布”按文章中的发布或首销事件识别，尚未设置“上市后多少天仍算新品”的统一期限。</p>
-<p>能从描述同一产品发布或首次开售的句子中取得完整日期时，标签后显示日期，例如“刚刚发布 · 2026-12-23”。首销日期会注明“首销”。没有可确认的完整日期时只显示“刚刚发布”，不添加空白日期、占位符或文章发布时间。</p>
+<p>日期按原文精度显示：写明年月日时，例如“刚刚发布 · 2026-12-23”；只写月日时，例如“刚刚发布 · 12月21日”，展开依据可见“原文未注明年份”，不会推测补年。首销日期另注明“首销”。没有可确认日期时只显示“刚刚发布”，不添加占位符或拿文章发布时间代替。</p>
 <p>左侧“产品阶段”可选择全部阶段或四种阶段，支持与搜索、文章时间、新老分类、来源和产品分类共同筛选；手机端在“筛选”抽屉内使用。现有“时间筛选”按文章发布日期，阶段标签后的日期属于产品发布或首销事件。导出全部 CSV 仍导出文章全集。</p>
 <p><strong>事件类型</strong>进一步说明文章主要讲什么：爆料、预告、发布、地区上市、评测、促销、软件或固件更新，以及其他事件。</p>
 </section>
@@ -3560,20 +3560,33 @@ __CAT_SECTIONS_HTML__
     var analysisLabels = __ANALYSIS_LABELS_JSON__;
     function releaseDate(data) {
       var raw = data.release_date;
-      if (data.product_stage !== "just_released" || typeof raw !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(raw) ||
+      if (data.product_stage !== "just_released" ||
           ["launch", "first_sale"].indexOf(data.release_date_kind) < 0 ||
           ["article_html", "rss_fulltext", "rss_summary", "title"].indexOf(data.release_date_source) < 0 ||
           typeof data.release_date_evidence !== "string" || !data.release_date_evidence.trim()) return "";
-      var parsed = new Date(raw + "T00:00:00Z");
-      return !isNaN(parsed.getTime()) && parsed.toISOString().slice(0, 10) === raw ? raw : "";
+      if (typeof raw === "string" && /^\d{4}-\d{2}-\d{2}$/.test(raw)) {
+        var parsed = new Date(raw + "T00:00:00Z");
+        return !isNaN(parsed.getTime()) && parsed.toISOString().slice(0, 10) === raw ? raw : "";
+      }
+      var partial = data.release_month_day;
+      if (!raw && data.release_date_precision === "month_day" && typeof partial === "string" && /^\d{2}-\d{2}$/.test(partial)) {
+        var check = new Date("2000-" + partial + "T00:00:00Z");
+        if (!isNaN(check.getTime()) && check.toISOString().slice(5, 10) === partial) {
+          return Number(partial.slice(0, 2)) + "月" + Number(partial.slice(3)) + "日";
+        }
+      }
+      return "";
     }
     function normalizeAnalysis(value) {
       var data = value || {};
       var source = Object.prototype.hasOwnProperty.call(analysisLabels.source_labels, data.evidence_source) ? data.evidence_source : "legacy_rule";
       var stage = typeof data.product_stage === "string" && Object.prototype.hasOwnProperty.call(analysisLabels.stage_labels, data.product_stage) ? data.product_stage : "unknown";
+      var eventDate = releaseDate(Object.assign({}, data, {product_stage: stage}));
       return {
         product_stage: stage, event_type: data.event_type || "other",
-        release_date: releaseDate(Object.assign({}, data, {product_stage: stage})),
+        release_date: eventDate && data.release_date ? data.release_date : "",
+        release_date_precision: eventDate ? (data.release_date ? "day" : "month_day") : "",
+        release_month_day: eventDate && !data.release_date ? data.release_month_day : "",
         release_date_kind: data.release_date_kind || "", release_date_source: data.release_date_source || "",
         release_date_evidence: typeof data.release_date_evidence === "string" ? Array.from(data.release_date_evidence).slice(0, 180).join("") : "",
         evidence_source: source, evidence: Array.isArray(data.evidence) ? data.evidence.slice(0, 2).map(function (s) { return Array.from(String(s)).slice(0, 180).join(""); }) : [],
@@ -3593,8 +3606,11 @@ __CAT_SECTIONS_HTML__
     function renderEvidence(value) {
       var data = normalizeAnalysis(value), labels = analysisCsv(data);
       var released = releaseDate(data), firstSale = data.release_date_kind === "first_sale";
-      var dateHtml = released ? '<time class="ev-release-date" datetime="' + released + '"> · ' + released + (firstSale ? '（首销）' : '') + '</time>' : '';
-      var dateDetail = released ? '<span class="ev-kv">' + (firstSale ? '首销日期' : '发布日期') + '：<b>' + released + '</b></span>' : '';
+      var suffix = firstSale ? '（首销）' : '';
+      var dateHtml = !released ? '' : data.release_date
+        ? '<time class="ev-release-date" datetime="' + released + '"> · ' + released + suffix + '</time>'
+        : '<span class="ev-release-date" data-month-day="' + data.release_month_day + '" title="原文未注明年份"> · ' + released + suffix + '</span>';
+      var dateDetail = released ? '<span class="ev-kv">' + (firstSale ? '首销日期' : '发布日期') + '：<b>' + released + (!data.release_date ? '（原文未注明年份）' : '') + '</b></span>' : '';
       return '<details class="ev-fold"><summary class="ev-summary"><span>判断依据</span><span class="ev-pill ev-src-' + data.evidence_source + '">' + escHtml(labels[2]) + '</span>' +
         '<span class="ev-pill ev-stage ev-stage-' + data.product_stage + '" title="自动判断的产品阶段，点击查看依据"><span class="ev-stage-label">' + escHtml(labels[0]) + '</span>' + dateHtml + '</span></summary><div class="ev-body"><div class="ev-tags">' +
         '<span class="ev-kv">阶段：<b>' + escHtml(labels[0]) + '</b></span><span class="ev-kv">事件：<b>' + escHtml(labels[1]) + '</b></span>' +

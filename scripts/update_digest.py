@@ -382,10 +382,16 @@ def render_evidence(item: dict[str, Any]) -> str:
     event = ANALYSIS_CONFIG["event_labels"].get(data["event_type"], "其他事件")
     released = date_display(data)
     suffix = "（首销）" if data.get("release_date_kind") == "first_sale" else ""
-    date_html = f'<time class="ev-release-date" datetime="{released}"> · {released}{suffix}</time>' if released else ""
+    date_html = ""
+    if released:
+        if data.get("release_date"):
+            date_html = f'<time class="ev-release-date" datetime="{released}"> · {released}{suffix}</time>'
+        else:
+            date_html = f'<span class="ev-release-date" data-month-day="{data["release_month_day"]}" title="原文未注明年份"> · {released}{suffix}</span>'
     stage_badge = f'<span class="ev-pill ev-stage ev-stage-{data["product_stage"]}" title="自动判断的产品阶段，点击查看依据"><span class="ev-stage-label">{esc(stage)}</span>{date_html}</span>'
     date_label = "首销日期" if suffix else "发布日期"
-    date_detail = f'<span class="ev-kv">{date_label}：<b>{released}</b></span>' if released else ""
+    precision_note = "（原文未注明年份）" if released and not data.get("release_date") else ""
+    date_detail = f'<span class="ev-kv">{date_label}：<b>{released}{precision_note}</b></span>' if released else ""
     quotes = "".join(f'<blockquote class="ev-quote">{esc(quote)}</blockquote>' for quote in data["evidence"])
     return (
         f'<details class="ev-fold"><summary class="ev-summary"><span>判断依据</span>'

@@ -24,6 +24,9 @@ async function main() {
     historyRecords[url]={...historyRecords['https://history.example/just_released'],url,
       analysis:{...historyRecords['https://history.example/just_released'].analysis,release_date:raw}};
   }
+  const partialUrl='https://history.example/just-released-partial';
+  historyRecords[partialUrl]={...historyRecords['https://history.example/just_released'],url:partialUrl,
+    analysis:{...historyRecords['https://history.example/just_released'].analysis,release_date:'',release_date_precision:'month_day',release_month_day:'12-21',release_date_evidence:'Samsung Galaxy S26 was unveiled on December 21.'}};
   store.set('tech_news_digest_favs_v2', JSON.stringify({...historyRecords,'https://history.example/expired':{...old,savedAt:Date.now()-61*86400000}}));
   const window = {document, scrollTo(){}, requestAnimationFrame(fn){fn();}};
   const context = vm.createContext({window,document,Date,Blob,console,
@@ -65,12 +68,16 @@ async function main() {
   for (const label of Object.values(stageLabels)) {
     assert.ok([...document.querySelectorAll('.hist-fav-item .ev-summary .ev-stage-label')].some(badge=>badge.textContent===label),'Historical favorites must show '+label);
   }
-  assert.equal(document.querySelectorAll('.hist-fav-item .ev-release-date').length,1);
-  assert.equal(document.querySelector('.hist-fav-item .ev-release-date').getAttribute('datetime'),'2026-12-21');
+  assert.equal(document.querySelectorAll('.hist-fav-item .ev-release-date').length,2);
+  assert.equal(document.querySelector('.hist-fav-item time.ev-release-date').getAttribute('datetime'),'2026-12-21');
+  const partialBadge=document.querySelector('.hist-fav-item .ev-release-date[data-month-day]');
+  assert.equal(partialBadge.getAttribute('data-month-day'),'12-21');
+  assert.equal(partialBadge.hasAttribute('datetime'),false);
+  assert.ok(partialBadge.textContent.includes('12月21日'));
   click(stageButton('just_released'));
   assert.equal(window.__v15State().viewMode,'fav');
-  assert.equal(document.querySelectorAll('.hist-fav-item').length,3);
-  assert.equal(document.querySelectorAll('.hist-fav-item .ev-release-date').length,1);
+  assert.equal(document.querySelectorAll('.hist-fav-item').length,4);
+  assert.equal(document.querySelectorAll('.hist-fav-item .ev-release-date').length,2);
   click(stageButton('unknown'));
   assert.equal(document.querySelectorAll('.hist-fav-item').length,1);
   assert.equal(document.querySelectorAll('.hist-fav-item .ev-release-date').length,0);

@@ -27,7 +27,11 @@ def validate(path):
         displayed_date = fold.select_one(".ev-summary .ev-release-date")
         assert bool(displayed_date) == bool(expected_date), "Unexpected or missing release date"
         if displayed_date:
-            assert displayed_date["datetime"] == expected_date
+            if data.get("release_date"):
+                assert displayed_date["datetime"] == expected_date
+            else:
+                assert displayed_date["data-month-day"] == data["release_month_day"]
+                assert not displayed_date.has_attr("datetime"), "A year must not be invented"
         assert not fold.select_one(".ev-prov"), "Obsolete provisional badge"
         quotes = fold.select(".ev-quote")
         assert len(quotes) <= 2 and all(len(quote.get_text()) <= 180 for quote in quotes), "Evidence limit exceeded"

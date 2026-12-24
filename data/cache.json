@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
-  "last_updated": "2026-12-24T01:27:20+00:00",
-  "last_status": "新增 13 篇；分析/重试已同步",
+  "last_updated": "2026-12-24T05:48:32+00:00",
+  "last_status": "新增 12 篇；分析/重试已同步",
   "clusters": [
     {
       "title": "Razr Flex 27 欧洲与美国定价曝光，低于苹果三星竞品",
@@ -384,6 +384,187 @@
         "rule_version": "v2-phase1-1",
         "input_hash": "9dd9caa8a4a9e7ddd3cf802eda54716fe7092b4d62a6111daab5af9096f74634",
         "discovery_hash": "42c9193391880d2ac88358db4fb852d636c11bcea36a3dbe9685bc121c4a08dc"
+      }
+    },
+    {
+      "url": "https://www.notebookcheck.net/Unofficial-GTA-VI-PC-layer-Vodka-gets-a-0-9-2-launcher-with-mod-profiles-one-day-after-Take-Two-s-takedown.1487744.0.html",
+      "norm_url": "https://www.notebookcheck.net/unofficial-gta-vi-pc-layer-vodka-gets-a-0-9-2-launcher-with-mod-profiles-one-day-after-take-two-s-takedown.1487744.0.html",
+      "title_zh": "",
+      "title_en": "Unofficial GTA VI PC layer Vodka gets a 0.9.2 launcher with mod profiles, one day after Take-Two's takedown",
+      "summary": "Developer SKUZA released Vodka 0.9.2, which adds mod profiles, broader DualSense support, and steadier frame pacing to the unofficial GTA VI compatibility layer. It arrives a day after Take-Two had t…",
+      "date": "2026-12-24",
+      "date_display": "2026-12-24 CET",
+      "region": "美国",
+      "source": "Notebookcheck",
+      "category": "cat-gaming",
+      "category_name": "游戏与主机",
+      "lifecycle": "other",
+      "is_featured": false,
+      "img": "https://www.notebookcheck.net/fileadmin/_processed_/webp/Notebooks/News/_nc5/GTA-VI-Vodka-Launcher-PC-Port-running-at-60-FPS-at-4K-on-RTX-4090-and-Ryzen-9-7800X3D-Image-Source-Get-Droid-Tips-YouTube.jpg-jpeg-q82-w672-h.webp",
+      "product_stage": "unknown",
+      "event_type": "other",
+      "evidence_source": "article_html",
+      "evidence": [
+        "Unofficial GTA VI PC layer Vodka gets a 0.9.2 launcher with mod profiles, one day after Take-Two's takedown"
+      ],
+      "reason_zh": "存在否定表达或相互冲突的阶段线索，保留原分类并等待复核。",
+      "provisional": true,
+      "fetch_status": "ok",
+      "release_date": "",
+      "release_date_kind": "",
+      "release_date_source": "",
+      "release_date_evidence": "",
+      "release_date_precision": "",
+      "release_month_day": "",
+      "analysis_meta": {
+        "rule_version": "v2-phase1-1",
+        "input_hash": "650606e6c5370cb92c953085d75e492ae68293821340946f86dcd729c25d4069",
+        "discovery_hash": "1901c96dfd48158d61794d7d8cffdad0e307b08b8e66df0f7dd7ad02e0904e9d"
+      }
+    },
+    {
+      "url": "https://www.notebookcheck.net/Anthropic-staffer-used-100-Claude-Opus-5-6-agents-to-build-a-rideable-3D-Manhattan-with-670-bike-docks.1486897.0.html",
+      "norm_url": "https://www.notebookcheck.net/anthropic-staffer-used-100-claude-opus-5-6-agents-to-build-a-rideable-3d-manhattan-with-670-bike-docks.1486897.0.html",
+      "title_zh": "",
+      "title_en": "Anthropic staffer used 100+ Claude Opus 5.6 agents to build a rideable 3D Manhattan with 670 bike docks",
+      "summary": "An Anthropic staffer had more than 100 Claude Opus 5.6 agents recreate Manhattan as a browser-based biking game. The streets and docks follow real data, the shop names are invented, and human-made as…",
+      "date": "2026-12-24",
+      "date_display": "2026-12-24 CET",
+      "region": "美国",
+      "source": "Notebookcheck",
+      "category": "cat-gaming",
+      "category_name": "游戏与主机",
+      "lifecycle": "other",
+      "is_featured": false,
+      "img": "https://www.notebookcheck.net/fileadmin/_processed_/webp/Notebooks/News/_nc5/Bike-Around-NYC-Bicycle-Sim-created-using-Claude-Opus-5.6-image-Source-AISI-with-Daniel-YouTube.jpg-jpeg-q82-w672-h.webp",
+      "product_stage": "unknown",
+      "event_type": "other",
+      "evidence_source": "article_html",
+      "evidence": [
+        "He announced it on X on December 21, the same day Claude Opus 5.6 launched, and said the project was part of testing the new model."
+      ],
+      "reason_zh": "主要报道软件或 AI 服务，归为非硬件资讯。",
+      "provisional": true,
+      "fetch_status": "ok",
+      "release_date": "",
+      "release_date_kind": "",
+      "release_date_source": "",
+      "release_date_evidence": "",
+      "release_date_precision": "",
+      "release_month_day": "",
+      "analysis_meta": {
+        "rule_version": "v2-phase1-1",
+        "input_hash": "134cc17787e84bc2e04937957badaaa8477645e24d308ee519e9ffc52d24e596",
+        "discovery_hash": "d0ff147ff8a99c578c265ad9fe7a36002347fba857f3eb2080b1b15d04e0e0b2"
+      }
+    },
+    {
+      "url": "https://www.notebookcheck.net/New-DualSense-PS5-controller-listed-at-FCC-raising-hopes-of-TMR-solving-stick-drift.1487685.0.html",
+      "norm_url": "https://www.notebookcheck.net/new-dualsense-ps5-controller-listed-at-fcc-raising-hopes-of-tmr-solving-stick-drift.1487685.0.html",
+      "title_zh": "",
+      "title_en": "New DualSense PS5 controller listed at FCC, raising hopes of TMR solving stick drift",
+      "summary": "An unfamiliar DualSense PS5 controller with model number CFI-ZCT3 is now listed at the FCC. Previous revisions like CFI-ZCT2 boosted battery life but didn't solve analog stick drift. Sony may swap th…",
+      "date": "2026-12-24",
+      "date_display": "2026-12-24 CET",
+      "region": "美国",
+      "source": "Notebookcheck",
+      "category": "cat-gaming",
+      "category_name": "游戏与主机",
+      "lifecycle": "new",
+      "is_featured": false,
+      "img": "https://www.notebookcheck.net/fileadmin/_processed_/webp/Notebooks/News/_nc5/DualSensePS5ControllerRevisionDec2026-q82-w672-h.webp",
+      "product_stage": "unknown",
+      "event_type": "leak",
+      "evidence_source": "article_html",
+      "evidence": [
+        "New DualSense PS5 controller listed at FCC, raising hopes of TMR solving stick drift"
+      ],
+      "reason_zh": "发布线索的硬件主体尚未确认，保留原分类。",
+      "provisional": true,
+      "fetch_status": "ok",
+      "release_date": "",
+      "release_date_kind": "",
+      "release_date_source": "",
+      "release_date_evidence": "",
+      "release_date_precision": "",
+      "release_month_day": "",
+      "analysis_meta": {
+        "rule_version": "v2-phase1-1",
+        "input_hash": "ce937b54f415431f27cc18a1fc69e0110b6dda7108ccc268d23d02033d234090",
+        "discovery_hash": "5d6800dfb677061e919e530071042e5fdffd340d991fb16905df6cdf46483d34"
+      }
+    },
+    {
+      "url": "https://www.notebookcheck.net/Budget-oriented-smartphone-with-120-Hz-display-and-microSD-expansion-detailed-ahead-of-launch.1486844.0.html",
+      "norm_url": "https://www.notebookcheck.net/budget-oriented-smartphone-with-120-hz-display-and-microsd-expansion-detailed-ahead-of-launch.1486844.0.html",
+      "title_zh": "",
+      "title_en": "Budget-oriented smartphone with 120 Hz display and microSD expansion detailed ahead of launch",
+      "summary": "Umidigi recently detailed the A75 smartphone, featuring a 6.7-inch 120 Hz display and up to 256 GB of storage. The smartphone also packs a sizable 6,600 mAh battery and microSD expansion.",
+      "date": "2026-12-24",
+      "date_display": "2026-12-24 CET",
+      "region": "美国",
+      "source": "Notebookcheck",
+      "category": "cat-phone",
+      "category_name": "手机",
+      "lifecycle": "new",
+      "is_featured": false,
+      "img": "https://www.notebookcheck.net/fileadmin/_processed_/webp/Notebooks/News/_nc5/umidigi_a75_cheap_smartphone-q82-w672-h.webp",
+      "product_stage": "just_released",
+      "event_type": "launch",
+      "evidence_source": "article_html",
+      "evidence": [
+        "Budget-oriented smartphone with 120 Hz display and microSD expansion detailed ahead of launch"
+      ],
+      "reason_zh": "主要报道新型号的发布或首次开售事件。",
+      "provisional": true,
+      "fetch_status": "ok",
+      "release_date": "",
+      "release_date_kind": "",
+      "release_date_source": "",
+      "release_date_evidence": "",
+      "release_date_precision": "",
+      "release_month_day": "",
+      "analysis_meta": {
+        "rule_version": "v2-phase1-1",
+        "input_hash": "a81e3ce21653c444cf713aebad64e7df8b37e48039e7c172193954ced9d0de60",
+        "discovery_hash": "6d17631d76c96499a5d8e3839d989e8225ffc8ecda9f1d74c29e67182a29562f",
+        "release_date_rule_version": "calendar-precision-v2"
+      }
+    },
+    {
+      "url": "https://www.notebookcheck.net/This-8-8-inch-OLED-tablet-can-now-run-macOS-with-fully-functional-AirDrop.1486933.0.html",
+      "norm_url": "https://www.notebookcheck.net/this-8-8-inch-oled-tablet-can-now-run-macos-with-fully-functional-airdrop.1486933.0.html",
+      "title_zh": "",
+      "title_en": "This 8.8-inch OLED tablet can now run macOS with fully functional AirDrop",
+      "summary": "An open-source project runs a beta of macOS 27.3 directly on the Oppo Pad Mini. Touch input, AirDrop and external displays reportedly work, but there’s a catch.",
+      "date": "2026-12-24",
+      "date_display": "2026-12-24 CET",
+      "region": "美国",
+      "source": "Notebookcheck",
+      "category": "cat-tablet",
+      "category_name": "平板与阅读器",
+      "lifecycle": "new",
+      "is_featured": false,
+      "img": "https://www.notebookcheck.net/fileadmin/_processed_/webp/Notebooks/News/_nc5/macos-oppo-pad-mini-handheld-4x3-native-png-q82-w672-h.webp",
+      "product_stage": "unknown",
+      "event_type": "review",
+      "evidence_source": "article_html",
+      "evidence": [
+        "Unlike iDroid, which we tested on an Oppo Pad 5, this port does not run inside an Android app."
+      ],
+      "reason_zh": "报道评测或上手，首次发布时间不足以确认时保留原分类。",
+      "provisional": true,
+      "fetch_status": "ok",
+      "release_date": "",
+      "release_date_kind": "",
+      "release_date_source": "",
+      "release_date_evidence": "",
+      "release_date_precision": "",
+      "release_month_day": "",
+      "analysis_meta": {
+        "rule_version": "v2-phase1-1",
+        "input_hash": "c9b7f1d2eb1a0a1528ce7a5e1d7c9a6c7a414050e5e2f1dbb6071319aa3c870b",
+        "discovery_hash": "675534a79e903d70d5be572f67f4e0d2f23b7715ad861db6af28f1bd9dc937ba"
       }
     },
     {
@@ -3049,9 +3230,11 @@
       "release_date_evidence": "",
       "analysis_meta": {
         "rule_version": "v2-phase1-1",
-        "input_hash": "538b2eda9274763b82a3923bc863f5f7d3f47b1c6f61ce5272b8306303d5efd8",
-        "discovery_hash": "d2b01f02e8bd22e76c30743a61db4d769c02d225cd244b5673c587d9d4509ac0"
-      }
+        "input_hash": "e017c31309cff42bdf91aec479331c3fb089649dbf962b6ccb8fcceba0ac7aa2",
+        "discovery_hash": "be333a92ece783570146830c8aac40d382f4f04adc2b7896900487ad46e2adc4"
+      },
+      "release_date_precision": "",
+      "release_month_day": ""
     },
     {
       "url": "https://www.techadvisor.com/article/3320244/oura-ring-max-5-smart-device-fitness-tracker.html",
@@ -4362,8 +4545,7 @@
       "event_type": "leak",
       "evidence_source": "rss_fulltext",
       "evidence": [
-        "A new leaked render suggests the upcoming Moto G88 could finally break that streak with a fresh coat of paint.",
-        "Trading a signature bump for a square island Evan Blass shared an official-looking render of the phone on X, naming it the Moto G88 in the image’s alt text and noting that Motorola"
+        "A leaked render of the Moto G88 shows a flat, square camera module in place of the sloped bump the company has used since the Moto G85."
       ],
       "reason_zh": "命中爆料、传闻或认证线索，主要报道待发布产品。",
       "provisional": false,
@@ -4376,8 +4558,260 @@
       "release_month_day": "",
       "analysis_meta": {
         "rule_version": "v2-phase1-1",
-        "input_hash": "cd622cdbc768b9c935a3f67737a759394dd5516136859717b67cede4889aa234",
-        "discovery_hash": "991d77382762a353b79900f07f243c614ec6557cee35c5e479c9d9003b9a4bf2"
+        "input_hash": "6ca425c9e4a671d8415e37d5e4c6dd774b7fd15171bcf2116512a6404d615ccf",
+        "discovery_hash": "59b23e06ac2872c39ef75ef87f8d574bbfef886ab29202881b9fcad0237d2e78"
+      }
+    },
+    {
+      "url": "https://www.phonearena.com/news/google-messages-integration-with-gemini-allows-you-to-search-and-summarize-older-texts_id185764",
+      "norm_url": "https://www.phonearena.com/news/google-messages-integration-with-gemini-allows-you-to-search-and-summarize-older-texts_id185764",
+      "title_zh": "",
+      "title_en": "Gemini dives deeper into Google Messages",
+      "summary": "Gemini gets more functionality inside the Google Messages app.",
+      "date": "2026-12-23",
+      "date_display": "2026-12-23",
+      "region": "美国",
+      "source": "PhoneArena",
+      "category": "cat-ai-soft",
+      "category_name": "AI、系统与软件",
+      "lifecycle": "other",
+      "is_featured": false,
+      "img": "https://m-cdn.phonearena.com/images/article/185764-two/Gemini-dives-deeper-into-Google-Messages.webp?1798080926",
+      "product_stage": "unknown",
+      "event_type": "other",
+      "evidence_source": "rss_summary",
+      "evidence": [
+        "Gemini gets more functionality inside the Google Messages app."
+      ],
+      "reason_zh": "主要报道软件或 AI 服务，归为非硬件资讯。",
+      "provisional": true,
+      "fetch_status": "ok",
+      "release_date": "",
+      "release_date_kind": "",
+      "release_date_source": "",
+      "release_date_evidence": "",
+      "release_date_precision": "",
+      "release_month_day": "",
+      "analysis_meta": {
+        "rule_version": "v2-phase1-1",
+        "input_hash": "bfc5a377b5f405e0e25cea83baf9232cfdefd9720ecaf650ed0ac97d8ce1e105",
+        "discovery_hash": "b45f7a337b1ae3edeb9b38de732b29bef68472265806efcdf58ee163f23c5ff7"
+      }
+    },
+    {
+      "url": "https://www.phonearena.com/news/galaxy-s26-ultra-owners-may-soon-check-ev-battery-and-range-in-samsung-wallet_id185766",
+      "norm_url": "https://www.phonearena.com/news/galaxy-s26-ultra-owners-may-soon-check-ev-battery-and-range-in-samsung-wallet_id185766",
+      "title_zh": "",
+      "title_en": "Galaxy S26 Ultra owners may soon check EV battery and range in Samsung Wallet",
+      "summary": "The Vehicle Status feature links your digital car key to SmartThings to pull the numbers in.",
+      "date": "2026-12-23",
+      "date_display": "2026-12-23",
+      "region": "美国",
+      "source": "PhoneArena",
+      "category": "cat-other",
+      "category_name": "其他科技资讯",
+      "lifecycle": "old",
+      "is_featured": false,
+      "img": "https://m-cdn.phonearena.com/images/article/185766-two/Galaxy-S26-Ultra-owners-may-soon-check-EV-battery-and-range-in-Samsung-Wallet.webp?1798072877",
+      "product_stage": "unknown",
+      "event_type": "other",
+      "evidence_source": "rss_summary",
+      "evidence": [
+        "The Vehicle Status feature links your digital car key to SmartThings to pull the numbers in."
+      ],
+      "reason_zh": "缺少一致的产品阶段线索，保留原分类并标记待复核。",
+      "provisional": true,
+      "fetch_status": "ok",
+      "release_date": "",
+      "release_date_kind": "",
+      "release_date_source": "",
+      "release_date_evidence": "",
+      "release_date_precision": "",
+      "release_month_day": "",
+      "analysis_meta": {
+        "rule_version": "v2-phase1-1",
+        "input_hash": "4391dd9f664990d13288456acf4cdfec8e5067929b7289a2f120697565a22813",
+        "discovery_hash": "12772ad6372cea3bac3c217ef99795a12f32c9eb97884ca80e5e33216f5f2ff2"
+      }
+    },
+    {
+      "url": "https://www.phonearena.com/news/amazons-kindle-app-for-android-gets-recaps-and-ask-this-book-but-still-lags-behind-iphone-version_id185765",
+      "norm_url": "https://www.phonearena.com/news/amazons-kindle-app-for-android-gets-recaps-and-ask-this-book-but-still-lags-behind-iphone-version_id185765",
+      "title_zh": "",
+      "title_en": "Amazon's Kindle app for Android gets Recaps and Ask this Book, but still lags behind iPhone version",
+      "summary": "he most spoiler-careful one is still an iPhone and Kindle exclusive.",
+      "date": "2026-12-23",
+      "date_display": "2026-12-23",
+      "region": "美国",
+      "source": "PhoneArena",
+      "category": "cat-tablet",
+      "category_name": "平板与阅读器",
+      "lifecycle": "other",
+      "is_featured": false,
+      "img": "https://m-cdn.phonearena.com/images/article/185765-two/Amazons-Kindle-app-for-Android-gets-Recaps-and-Ask-this-Book-but-still-lags-behind-iPhone-version.webp?1798069487",
+      "product_stage": "unknown",
+      "event_type": "other",
+      "evidence_source": "rss_summary",
+      "evidence": [
+        "he most spoiler-careful one is still an iPhone and Kindle exclusive."
+      ],
+      "reason_zh": "缺少一致的产品阶段线索，保留原分类并标记待复核。",
+      "provisional": true,
+      "fetch_status": "ok",
+      "release_date": "",
+      "release_date_kind": "",
+      "release_date_source": "",
+      "release_date_evidence": "",
+      "release_date_precision": "",
+      "release_month_day": "",
+      "analysis_meta": {
+        "rule_version": "v2-phase1-1",
+        "input_hash": "37e9885c267296b5c6a7add952c73ff7361e3b985e37dc1872b42b069a174e7f",
+        "discovery_hash": "20175a2aa0b1812d01133d3ef0a8820d900804f79f5bd27fe4d16dc14cf5f55e"
+      }
+    },
+    {
+      "url": "https://www.phonearena.com/news/new-nothing-phone-4c-leak-points-to-the-cheapest-nothing-phone-yet_id185763",
+      "norm_url": "https://www.phonearena.com/news/new-nothing-phone-4c-leak-points-to-the-cheapest-nothing-phone-yet_id185763",
+      "title_zh": "",
+      "title_en": "New Nothing Phone (4c) leak points to the cheapest Nothing phone yet",
+      "summary": "The rumored model drops the Glyph lights and the transparent back to get under $269.",
+      "date": "2026-12-23",
+      "date_display": "2026-12-23",
+      "region": "美国",
+      "source": "PhoneArena",
+      "category": "cat-phone",
+      "category_name": "手机",
+      "lifecycle": "new",
+      "is_featured": false,
+      "img": "https://m-cdn.phonearena.com/images/article/185763-two/New-Nothing-Phone-4c-leak-points-to-the-cheapest-Nothing-phone-yet.webp?1798066192",
+      "product_stage": "upcoming",
+      "event_type": "leak",
+      "evidence_source": "rss_summary",
+      "evidence": [
+        "The rumored model drops the Glyph lights and the transparent back to get under $269."
+      ],
+      "reason_zh": "命中爆料、传闻或认证线索，主要报道待发布产品。",
+      "provisional": true,
+      "fetch_status": "ok",
+      "release_date": "",
+      "release_date_kind": "",
+      "release_date_source": "",
+      "release_date_evidence": "",
+      "release_date_precision": "",
+      "release_month_day": "",
+      "analysis_meta": {
+        "rule_version": "v2-phase1-1",
+        "input_hash": "2098863a3886b10d73d3dd79c02c8076b6a3f42b9d93d3c60b585056036dc60a",
+        "discovery_hash": "109a9c8fc6e0d7268c57278242932b2aea8754197e2de04150d407326db87716"
+      }
+    },
+    {
+      "url": "https://www.phonearena.com/news/spotify-on-your-android-phone-could-get-a-feature-to-clean-up-those-forgotten-playlists_id185762",
+      "norm_url": "https://www.phonearena.com/news/spotify-on-your-android-phone-could-get-a-feature-to-clean-up-those-forgotten-playlists_id185762",
+      "title_zh": "",
+      "title_en": "Spotify on your Android phone could get a feature to clean up those forgotten playlists",
+      "summary": "The tool finds playlists you have not played in three years and deletes them in bulk.",
+      "date": "2026-12-23",
+      "date_display": "2026-12-23",
+      "region": "美国",
+      "source": "PhoneArena",
+      "category": "cat-phone",
+      "category_name": "手机",
+      "lifecycle": "old",
+      "is_featured": false,
+      "img": "https://m-cdn.phonearena.com/images/article/185762-two/Spotify-on-your-Android-phone-could-get-a-feature-to-clean-up-those-forgotten-playlists.webp?1798061779",
+      "product_stage": "unknown",
+      "event_type": "other",
+      "evidence_source": "rss_summary",
+      "evidence": [
+        "The tool finds playlists you have not played in three years and deletes them in bulk."
+      ],
+      "reason_zh": "缺少一致的产品阶段线索，保留原分类并标记待复核。",
+      "provisional": true,
+      "fetch_status": "ok",
+      "release_date": "",
+      "release_date_kind": "",
+      "release_date_source": "",
+      "release_date_evidence": "",
+      "release_date_precision": "",
+      "release_month_day": "",
+      "analysis_meta": {
+        "rule_version": "v2-phase1-1",
+        "input_hash": "be69a11c396a0e2d2c641be9d1b18389b48fa1ca9459d9ce7eb6d4c0ef6c666e",
+        "discovery_hash": "a5720549fdb4692b26b4f70dce72b24a3ed484b99d7cfaa9a9fd1ab6070ba3c1"
+      }
+    },
+    {
+      "url": "https://www.phonearena.com/news/iphone-users-can-now-get-help-coordinating-imessage-group-chats-from-an-unlikely-source_id185760",
+      "norm_url": "https://www.phonearena.com/news/iphone-users-can-now-get-help-coordinating-imessage-group-chats-from-an-unlikely-source_id185760",
+      "title_zh": "",
+      "title_en": "iPhone users can now get help coordinating iMessage group chats from an unlikely source",
+      "summary": "Grok Bot has moved into iMessage, and it settles your group chat's plans with a quick poll.",
+      "date": "2026-12-23",
+      "date_display": "2026-12-23",
+      "region": "美国",
+      "source": "PhoneArena",
+      "category": "cat-phone",
+      "category_name": "手机",
+      "lifecycle": "old",
+      "is_featured": false,
+      "img": "https://m-cdn.phonearena.com/images/article/185760-two/iPhone-users-can-now-get-help-coordinating-iMessage-group-chats-from-an-unlikely-source.webp?1798055723",
+      "product_stage": "unknown",
+      "event_type": "other",
+      "evidence_source": "rss_summary",
+      "evidence": [
+        "Grok Bot has moved into iMessage, and it settles your group chat's plans with a quick poll."
+      ],
+      "reason_zh": "缺少一致的产品阶段线索，保留原分类并标记待复核。",
+      "provisional": true,
+      "fetch_status": "ok",
+      "release_date": "",
+      "release_date_kind": "",
+      "release_date_source": "",
+      "release_date_evidence": "",
+      "release_date_precision": "",
+      "release_month_day": "",
+      "analysis_meta": {
+        "rule_version": "v2-phase1-1",
+        "input_hash": "73545c71e19ffc59875ed6e7772ac561cdfbf9fab57f63c984dbb3cc222b6c63",
+        "discovery_hash": "80bb118b32f2b163ede74d1d90cf0207eba7813f839d9f2683deba13a393bd04"
+      }
+    },
+    {
+      "url": "https://www.phonearena.com/news/iphone-duo-2-could-get-iphone-18-pro-inspired-upgrade_id185759",
+      "norm_url": "https://www.phonearena.com/news/iphone-duo-2-could-get-iphone-18-pro-inspired-upgrade_id185759",
+      "title_zh": "",
+      "title_en": "Latest iPhone Duo 2 leak hints at a dramatic iPhone 18 Pro-inspired upgrade",
+      "summary": "The iPhone Duo 2 could see a major design makeover.",
+      "date": "2026-12-23",
+      "date_display": "2026-12-23",
+      "region": "美国",
+      "source": "PhoneArena",
+      "category": "cat-phone",
+      "category_name": "手机",
+      "lifecycle": "new",
+      "is_featured": false,
+      "img": "https://m-cdn.phonearena.com/images/article/185759-two/Latest-iPhone-Duo-2-leak-hints-at-a-dramatic-iPhone-18-Pro-inspired-upgrade.webp?1798052970",
+      "product_stage": "upcoming",
+      "event_type": "leak",
+      "evidence_source": "rss_summary",
+      "evidence": [
+        "The iPhone Duo 2 could see a major design makeover."
+      ],
+      "reason_zh": "命中爆料、传闻或认证线索，主要报道待发布产品。",
+      "provisional": true,
+      "fetch_status": "ok",
+      "release_date": "",
+      "release_date_kind": "",
+      "release_date_source": "",
+      "release_date_evidence": "",
+      "release_date_precision": "",
+      "release_month_day": "",
+      "analysis_meta": {
+        "rule_version": "v2-phase1-1",
+        "input_hash": "b11e29895c69ca744712ccd844433b04e86c4a5cf418daf4f04e7d251cbf7791",
+        "discovery_hash": "b98acd6fff1b65d4420766f99db4eeb795cd0695da10e16e97fa5e8b4dec4580"
       }
     },
     {
@@ -19572,13 +20006,15 @@
       "fetch_status": "ok",
       "analysis_meta": {
         "rule_version": "v2-phase1-1",
-        "input_hash": "814142dbd58bd597486266a9566102adfdd5fc167a762daf7004d220fad992bd",
-        "discovery_hash": "a10d3ddd828e128a8735c22c74376962879cc79455f7046e01317fec09d6d5b5"
+        "input_hash": "8b424de8f8b9983f3323c6fb7a0129d6f92a2d8e9425aa22d178987290f20385",
+        "discovery_hash": "f078734005eeae315c669a0459018f67c433e2be4c51b08e557bacd6dc4f91fa"
       },
       "release_date": "",
       "release_date_kind": "",
       "release_date_source": "",
-      "release_date_evidence": ""
+      "release_date_evidence": "",
+      "release_date_precision": "",
+      "release_month_day": ""
     },
     {
       "url": "https://www.techadvisor.com/article/3315919/tech-advisor-awards-2026-2027-flop.html",

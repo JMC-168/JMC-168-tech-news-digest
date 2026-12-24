@@ -1,0 +1,236 @@
+"""Read-only curated overrides + deterministic article aggregation for the nine-column table."""
+from collections import Counter
+import csv
+import hashlib
+import html
+import io
+import json
+from pathlib import Path
+import re
+from urllib.parse import urlparse
+
+from model_extraction import extract_models, model_matches, normalized
+from release_dates import date_display, valid_date, valid_month_day
+
+ROOT = Path(__file__).resolve().parents[1]
+OVERRIDES_PATH = ROOT / 'data/new_products.json'
+MODEL_CONFIG_PATH = ROOT / 'data/model_config.json'
+HEADERS = ['产品', '产品类目', '阶段/时间', '美国机会', '尺寸/屏幕', '首选配件', '开发建议', '发现来源', '核验来源']
+STAGES = {'upcoming':'即将发布', 'just_released':'刚刚发布'}
+PENDING = '暂未官方确认（待核验）'
+NO_DIMENSIONS = '暂无可靠整机尺寸'
+SITE_SHORT = {'Notebookcheck':'NC', 'PhoneArena':'PA', 'Android Headlines':'AH', 'Tech Advisor':'TA'}
+
+
+def load_overrides(path=OVERRIDES_PATH):
+    path = Path(path)
+    data = json.loads(path.read_text(encoding='utf-8')) if path.exists() else {'schema_version':1, 'products':{}}
+    if not isinstance(data.get('products'), dict) or not all(isinstance(v, dict) for v in data['products'].values()):
+        raise ValueError('new_products.json products must be an object keyed by stable model ID')
+    return data
+
+
+def safe_url(value):
+    value = str(value or '').strip()
+    parsed = urlparse(value)
+    return value if parsed.scheme in ('http','https') and parsed.hostname and not parsed.username and not parsed.password else ''
+
+
+def key_for(value):
+    return ':'.join(normalized(part) for part in str(value).split(':'))
+
+
+def discovery_key(item):
+    # Different slugs for one Notebookcheck article ID represent one discovery link.
+    match = re.search(r'(\d+\.\d+)\.html', item['url']) if item.get('source') == 'Notebookcheck' else None
+    return 'notebookcheck:' + match[1] if match else item.get('norm_url', item['url']).strip().lower().rstrip('/')
+
+
+def candidate(item):
+    return (item.get('product_stage') in STAGES and item.get('event_type') not in ('deal','update','regional_launch')
+            and item.get('category') not in ('cat-ai-soft','cat-deals-carrier')
+            and item.get('lifecycle') != 'old')
+
+
+def article_date(item, model, only_model):
+    """Reuse the existing date validator and its precision; never use publication time."""
+    value = date_display(item)
+    if not value:
+        return ''
+    proof = item.get('release_date_evidence', '')
+    if not model_matches(model, proof) and not only_model:
+        return ''
+    # A named unrelated model must not donate a date even in a one-model extraction.
+    if not model_matches(model, proof):
+        return ''
+    suffix = '（原文未注明年份）' if not item.get('release_date') else ''
+    return ('首销：' if item.get('release_date_kind') == 'first_sale' else '发布：') + value + suffix
+
+
+def recommendations(name, category, verified):
+    name = name.lower()
+    advice = '先核对实物尺寸与接口，暂不开硬壳模' if not verified else '先打样核对实物、公差与开孔，再评估开模'
+    if re.search(r'exynos|modem|chipset|processor', name):
+        return '芯片非整机，暂不推荐外壳配件', '等待采用该芯片的具体整机型号'
+    if category == 'cat-phone':
+        return ('折叠壳、外屏膜、内屏软膜' if re.search(r'razr|duo|fold|flip', name) else '手机壳、屏幕膜、镜头膜'), advice
+    if category == 'cat-wearable':
+        if 'ring' in name:
+            return '戒指保护套、充电底座收纳', '先核对外径、充电方式和佩戴公差'
+        if 'pin' in name or 'sensor' in name:
+            return '夹扣、挂绳、收纳袋', '先确认佩戴方式及固定结构，暂不开模'
+        return '表带、表壳、屏幕膜', advice
+    if category == 'cat-tablet':
+        return '保护套、屏幕膜、键盘套', advice
+    if category == 'cat-audio':
+        return ('耳机收纳包、防尘罩' if re.search(r'headphone|wh\d', name) else '收纳包、保护套'), advice
+    if category == 'cat-pc':
+        if re.search(r'\b(?:pg|xg)\d|ultragear|\d{2}gx', name):
+            return '防尘罩、线材收纳', '先核对支架接口与外形，暂不做结构件'
+        if re.search(r'fnph|mini.?pc', name):
+            return '防尘罩、桌面支架', advice
+        return '内胆包、屏幕膜', advice
+    if category == 'cat-gaming':
+        if re.search(r'keyboard|mkb', name):
+            return '键盘防尘罩、收纳包', advice
+        return '收纳包、屏幕膜、防滑贴', advice
+    if category == 'cat-home-mobility':
+        return '收纳包、安装支架（需确认形态）', advice
+    return '先确认硬件形态，再评估配件', advice
+
+
+def manual_time(record):
+    if 'release_time' in record:
+        return str(record['release_time'] or '')
+    if valid_date(record.get('release_date')):
+        return ('预计发布：' if record.get('release_date_estimated') else '发布：') + record['release_date']
+    if valid_month_day(record.get('release_month_day')):
+        month, day = map(int, record['release_month_day'].split('-'))
+        return f'发布：{month}月{day}日（原文未注明年份）'
+    return ''
+
+
+def build_products(items, overrides, categories, config=None):
+    config = config or json.loads(MODEL_CONFIG_PATH.read_text(encoding='utf-8'))
+    curated = overrides['products']
+    alias_index = {}
+    for raw_key, record in curated.items():
+        canonical = key_for(raw_key)
+        for alias in [raw_key, record.get('name','')] + record.get('aliases', []):
+            if not alias:
+                continue
+            key = key_for(alias)
+            if key in alias_index and alias_index[key] != canonical:
+                raise ValueError('Conflicting curated model aliases: ' + alias)
+            alias_index[key] = canonical
+    records = {key_for(key):value for key,value in curated.items()}
+    products, unresolved = {}, []
+    for item in items:
+        if not candidate(item):
+            continue
+        text = '\n'.join([item.get('summary','')] + item.get('evidence',[]))
+        models = extract_models(item, text, config)
+        if not models:
+            unresolved.append({'url':item['url'], 'title':item.get('title_zh') or item.get('title_en',''), 'source':item.get('source','')})
+        for model in models:
+            key = alias_index.get(key_for(model['id']), alias_index.get(key_for(model['name']), model['id']))
+            product = products.setdefault(key, {'id':key, 'name':model['name'], 'stage':item['product_stage'], 'categories':[], 'sources':{}, 'times':[]})
+            product['categories'].append(item['category'])
+            if item['product_stage'] == 'just_released':
+                product['stage'] = 'just_released'
+            link = safe_url(item['url'])
+            if link:
+                product['sources'].setdefault(discovery_key(item), {'url':link, 'source':item.get('source',''), 'date':item.get('date',''), 'title':item.get('title_en') or item.get('title_zh','')})
+            timing = article_date(item, model, len(models)==1)
+            if timing:
+                product['times'].append(timing)
+    # Curated entries survive the rolling article window unless explicitly hidden.
+    for key, record in records.items():
+        if key not in products and record.get('name') and record.get('include_without_articles',True) and record.get('product_stage') in STAGES:
+            products[key] = {'id':key, 'name':record['name'], 'stage':record['product_stage'], 'categories':[], 'sources':{}, 'times':[]}
+    result = []
+    for key, product in products.items():
+        record = records.get(key,{})
+        if record.get('hidden'):
+            continue
+        product['name'] = record.get('name') or product['name']
+        category = record.get('category') or (Counter(product['categories']).most_common(1)[0][0] if product['categories'] else 'cat-other')
+        product['category_id'] = category if category in categories else 'cat-other'
+        product['category'] = categories[product['category_id']]
+        product['stage'] = record.get('product_stage') if record.get('product_stage') in STAGES else product['stage']
+        product['stage_label'] = STAGES[product['stage']]
+        product['times'] = list(dict.fromkeys(product['times']))
+        # Explicit empty curated values intentionally suppress an automatic value.
+        if any(field in record for field in ('release_time','release_date','release_month_day')):
+            product['timing'] = manual_time(record)
+        else:
+            product['timing'] = '；'.join(product['times'])
+        product['sources'] = sorted(product['sources'].values(), key=lambda s:(s['date'],s['source'],s['url']), reverse=True)
+        product['verify_links'] = [dict(v,url=safe_url(v.get('url'))) for v in record.get('verification_sources',[]) if safe_url(v.get('url'))]
+        product['verified'] = record.get('verification_status') == 'verified' and bool(product['verify_links'])
+        product['verified_fields'] = record.get('verified_fields',[]) if product['verified'] else []
+        product['verify_note'] = str(record.get('verification_note','')) if product['verified'] else PENDING
+        dimensions = str(record.get('dimensions') or NO_DIMENSIONS) if product['verified'] else NO_DIMENSIONS
+        screen = str(record.get('screen') or '') if product['verified'] else ''
+        product['dimensions'] = dimensions + ('；'+screen if screen else '')
+        product['us_opportunity'] = str(record.get('us_opportunity') or '★★☆☆☆（仅作适配观察，美国上市未确认）')
+        accessories, advice = recommendations(product['name'], product['category_id'], product['verified'])
+        product['preferred_accessories'] = str(record.get('preferred_accessories', accessories))
+        product['development_advice'] = str(record.get('development_advice', advice))
+        product['csv_cells'] = csv_cells(product)
+        product['search'] = ' '.join(product['csv_cells'] + [s['title'] for s in product['sources']]).lower()
+        del product['categories']
+        result.append(product)
+    return {'products':sorted(result,key=lambda p:(p['stage']!='just_released',p['name'].casefold())), 'unresolved':unresolved}
+
+
+def csv_cells(product):
+    status = '已核验' if product['verified'] else PENDING
+    verification = status + ('；'+product['verify_note'] if product['verify_note'] and product['verify_note'] != status else '')
+    verification += '\n'+'\n'.join(s.get('label','核验来源')+' '+s['url'] for s in product['verify_links'])
+    return [product['name'], product['category'], product['stage_label']+('；'+product['timing'] if product['timing'] else ''), product['us_opportunity'], product['dimensions'], product['preferred_accessories'], product['development_advice'], '\n'.join(s['source']+' · '+s['date']+' '+s['url'] for s in product['sources']), verification.strip()]
+
+
+def export_csv(products):
+    output = io.StringIO(newline='')
+    writer = csv.writer(output, lineterminator='\r\n')
+    writer.writerow(HEADERS)
+    for product in products:
+        writer.writerow(["'"+value if value[:1] in ('=','+','-','@') else value for value in product['csv_cells']])
+    return '\ufeff'+output.getvalue()
+
+
+def fingerprint(overrides, config=None):
+    config = config or json.loads(MODEL_CONFIG_PATH.read_text(encoding='utf-8'))
+    return hashlib.sha256(json.dumps([overrides,config],ensure_ascii=False,sort_keys=True,separators=(',',':')).encode()).hexdigest()
+
+
+def script_json(value):
+    return json.dumps(value,ensure_ascii=False,separators=(',',':')).replace('&','\\u0026').replace('<','\\u003c').replace('>','\\u003e')
+
+
+def render_rows(products):
+    esc = lambda value: html.escape(str(value),quote=True)
+    def link(source,label,cls=''):
+        return f'<a class="{cls}" href="{esc(source["url"])}" target="_blank" rel="noopener noreferrer" title="{esc(source.get("title",source.get("label","")))}">{esc(label)}</a>'
+    rows=[]
+    for product in products:
+        sources=product['sources']
+        if len(sources)==1:
+            source_html=link(sources[0],sources[0]['source']+' · '+sources[0]['date']+' ↗','np-src-single')
+        elif sources:
+            inner=''.join(link(s,s['source']+' · '+s['date']+' ↗')+f'<span>{esc(s["title"])}</span>' for s in sources)
+            sites=' · '.join(dict.fromkeys(SITE_SHORT.get(s['source'],s['source']) for s in sources))
+            source_html=f'<details class="np-src-fold"><summary class="np-src-sum">发现来源 ({len(sources)} 篇) <span aria-hidden="true">▾</span></summary><div class="np-src-body">{inner}</div></details><div class="nm-src-site-meta">{esc(sites)}</div>'
+        else:
+            source_html='<span class="nm-muted">暂无当前窗口报道</span>'
+        verify_class='nm-ver-ok' if product['verified'] else 'nm-ver-pending'
+        verify_label='已核验' if product['verified'] else PENDING
+        verification=f'<span class="nm-ver-badge {verify_class}">{verify_label}</span>'
+        if product['verified_fields']:
+            verification+=f'<small>已核对：{esc("、".join(product["verified_fields"]))}</small>'
+        if product['verified'] and product['verify_note']:
+            verification+=f'<small>{esc(product["verify_note"])}</small>'
+        verification+=''.join(link(v,v.get('label','核验来源')+' ↗','nm-ver-link') for v in product['verify_links'])
+        rows.append(f'<tr data-nm-id="{esc(product["id"])}"><td><strong class="nm-model-name">{esc(product["name"])}</strong><small>{len(sources)} 篇 / {len({s["source"] for s in sources})} 站</small></td><td><span class="nm-cat-pill">{esc(product["category"])}</span></td><td><span class="nm-stage-badge nm-stage-{product["stage"]}">{product["stage_label"]}</span><div>{esc(product["timing"])}</div></td><td>{esc(product["us_opportunity"])}</td><td>{esc(product["dimensions"])}</td><td>{esc(product["preferred_accessories"])}</td><td>{esc(product["development_advice"])}</td><td>{source_html}</td><td>{verification}</td></tr>')
+    return ''.join(rows)

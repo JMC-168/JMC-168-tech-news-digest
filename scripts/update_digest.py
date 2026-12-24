@@ -33,6 +33,7 @@ from bs4 import BeautifulSoup
 from article_analysis import ANALYSIS_FIELDS, enrich_articles, load_config, migrate_legacy
 from release_dates import date_display
 from versioning import bump_version, normalize_version
+import new_products
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 TEMPLATE_PATH = BASE_DIR / "template.html"
@@ -469,7 +470,7 @@ def render_row_item(it: dict[str, Any], dup: dict[str, Any] | None) -> str:
     )
 
 
-def render_html(items: list[dict[str, Any]], clusters: list[dict[str, Any]], version: str | int, output_path: Path, updated_at: str = "") -> None:
+def render_html(items: list[dict[str, Any]], clusters: list[dict[str, Any]], version: str | int, output_path: Path, updated_at: str = "", model_table=None) -> None:
     tpl = TEMPLATE_PATH.read_text(encoding="utf-8")
     items_sorted = sorted(items, key=lambda x: (x.get("date", ""), 1 if x.get("is_featured") else 0), reverse=True)
 
@@ -694,7 +695,18 @@ def render_html(items: list[dict[str, Any]], clusters: list[dict[str, Any]], ver
         )
     hq_cat_grid = "".join(hq_cat_tiles)
 
+    model_table = model_table or {"products":[], "unresolved":[]}
+    models = model_table["products"]
+    model_categories = ''.join(f'<button class="nm-filter-btn nm-cat-btn" data-nm-cat="{cid}" type="button" aria-pressed="false"><span>{esc(name)}</span> (<span class="nm-cat-count">0</span>)</button>' for cid,name,_ in CAT_ORDER)
+    unresolved = ''.join(f'<li><a href="{esc(item["url"])}" target="_blank" rel="noopener noreferrer">{esc(item["title"])}</a> · {esc(item["source"])}</li>' for item in model_table['unresolved'] if new_products.safe_url(item['url']))
     replacements = {
+        "__NEW_MODELS_ROWS__": new_products.render_rows(models),
+        "__NEW_MODELS_JSON__": new_products.script_json(models),
+        "__NEW_MODELS_HEADERS__": new_products.script_json(new_products.HEADERS),
+        "__NEW_MODELS_COUNT__": str(len(models)),
+        "__NEW_MODELS_CATEGORIES__": model_categories,
+        "__NEW_MODELS_UNRESOLVED_COUNT__": str(len(model_table['unresolved'])),
+        "__NEW_MODELS_UNRESOLVED__": unresolved,
         "__DATE_RANGE_SHORT__": short_range,
         "__HOME_BRIEF_INNER__": home_brief_inner,
         "__HQ_LC_ROW__": hq_lc_row,
@@ -739,6 +751,7 @@ def main() -> int:
     parser.add_argument("--output", default=str(DEFAULT_OUTPUT))
     parser.add_argument("--cache-file", type=Path, default=CACHE_PATH)
     parser.add_argument("--version-file", type=Path, default=VERSION_PATH)
+    parser.add_argument("--new-products-file", type=Path, help="只读型号核验覆盖文件；隔离缓存默认从同目录读取")
     parser.add_argument("--analysis-limit", type=int, default=None, help="本次最多请求的 Notebookcheck 正文数")
     parser.add_argument("--analysis-budget", type=float, default=None, help="正文处理总预算（秒）")
     args = parser.parse_args()
@@ -747,6 +760,8 @@ def main() -> int:
         return 1
 
     cache = json.loads(args.cache_file.read_text(encoding="utf-8"))
+    overrides_path = args.new_products_file or (new_products.OVERRIDES_PATH if args.cache_file.resolve() == CACHE_PATH.resolve() else args.cache_file.parent / 'new_products.json')
+    model_overrides = new_products.load_overrides(overrides_path)
     original = json.loads(json.dumps(cache))
     try:
         version = normalize_version(args.version_file.read_text(encoding="utf-8")) if args.version_file.exists() else "15"
@@ -806,6 +821,9 @@ def main() -> int:
 
     cache["schema_version"] = 2
     cache["items"] = sorted(by_url.values(), key=lambda item: item.get("date", ""), reverse=True)
+    model_table = new_products.build_products(cache['items'], model_overrides, CAT_NAME_MAP)
+    if model_table['products'] or model_overrides['products']:
+        cache['new_products_config_hash'] = new_products.fingerprint(model_overrides)
     # Compare material data, ignoring execution-only metadata and clock time.
     def material(data):
         return {key: value for key, value in data.items() if key not in ("last_updated", "last_status")}
@@ -818,11 +836,12 @@ def main() -> int:
         cache["last_status"] = (f"新增 {sum(item['norm_url'] in by_url for item in new_items)} 篇；分析/重试已同步"
                                 if changed else f"手动发布{'主版本' if args.release_level == 'major' else '小版本'} V{version}")
     out_path = Path(args.output)
-    render_html(cache["items"], cache.get("clusters", []), version, out_path, cache.get("last_updated", ""))
+    render_html(cache["items"], cache.get("clusters", []), version, out_path, cache.get("last_updated", ""), model_table)
     if save_update:
         write_atomic(args.cache_file, json.dumps(cache, ensure_ascii=False, indent=2) + "\n")
         write_atomic(args.version_file, f"{version}\n")
     print(f"[DONE] items={len(by_url)}, material_changed={changed}, V{version}, HTML={out_path.stat().st_size} bytes")
+    print(f"[NEW MODELS] models={len(model_table['products'])}, unresolved={len(model_table['unresolved'])}; overrides read-only")
     for warning in warnings:
         print(f"[WARN] {warning}")
     return 0

@@ -3166,6 +3166,29 @@ section, .cat-section, .overview, .fold-panel, #overview, #search-empty {
 .ev-help-panel .ev-legend-table .ev-pill { display: inline-block; margin: 2px 2px 2px 0; }
 .ev-help-panel .ev-legend-note { font-size: 12px; color: #64748b; }
 
+.side-nm-btn { display:flex; align-items:center; justify-content:space-between; width:100%; margin-top:6px; background:#ecfdf5; border:1px solid #a7f3d0; color:#065f46; }
+.side-nm-btn:hover { background:#d1fae5; }.side-nm-btn.is-active { background:#059669; border-color:#059669; color:#fff; }
+.side-nm-pill { padding:1px 7px; border-radius:999px; font-size:11px; background:#d1fae5; color:#065f46; }
+.nm-section { margin:0 0 28px; min-width:0; }
+.nm-toolbar,.nm-toolbar-actions,.nm-filter-bar,.nm-pill-group,.nm-cat-bar,.nm-stats { display:flex; flex-wrap:wrap; align-items:center; gap:8px; }
+.nm-toolbar { justify-content:space-between; margin-bottom:12px; }.nm-title { margin:0; font-size:20px; color:#0f172a; }
+.nm-btn { padding:7px 12px; border:1px solid #cbd5e1; background:#fff; border-radius:8px; color:#334155; font-weight:600; cursor:pointer; }.nm-btn-export { background:#0f766e; color:#fff; border-color:#0f766e; }
+.nm-note { padding:10px 13px; margin:0 0 12px; border:1px solid #fde68a; border-radius:10px; background:#fffbeb; color:#78350f; font-size:12.5px; line-height:1.65; }
+.nm-stats { margin-bottom:12px; color:#64748b; font-size:13px; }
+.nm-filter-bar { padding:12px; margin-bottom:10px; border:1px solid #e2e8f0; border-radius:10px; background:#f8fafc; }
+.nm-filter-btn { padding:5px 10px; border-radius:999px; border:1px solid #cbd5e1; background:#fff; color:#475569; cursor:pointer; font:inherit; font-size:12px; }.nm-filter-btn.is-active { background:#0f766e; color:#fff; border-color:#0f766e; }
+.nm-search-input { flex:1; min-width:220px; padding:8px 12px; border:1px solid #cbd5e1; border-radius:8px; background:#fff; font:inherit; font-size:13px; }.nm-cat-bar { margin-bottom:12px; }
+.nm-table-wrap { overflow-x:auto; scroll-behavior:smooth; overscroll-behavior-x:contain; border:1px solid #e2e8f0; border-radius:12px; background:#fff; }
+.nm-table { width:100%; min-width:1500px; border-collapse:collapse; font-size:13px; line-height:1.6; }
+.nm-table th,.nm-table td { text-align:left; vertical-align:top; padding:13px 12px; border-bottom:1px solid #e2e8f0; border-right:1px solid #e2e8f0; overflow-wrap:anywhere; }.nm-table th { background:#f1f5f9; color:#334155; white-space:nowrap; }.nm-table tr:last-child td { border-bottom:0; }
+.nm-table th:nth-child(1) { min-width:155px; }.nm-table th:nth-child(3) { min-width:155px; }.nm-table th:nth-child(5) { min-width:190px; }.nm-table th:nth-child(8) { min-width:180px; }.nm-table th:nth-child(9) { min-width:180px; }
+.nm-table small,.nm-muted { display:block; color:#64748b; font-size:11px; margin-top:4px; }.nm-table a,.nm-unresolved a { color:#1d4ed8; text-underline-offset:3px; }
+.nm-cat-pill,.nm-stage-badge,.nm-ver-badge { display:inline-block; padding:2px 7px; border-radius:999px; font-size:11px; font-weight:600; }.nm-cat-pill { background:#f1f5f9; border:1px solid #e2e8f0; white-space:nowrap; }.nm-stage-just_released,.nm-ver-ok { background:#dcfce7; color:#166534; }.nm-stage-upcoming { background:#eff6ff; color:#1d4ed8; }.nm-ver-pending { background:#fef3c7; color:#92400e; }
+.np-src-sum { list-style:none; display:inline-flex; gap:5px; padding:3px 9px; border-radius:999px; border:1px solid #cbd5e1; background:#f8fafc; color:#1e40af; cursor:pointer; font-size:12px; white-space:nowrap; }.np-src-sum::-webkit-details-marker { display:none; }.np-src-fold[open] .np-src-sum { background:#eff6ff; border-color:#93c5fd; }
+.np-src-body { display:flex; flex-direction:column; gap:5px; max-height:240px; overflow-y:auto; padding:9px; margin-top:6px; border:1px solid #e2e8f0; border-radius:8px; }.np-src-body span { color:#64748b; font-size:11px; }
+.np-src-single { white-space:nowrap; font-size:12px; }.nm-src-site-meta { white-space:nowrap; color:#64748b; font-size:11px; margin-top:3px; }.nm-ver-link { display:block; margin-top:5px; font-size:12px; }
+.nm-empty { padding:24px; text-align:center; color:#64748b; }.nm-unresolved { padding:12px; margin-top:12px; border-radius:10px; background:#f8fafc; color:#64748b; font-size:13px; }.nm-unresolved summary { cursor:pointer; }.nm-unresolved ul { max-height:280px; overflow-y:auto; }.nm-unresolved li { margin-bottom:8px; }
+@media(max-width:700px) { .nm-search-input { flex-basis:100%; min-width:0; }.nm-toolbar-actions { width:100%; }.nm-note { font-size:12px; } }
 </style>
 </head>
 <body id="top">
@@ -3191,6 +3214,7 @@ section, .cat-section, .overview, .fold-panel, #overview, #search-empty {
 <button aria-pressed="false" class="side-action-btn side-fav-btn" id="side-fav-filter" title="查看当前与往期收藏（完整快照保留 60 天自动清理）" type="button">★ 我的收藏 (<span id="side-fav-count">0</span>)</button>
 </div>
 <button aria-pressed="false" class="side-action-btn side-hot-btn" id="side-hot-btn" title="查看跨站多报与同款热点话题簇" type="button"><span>热点 / 多站报道</span><span class="side-hot-pill" id="side-hot-count">__HOT_CLUSTER_COUNT__ 簇</span></button>
+<button aria-pressed="false" class="side-action-btn side-nm-btn" id="side-newmodels-btn" type="button"><span>新品型号表</span><span class="side-nm-pill">__NEW_MODELS_COUNT__ 款</span></button>
 <button class="side-action-btn side-export-btn" id="side-export-csv" title="导出全部文章与历史收藏（UTF-8 BOM CSV，17 列）" type="button">导出全部 CSV</button>
 <button class="side-action-btn side-reset-btn is-hidden" id="side-reset-btn" type="button">重置筛选</button>
 <div class="side-fav-ttl-note">收藏自动保存快照，保留 60 天到期清理</div>
@@ -3360,6 +3384,16 @@ section, .cat-section, .overview, .fold-panel, #overview, #search-empty {
 <span class="fav-country-label">收藏按国家分类：</span>
 <div class="fav-country-tabs" id="fav-country-tabs"></div>
 </div>
+<section id="newmodels-section" class="nm-section is-view-hidden" aria-label="新品型号表">
+<div class="nm-toolbar"><h2 class="nm-title">新品型号表（去重汇总）</h2><div class="nm-toolbar-actions"><button class="nm-btn nm-btn-export" id="nm-export-csv" type="button" title="导出全部型号，不受表内筛选影响">导出新品表 CSV</button><button class="nm-btn" id="nm-back-home" type="button">← 返回主页</button></div></div>
+<p class="nm-note">自动脚本负责型号抽取、去重与「发现来源」汇总；「核验来源」及官网尺寸需单独联网或人工 / AI 复核。缺项不推测，时间不以文章日期代替；星级仅作配件适配观察，不代表美国上市或销量。表内筛选独立，左侧筛选用于文章；CSV 导出全部型号。</p>
+<div class="nm-stats" id="nm-stats" aria-live="polite"></div>
+<div class="nm-filter-bar"><div class="nm-pill-group" role="group" aria-label="新品表阶段"><button class="nm-filter-btn is-active" data-nm-stage="all" aria-pressed="true" type="button">全部</button><button class="nm-filter-btn" data-nm-stage="just_released" aria-pressed="false" type="button">刚刚发布</button><button class="nm-filter-btn" data-nm-stage="upcoming" aria-pressed="false" type="button">即将发布</button></div><div class="nm-pill-group" role="group" aria-label="新品表核验状态"><button class="nm-filter-btn is-active" data-nm-ver="all" aria-pressed="true" type="button">全部核验</button><button class="nm-filter-btn" data-nm-ver="verified" aria-pressed="false" type="button">已核验</button><button class="nm-filter-btn" data-nm-ver="pending" aria-pressed="false" type="button">待核验</button></div><input class="nm-search-input" id="nm-search-input" type="search" aria-label="在新品型号表中搜索" placeholder="搜索型号、类目、时间或来源…"/></div>
+<div class="nm-cat-bar" role="group" aria-label="新品表产品类目"><button class="nm-filter-btn nm-cat-btn is-active" data-nm-cat="all" aria-pressed="true" type="button"><span>全部类目</span> (<span class="nm-cat-count">__NEW_MODELS_COUNT__</span>)</button>__NEW_MODELS_CATEGORIES__</div>
+<div class="nm-table-wrap" tabindex="0" role="region" aria-label="新品型号表，可横向滚动"><table class="nm-table"><thead><tr><th scope="col">产品</th><th scope="col">产品类目</th><th scope="col">阶段/时间</th><th scope="col">美国机会</th><th scope="col">尺寸/屏幕</th><th scope="col">首选配件</th><th scope="col">开发建议</th><th scope="col">发现来源</th><th scope="col">核验来源</th></tr></thead><tbody id="nm-tbody">__NEW_MODELS_ROWS__</tbody></table></div>
+<p id="nm-empty" class="nm-empty is-hidden" role="status">当前筛选条件下没有匹配的新品型号。</p>
+<details class="nm-unresolved"><summary>待补完整型号的报道（__NEW_MODELS_UNRESOLVED_COUNT__ 篇）</summary><p>仍保留在原有文章类目中，此列表不随表内筛选变化。</p><ul>__NEW_MODELS_UNRESOLVED__</ul></details>
+</section>
 __CAT_SECTIONS_HTML__
 
 
@@ -3388,7 +3422,7 @@ __CAT_SECTIONS_HTML__
     var TTL_DAYS = 60;
     var TTL_MS = TTL_DAYS * 24 * 60 * 60 * 1000;
 
-    // Explicit 4-view state machine: "home" | "browse" | "fav" | "hot"
+    // Independent article views and a newmodels table; original filters stay available.
     var hotScope = "all";
     var hotHighlightIdx = -1;
     var viewMode = "home";
@@ -3424,6 +3458,12 @@ __CAT_SECTIONS_HTML__
     var sideHomeBtn = document.getElementById("side-home-btn");
     var sideFavBtn = document.getElementById("side-fav-filter");
     var sideHotBtn = document.getElementById("side-hot-btn");
+    var sideNmBtn = document.getElementById("side-newmodels-btn");
+    var nmSection = document.getElementById("newmodels-section");
+    var nmData = __NEW_MODELS_JSON__;
+    var nmHeaders = __NEW_MODELS_HEADERS__;
+    var nmStage = "all", nmVerification = "all", nmCategory = "all", nmQuery = "";
+    var nmRows = Array.prototype.slice.call(document.querySelectorAll("#nm-tbody tr[data-nm-id]"));
     var sideHotCount = document.getElementById("side-hot-count");
     var hotSection = document.getElementById("hot-section");
     var hotClustersEl = document.getElementById("hot-clusters");
@@ -4015,6 +4055,34 @@ __CAT_SECTIONS_HTML__
       );
     }
 
+    function renderNewModels() {
+      if (!nmSection) return;
+      nmSection.classList.toggle("is-view-hidden", viewMode !== "newmodels");
+      sideNmBtn.classList.toggle("is-active", viewMode === "newmodels");
+      sideNmBtn.setAttribute("aria-pressed", viewMode === "newmodels" ? "true" : "false");
+      var tokens = parseTokens(nmQuery);
+      var base = nmData.filter(function (p) {
+        return (nmStage === "all" || p.stage === nmStage) && (nmVerification === "all" || (p.verified ? "verified" : "pending") === nmVerification) && matchesTokens(p.search, tokens);
+      });
+      var ids = {};
+      base.forEach(function (p) { if (nmCategory === "all" || p.category_id === nmCategory) ids[p.id] = true; });
+      nmRows.forEach(function (row) { row.classList.toggle("is-hidden", !ids[row.getAttribute("data-nm-id")]); });
+      Array.prototype.forEach.call(document.querySelectorAll("[data-nm-cat]"), function (btn) {
+        var key = btn.getAttribute("data-nm-cat");
+        btn.querySelector(".nm-cat-count").textContent = String(base.filter(function (p) { return key === "all" || p.category_id === key; }).length);
+      });
+      [["data-nm-stage",nmStage],["data-nm-ver",nmVerification],["data-nm-cat",nmCategory]].forEach(function (pair) {
+        Array.prototype.forEach.call(document.querySelectorAll("["+pair[0]+"]"), function (btn) {
+          var active = btn.getAttribute(pair[0]) === pair[1];
+          btn.classList.toggle("is-active", active); btn.setAttribute("aria-pressed", active ? "true" : "false");
+        });
+      });
+      var sourceSet = {};
+      nmData.forEach(function (p) { p.sources.forEach(function (s) { sourceSet[s.url.toLowerCase()] = true; }); });
+      document.getElementById("nm-stats").textContent = "显示 " + Object.keys(ids).length + " / " + nmData.length + " 款 · 合并 " + Object.keys(sourceSet).length + " 篇报道 · 已核验 " + nmData.filter(function (p) { return p.verified; }).length + " 款";
+      document.getElementById("nm-empty").classList.toggle("is-hidden", Object.keys(ids).length > 0);
+    }
+
     function renderAll() {
       pruneExpiredFavs();
       syncFavButtonsAndCounts();
@@ -4224,6 +4292,7 @@ __CAT_SECTIONS_HTML__
       renderFavCountryBar();
       var visibleHist = renderHistoryFavs(tokens);
       var visibleHotItems = renderHotSection(tokens);
+      renderNewModels();
 
       stageButtons.forEach(function (btn) {
         var key = btn.getAttribute("data-stage-filter");
@@ -4341,7 +4410,7 @@ __CAT_SECTIONS_HTML__
     }
 
     function enterBrowseIfHome() {
-      if (viewMode === "home") {
+      if (viewMode === "home" || viewMode === "newmodels") {
         viewMode = "browse";
         scrollTopNow();
       }
@@ -4412,7 +4481,7 @@ __CAT_SECTIONS_HTML__
     if (searchInput) {
       searchInput.addEventListener("input", function () {
         currentQuery = searchInput.value || "";
-        if (currentQuery.trim().length > 0 && viewMode === "home") {
+        if (currentQuery.trim().length > 0 && (viewMode === "home" || viewMode === "newmodels")) {
           viewMode = "browse";
           scrollTopNow();
         }
@@ -4624,7 +4693,7 @@ __CAT_SECTIONS_HTML__
       homeSearchInput.addEventListener("input", function () {
         currentQuery = homeSearchInput.value || "";
         if (searchInput) searchInput.value = currentQuery;
-        if (currentQuery.trim().length > 0 && viewMode === "home") {
+        if (currentQuery.trim().length > 0 && (viewMode === "home" || viewMode === "newmodels")) {
           viewMode = "browse";
           selectedCatId = "all";
           scrollTopNow();
@@ -4703,6 +4772,31 @@ __CAT_SECTIONS_HTML__
     if (sideHotBtn) {
       sideHotBtn.addEventListener("click", function () { openHotView("all", -1); });
     }
+    if (sideNmBtn) sideNmBtn.addEventListener("click", function () {
+      nmStage = "all"; nmVerification = "all"; nmCategory = "all"; nmQuery = "";
+      document.getElementById("nm-search-input").value = "";
+      resetAllFilters("newmodels");
+      var drawer = document.getElementById("side-collapsible"), drawerBtn = document.getElementById("mobile-filter-btn");
+      if (drawer) drawer.classList.remove("is-open");
+      if (drawerBtn) { drawerBtn.classList.remove("is-open"); drawerBtn.setAttribute("aria-expanded","false"); }
+    });
+    document.getElementById("nm-back-home").addEventListener("click", function () { resetAllFilters("home"); });
+    [["data-nm-stage",function (v) { nmStage=v; }],["data-nm-ver",function (v) { nmVerification=v; }],["data-nm-cat",function (v) { nmCategory=v; }]].forEach(function (pair) {
+      Array.prototype.forEach.call(document.querySelectorAll("["+pair[0]+"]"), function (btn) { btn.addEventListener("click", function () { pair[1](btn.getAttribute(pair[0])); renderNewModels(); }); });
+    });
+    document.getElementById("nm-search-input").addEventListener("input", function () { nmQuery=this.value; renderNewModels(); });
+    document.getElementById("nm-export-csv").addEventListener("click", function () {
+      function cell(value) {
+        value=String(value == null ? "" : value);
+        if (/^[=+\-@]/.test(value)) value="'"+value;
+        return '"'+value.replace(/"/g,'""')+'"';
+      }
+      var rows=[nmHeaders].concat(nmData.map(function (p) { return p.csv_cells; }));
+      var csv="\uFEFF"+rows.map(function (row) { return row.map(cell).join(","); }).join("\r\n")+"\r\n";
+      var blob=new Blob([csv],{type:"text/csv;charset=utf-8;"});
+      var url=URL.createObjectURL(blob), a=document.createElement("a");
+      a.href=url; a.download="新品型号表.csv"; document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url);
+    });
     if (hbAllHotBtn) {
       hbAllHotBtn.addEventListener("click", function () { openHotView("all", -1); });
     }

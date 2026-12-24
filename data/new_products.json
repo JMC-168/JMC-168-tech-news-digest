@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "description": "手工/单独联网复核的型号覆盖。构建仅仅读取本文件，自动采集不得写入或清理。核验范围按 verified_fields 说明，不代表未列字段全部确认。",
+  "products": {
+    "apple:iphoneduo": {
+      "name": "Apple iPhone Duo",
+      "aliases": [
+        "iPhone Duo"
+      ],
+      "category": "cat-phone",
+      "product_stage": "just_released",
+      "dimensions": "展开 164.6 × 117.8 × 5.2 mm；折叠 84.1 × 117.8 × 11.3 mm",
+      "screen": "内屏 7.6 英寸；外屏 5.4 英寸",
+      "us_opportunity": "★★☆☆☆（仅作适配观察，美国上市未确认）",
+      "preferred_accessories": "折叠壳、外屏膜、内屏软膜",
+      "development_advice": "先打样核对铰链、开孔与公差，实物验证后再评估开模",
+      "verification_status": "verified",
+      "verified_fields": [
+        "型号",
+        "机身三围",
+        "屏幕"
+      ],
+      "verification_note": "核验范围为型号与规格；官网未给出本表可用的准确发布日期。",
+      "verification_sources": [
+        {
+          "label": "Apple 官方技术规格",
+          "url": "https://support.apple.com/en-us/148588"
+        }
+      ],
+      "verified_at": "2026-12-24"
+    },
+    "positivo:visiontab11harrypotteredition": {
+      "name": "Positivo Vision Tab 11 Harry Potter Edition",
+      "aliases": [
+        "Vision Tab 11 Harry Potter"
+      ],
+      "category": "cat-tablet",
+      "product_stage": "just_released",
+      "dimensions": "",
+      "screen": "11 英寸屏幕",
+      "preferred_accessories": "平板保护套、屏幕膜、触控笔收纳",
+      "development_advice": "仅屏幕已核对，整机三围与开孔仍需实物验证，暂不开硬壳模",
+      "verification_status": "verified",
+      "verified_fields": [
+        "型号",
+        "屏幕"
+      ],
+      "verification_note": "仅核对型号与屏幕；报道月日不补年份，整机三围未核实。",
+      "verification_sources": [
+        {
+          "label": "Positivo 官方商品页",
+          "url": "https://loja.meupositivo.com.br/tablet-positivo-vision-tab-11-harry-potter-4-gb-128-gb-tela-11-fhd-ips-13-mp-3802001/p"
+        }
+      ],
+      "verified_at": "2026-12-24"
+    }
+  }
+}

@@ -137,6 +137,67 @@ async function main() {
   const legacyRow = rows.find(row=>row[10]===old.url);
   assert.equal(legacyRow[14],'旧规则');
   assert.equal(legacyRow[12],'尚待确认');
-  console.log(`[PASS] DOM interactions: ${articles.length} articles; hot bulk favorites, evidence snapshots, legacy/expired favorites, mobile badge, English title, unfiltered 17-column CSV`);
+  click(document.getElementById('side-newmodels-btn'));
+  assert.equal(window.__v15State().viewMode,'newmodels');
+  assert.ok(!document.getElementById('newmodels-section').classList.contains('is-view-hidden'));
+  assert.ok(document.getElementById('overview').classList.contains('is-view-hidden'));
+  assert.ok(document.getElementById('hot-section').classList.contains('is-view-hidden'));
+  assert.equal(document.getElementById('side-hot-btn').nextElementSibling.id,'side-newmodels-btn');
+  const modelRows=[...document.querySelectorAll('#nm-tbody tr[data-nm-id]')];
+  const visibleModels=()=>modelRows.filter(row=>!row.classList.contains('is-hidden'));
+  const modelHeaders=['产品','产品类目','阶段/时间','美国机会','尺寸/屏幕','首选配件','开发建议','发现来源','核验来源'];
+  assert.deepEqual([...document.querySelectorAll('.nm-table thead th')].map(th=>th.textContent),modelHeaders);
+  assert.ok(modelRows.length);
+  assert.equal(new Set(modelRows.map(row=>row.getAttribute('data-nm-id'))).size,modelRows.length);
+  assert.ok(modelRows.every(row=>row.children.length===9));
+  assert.equal(document.querySelectorAll('[data-nm-cat]').length,11);
+  for(const fold of document.querySelectorAll('.np-src-fold')) {
+    assert.equal(fold.hasAttribute('open'),false);
+    assert.ok(fold.querySelectorAll('.np-src-body a').length>=2);
+    assert.ok(fold.nextElementSibling.classList.contains('nm-src-site-meta'));
+  }
+  for(const link of document.querySelectorAll('.np-src-single')) assert.ok(link.getAttribute('title'));
+  const modelButton=(key,value)=>document.querySelector('['+key+'="'+value+'"]');
+  click(modelButton('data-nm-stage','upcoming'));
+  assert.ok(visibleModels().every(row=>row.querySelector('.nm-stage-upcoming')));
+  click(modelButton('data-nm-ver','pending'));
+  assert.ok(visibleModels().every(row=>row.querySelector('.nm-ver-pending')));
+  click(modelButton('data-nm-cat','cat-phone'));
+  assert.ok(visibleModels().every(row=>row.children[1].textContent==='手机'));
+  const expectedPhoneCount=Number(modelButton('data-nm-cat','cat-phone').querySelector('.nm-cat-count').textContent);
+  assert.equal(visibleModels().length,expectedPhoneCount);
+  click(modelButton('data-nm-stage','all'));click(modelButton('data-nm-ver','all'));click(modelButton('data-nm-cat','all'));
+  click(modelButton('data-nm-ver','verified'));
+  assert.ok(visibleModels().every(row=>row.querySelector('.nm-ver-ok')));
+  click(modelButton('data-nm-ver','all'));
+  const nmSearch=document.getElementById('nm-search-input');
+  nmSearch.value=modelRows[0].querySelector('.nm-model-name').textContent;
+  nmSearch.dispatchEvent(new Event('input',{bubbles:true}));
+  assert.ok(!modelRows[0].classList.contains('is-hidden'));
+  nmSearch.value='impossible-model-123456789';nmSearch.dispatchEvent(new Event('input',{bubbles:true}));
+  assert.equal(visibleModels().length,0);
+  assert.ok(!document.getElementById('nm-empty').classList.contains('is-hidden'));
+  click(document.getElementById('nm-export-csv'));
+  const modelBlob=blobs.at(-1), bytes=new Uint8Array(await modelBlob.arrayBuffer());
+  assert.deepEqual([...bytes.slice(0,3)],[239,187,191],'New model CSV must have UTF-8 BOM');
+  const modelCsv=(await modelBlob.text()).replace(/^\uFEFF/,'');
+  const parsed=[],cells=[];let value='',inside=false;
+  for(let i=0;i<modelCsv.length;i++) {
+    const ch=modelCsv[i];
+    if(ch==='"'){if(inside && modelCsv[i+1]==='"'){value+='"';i++;}else inside=!inside;}
+    else if(ch===',' && !inside){cells.push(value);value='';}
+    else if(ch==='\r' && modelCsv[i+1]==='\n' && !inside){cells.push(value);parsed.push(cells.splice(0));value='';i++;}
+    else value+=ch;
+  }
+  assert.deepEqual(parsed[0],modelHeaders);
+  assert.equal(parsed.length,modelRows.length+1,'New CSV exports all products despite zero-result filter');
+  assert.ok(parsed.every(row=>row.length===9));
+  click(stageButton('upcoming'));
+  assert.equal(window.__v15State().viewMode,'browse','Original sidebar stage filter still browses articles');
+  click(document.getElementById('side-newmodels-btn'));
+  click(document.getElementById('nm-back-home'));
+  assert.equal(window.__v15State().viewMode,'home');
+  assert.equal(articles.length,document.querySelectorAll('section.cat-section:not(#history-favs-section) [data-lifecycle]').length);
+  console.log(`[PASS] DOM: ${articles.length} articles, ${modelRows.length} models; independent model filters/search, compact sources, nine-column BOM CSV, preserved article controls and 17-column CSV`);
 }
 main().catch(error=>{console.error(error);process.exitCode=1;});

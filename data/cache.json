@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
-  "last_updated": "2026-12-24T08:09:38+00:00",
-  "last_status": "V29.4：合入45条外部核验记录，发布地区、显式别名及非整机过滤已同步。",
+  "last_updated": "2026-12-24T08:27:11+00:00",
+  "last_status": "新增 5 篇；分析/重试已同步",
   "clusters": [
     {
       "title": "Razr Flex 27 欧洲与美国定价曝光，低于苹果三星竞品",
@@ -601,6 +601,187 @@
         "rule_version": "v2-phase1-1",
         "input_hash": "06afc9ec96483850e66c70b8f630155084ec2abbbba65ac7cde195e6efef1e1b",
         "discovery_hash": "c2ed01d0199ba3e158eb4958e5754afaa9077a6684ff6cd83f45eee465759b16"
+      }
+    },
+    {
+      "url": "https://www.notebookcheck.net/Very-Positive-rated-retro-RTS-receives-new-mode-with-endless-waves-on-its-25th-anniversary.1487756.0.html",
+      "norm_url": "https://www.notebookcheck.net/very-positive-rated-retro-rts-receives-new-mode-with-endless-waves-on-its-25th-anniversary.1487756.0.html",
+      "title_zh": "",
+      "title_en": "Loved by 87% of players, this retro RTS has just received a big Christmas update",
+      "summary": "RTS game Battle Realms has received a new mode for the first time since it was released in 2001. The mode is a co-op mode where players team up and fend off endless waves of Hordelings. Sometimes, th…",
+      "date": "2026-12-24",
+      "date_display": "2026-12-24 CET",
+      "region": "美国",
+      "source": "Notebookcheck",
+      "category": "cat-gaming",
+      "category_name": "游戏与主机",
+      "lifecycle": "old",
+      "is_featured": false,
+      "img": "https://www.notebookcheck.net/fileadmin/_processed_/webp/Notebooks/News/_nc5/Battle-Realms-Dragon-Clan-being-overrun-by-Hordelings-png-q82-w672-h.webp",
+      "product_stage": "existing",
+      "event_type": "update",
+      "evidence_source": "article_html",
+      "evidence": [
+        "Publisher Ed Del Castillo gave players a Christmas Eve treat with Battle Realms' latest update, v1.62, released December 24, 2026.",
+        "This update sees the game’s first iteration of an endless co-op mode."
+      ],
+      "reason_zh": "报道已上市设备的软件或固件更新。",
+      "provisional": false,
+      "fetch_status": "ok",
+      "release_date": "",
+      "release_date_kind": "",
+      "release_date_source": "",
+      "release_date_evidence": "",
+      "release_date_precision": "",
+      "release_month_day": "",
+      "analysis_meta": {
+        "rule_version": "v2-phase1-1",
+        "input_hash": "c26a51d8303ca41946f386d6bd44d22af26ad3af7eee52cc17a4d0168e46d0d2",
+        "discovery_hash": "b1d366977c219955047726361faff19eb95e2f86f01f370135231613406538d8"
+      }
+    },
+    {
+      "url": "https://www.notebookcheck.net/A-YouTuber-got-GTA-6-on-a-pregnancy-test-and-it-actually-plays.1487739.0.html",
+      "norm_url": "https://www.notebookcheck.net/a-youtuber-got-gta-6-on-a-pregnancy-test-and-it-actually-plays.1487739.0.html",
+      "title_zh": "",
+      "title_en": "A YouTuber got GTA 6 on a pregnancy test, and it actually plays",
+      "summary": "YouTuber Morph has rebuilt a Clearblue digital pregnancy test as a colour display for GTA 6. An Xbox Series X runs the game, while custom software called MicroStream and an ESP32-S3 microcontroller d…",
+      "date": "2026-12-24",
+      "date_display": "2026-12-24 CET",
+      "region": "美国",
+      "source": "Notebookcheck",
+      "category": "cat-gaming",
+      "category_name": "游戏与主机",
+      "lifecycle": "other",
+      "is_featured": false,
+      "img": "https://www.notebookcheck.net/fileadmin/_processed_/webp/Notebooks/News/_nc5/gta-6-on-a-pregnancy-test-featured-q82-w672-h.webp",
+      "product_stage": "unknown",
+      "event_type": "launch",
+      "evidence_source": "article_html",
+      "evidence": [
+        "Rockstar Games released GTA 6 on November 19 for PS5 and Xbox Series X|S, and has not announced a PC version."
+      ],
+      "reason_zh": "存在否定表达或相互冲突的阶段线索，保留原分类并等待复核。",
+      "provisional": true,
+      "fetch_status": "ok",
+      "release_date": "",
+      "release_date_kind": "",
+      "release_date_source": "",
+      "release_date_evidence": "",
+      "release_date_precision": "",
+      "release_month_day": "",
+      "analysis_meta": {
+        "rule_version": "v2-phase1-1",
+        "input_hash": "d77da57183abcf5138877e82b0deb049dff795a01714258db83f92c3910de8dc",
+        "discovery_hash": "6fd283d2e534366d3ecb5de84cd46ee2f9033bef40c132e7e3656034a62e74a9"
+      }
+    },
+    {
+      "url": "https://www.notebookcheck.net/User-scans-flag-heavily-worn-storage-in-new-retro-gaming-handhelds-from-popular-brands.1487750.0.html",
+      "norm_url": "https://www.notebookcheck.net/user-scans-flag-heavily-worn-storage-in-new-retro-gaming-handhelds-from-popular-brands.1487750.0.html",
+      "title_zh": "",
+      "title_en": "User scans flag heavily worn storage in new retro gaming handhelds from popular brands",
+      "summary": "Reddit users have flagged an issue that appears to be widespread among retro gaming handhelds from Anbernic and Mangmi. The report started with a user who had a brand-new RG DDS with UFS chips report…",
+      "date": "2026-12-24",
+      "date_display": "2026-12-24 CET",
+      "region": "美国",
+      "source": "Notebookcheck",
+      "category": "cat-gaming",
+      "category_name": "游戏与主机",
+      "lifecycle": "old",
+      "is_featured": false,
+      "img": "https://www.notebookcheck.net/fileadmin/_processed_/webp/Notebooks/News/_nc5/New-Anbernic-and-Mangmi-gaming-handhelds-reportedly-uses-worn-out-UFS-chips-q82-w672-h.webp",
+      "product_stage": "unknown",
+      "event_type": "leak",
+      "evidence_source": "article_html",
+      "evidence": [
+        "It seems the issue has not yet been spotted on Retroid and AYN gaming handhelds."
+      ],
+      "reason_zh": "存在否定表达或相互冲突的阶段线索，保留原分类并等待复核。",
+      "provisional": true,
+      "fetch_status": "ok",
+      "release_date": "",
+      "release_date_kind": "",
+      "release_date_source": "",
+      "release_date_evidence": "",
+      "release_date_precision": "",
+      "release_month_day": "",
+      "analysis_meta": {
+        "rule_version": "v2-phase1-1",
+        "input_hash": "28de8b751dbccb652a12eb1bff09d5cb4ce7929c9ca346e5d60f374dfc8369a0",
+        "discovery_hash": "0e9faa348bb3e8314d28f5c745e007c4c6f34a70986c978db7eccbffff425dfc"
+      }
+    },
+    {
+      "url": "https://www.notebookcheck.net/Hisense-launches-RGB-Mini-LED-TVs-with-10-000-nit-brightness-and-a-360Hz-gaming-mode.1487738.0.html",
+      "norm_url": "https://www.notebookcheck.net/hisense-launches-rgb-mini-led-tvs-with-10-000-nit-brightness-and-a-360hz-gaming-mode.1487738.0.html",
+      "title_zh": "",
+      "title_en": "Hisense launches RGB Mini LED TVs with 10,000-nit brightness and a 360Hz gaming mode",
+      "summary": "Hisense has opened pre-sales in China for the E8T and E8T Pro, two RGB Mini LED TV series offered in 75, 85 and 100-inch sizes. They bring a denser backlight, Dolby Vision 2 Max and native 4K gaming…",
+      "date": "2026-12-24",
+      "date_display": "2026-12-24 CET",
+      "region": "美国",
+      "source": "Notebookcheck",
+      "category": "cat-gaming",
+      "category_name": "游戏与主机",
+      "lifecycle": "old",
+      "is_featured": false,
+      "img": "https://www.notebookcheck.net/fileadmin/_processed_/webp/Notebooks/News/_nc5/Hisense-RGB-Mini-LED-TVs-Featured-q82-w672-h.webp",
+      "product_stage": "unknown",
+      "event_type": "launch",
+      "evidence_source": "article_html",
+      "evidence": [
+        "Hisense has launched a new line of RGB Mini LED TVs in China, led by a 100-inch model that reaches 10,000 nits of peak brightness and divides its backlight into 16,200 dimming zone"
+      ],
+      "reason_zh": "发布线索的硬件主体尚未确认，保留原分类。",
+      "provisional": true,
+      "fetch_status": "ok",
+      "release_date": "",
+      "release_date_kind": "",
+      "release_date_source": "",
+      "release_date_evidence": "",
+      "release_date_precision": "",
+      "release_month_day": "",
+      "analysis_meta": {
+        "rule_version": "v2-phase1-1",
+        "input_hash": "8824865e9e98264c9d071da6e44c89f4873386bf38311a3e6cda32f8c0b4be9a",
+        "discovery_hash": "b12535e48e154f2efd9ca396bed688ade0154587432f8d7ec468d0e44c86a049"
+      }
+    },
+    {
+      "url": "https://www.notebookcheck.net/3x-the-battery-capacity-of-your-Samsung-Galaxy-S26-Ultra-15-000-mAh-battery-monsters-are-on-the-horizon.1487760.0.html",
+      "norm_url": "https://www.notebookcheck.net/3x-the-battery-capacity-of-your-samsung-galaxy-s26-ultra-15-000-mah-battery-monsters-are-on-the-horizon.1487760.0.html",
+      "title_zh": "",
+      "title_en": "3x the battery capacity of your Samsung Galaxy S26 Ultra: 15,000 mAh battery monsters are on the horizon",
+      "summary": "You won’t need a power bank with these smartphones anymore. Phones with batteries rated at 10,000 mAh or more are already on sale in China, but the next generation could reach a new milestone that ma…",
+      "date": "2026-12-24",
+      "date_display": "2026-12-24 CET",
+      "region": "美国",
+      "source": "Notebookcheck",
+      "category": "cat-deals-carrier",
+      "category_name": "促销与运营商",
+      "lifecycle": "old",
+      "is_featured": false,
+      "img": "https://www.notebookcheck.net/fileadmin/_processed_/webp/Notebooks/News/_nc5/3x-mehr-Akku-als-im-Galaxy-S26-Ultra-15-000-mah-Laufzeitchamps-am-Horizont-jpeg-q82-w672-h.webp",
+      "product_stage": "unknown",
+      "event_type": "other",
+      "evidence_source": "article_html",
+      "evidence": [
+        "3x the battery capacity of your Samsung Galaxy S26 Ultra: 15,000 mAh battery monsters are on the horizon"
+      ],
+      "reason_zh": "缺少一致的产品阶段线索，保留原分类并标记待复核。",
+      "provisional": true,
+      "fetch_status": "ok",
+      "release_date": "",
+      "release_date_kind": "",
+      "release_date_source": "",
+      "release_date_evidence": "",
+      "release_date_precision": "",
+      "release_month_day": "",
+      "analysis_meta": {
+        "rule_version": "v2-phase1-1",
+        "input_hash": "40bbb51729d99597b6e839cfb473564944e41265626e5cc8ce002ef9cb78c1d6",
+        "discovery_hash": "e11dfc0aa5cfa28eb0526961a5638a466559691490a76cc035e9a83750f3fa66"
       }
     },
     {
@@ -3164,9 +3345,11 @@
       "release_date_evidence": "",
       "analysis_meta": {
         "rule_version": "v2-phase1-1",
-        "input_hash": "7a3354774feea365a1455ffa6c64a414c941bb17619d9d4ae75921b9cec35f6e",
-        "discovery_hash": "b7e81aba06695389527552bd95d63a562fd3ef4ef82925e90107da4bda37c8d0"
-      }
+        "input_hash": "95fae2907e1e4dd435bca39b24dbc7146d040e1d630cd967ff1a915f3c186577",
+        "discovery_hash": "91defef7ceae4b215b8c127c42849877e949eae59a6f5c40776cb0733107a9a0"
+      },
+      "release_date_precision": "",
+      "release_month_day": ""
     },
     {
       "url": "https://www.techadvisor.com/article/3320325/google-transitive-pairing-to-make-airplane-headphone-pairing-easier.html",
@@ -3232,9 +3415,11 @@
       "release_date_evidence": "",
       "analysis_meta": {
         "rule_version": "v2-phase1-1",
-        "input_hash": "b7b024512fefb93a7fc79e06131fb76a205276066ea08209896b0fadbd9d116b",
-        "discovery_hash": "740384bdb40043b0f5cb78906550ab9d536f0f6beeafbb9b9e345d66098b9144"
-      }
+        "input_hash": "97f40bc14fd45b9e38da8f60f44e6541019d089c7cfca302164114f2628b3100",
+        "discovery_hash": "02ce50bc0243eccf6da0ddf1feeb9c1520100112a53c68174239798f7d66a6ae"
+      },
+      "release_date_precision": "",
+      "release_month_day": ""
     },
     {
       "url": "https://www.techadvisor.com/article/3320193/google-pixel-11-tipped-for-price-hike-in-2027.html",
@@ -3266,8 +3451,8 @@
       "release_date_evidence": "",
       "analysis_meta": {
         "rule_version": "v2-phase1-1",
-        "input_hash": "e017c31309cff42bdf91aec479331c3fb089649dbf962b6ccb8fcceba0ac7aa2",
-        "discovery_hash": "be333a92ece783570146830c8aac40d382f4f04adc2b7896900487ad46e2adc4"
+        "input_hash": "669a98fe4217eb0f41559ffd6a8bba9f5c038a421e56aa8fa9a11b4290f10e35",
+        "discovery_hash": "5caf3ae35230861406410f0dfc79fb7a074a6d660583ab24d903ac0128e365d6"
       },
       "release_date_precision": "",
       "release_month_day": ""
@@ -3302,9 +3487,11 @@
       "release_date_evidence": "",
       "analysis_meta": {
         "rule_version": "v2-phase1-1",
-        "input_hash": "636fbc89550eb1ff4f0085d73c7a00c1a335e94cd955f89ba1b8e50bd89c9b1e",
-        "discovery_hash": "630d4f2c505a69f3b674486a86899b65ce0f84bb444597873737a59855491291"
-      }
+        "input_hash": "534d97eb8a8b9b296553fb24b16c40745c3f709df95e54271c2f74b3a18ebd65",
+        "discovery_hash": "e55a7d97e079b9fda341a4c285630e93b4a0bc5eb8a9abf0d42fa202579ed2a6"
+      },
+      "release_date_precision": "",
+      "release_month_day": ""
     },
     {
       "url": "https://www.techadvisor.com/article/3320121/honor-phone-tipped-for-magsafe-style-magnetic-charging-system.html",
@@ -8934,9 +9121,15 @@
       "fetch_status": "ok",
       "analysis_meta": {
         "rule_version": "v2-phase1-1",
-        "input_hash": "eec16818e0c06937e399937af3d379e8a513050637ce4df5c79c2d4b09a380fa",
-        "discovery_hash": "aab8ed007272486e94b10a2c769fc2ae65490a7fa4b0ba7f9e198838df59b4b5"
-      }
+        "input_hash": "dcf672aa987a7a9b7ac30a778b02b345bc5a776dc1361086c8bca70d98ecd007",
+        "discovery_hash": "4460b96deed8af70cde1aae832fc3b65575de2d93616e28074744a2fefca97d7"
+      },
+      "release_date": "",
+      "release_date_kind": "",
+      "release_date_source": "",
+      "release_date_evidence": "",
+      "release_date_precision": "",
+      "release_month_day": ""
     },
     {
       "url": "https://www.techadvisor.com/article/3319415/samsung-galaxy-s27-fe-3-upgrades-2027-mid-range-phone-needs.html",
@@ -8965,9 +9158,15 @@
       "fetch_status": "ok",
       "analysis_meta": {
         "rule_version": "v2-phase1-1",
-        "input_hash": "7adcc05c8987d1e443485cea38beff3304643ba33d49e53654bcd038ed871875",
-        "discovery_hash": "d30654802db72e08917827f550d053e1e4c4c84f0d59a45b0cd9185fae5b469b"
-      }
+        "input_hash": "9268e02d17291a08d6b9e3501f94f129f72732ee9697cadf15d4f9a105595343",
+        "discovery_hash": "762a97b9f7c74aa9dc52cebe05589a0f7d3b22780aaf8b6b1c470e8c280bc706"
+      },
+      "release_date": "",
+      "release_date_kind": "",
+      "release_date_source": "",
+      "release_date_evidence": "",
+      "release_date_precision": "",
+      "release_month_day": ""
     },
     {
       "url": "https://www.notebookcheck.net/Anthropic-announces-Claude-5-6-kills-guaranteed-JSON-outputs-and-bills-you-when-it-fails.1485918.0.html",
@@ -13237,9 +13436,15 @@
       "fetch_status": "ok",
       "analysis_meta": {
         "rule_version": "v2-phase1-1",
-        "input_hash": "e9ae207a4ef9497cf0f6270792c61e8f57ecb3c6131e3460a6eeb08149890931",
-        "discovery_hash": "bb79c299fff7fb50ac9b24827ed02e6265a3d0b9f60acbd12c442740cf4e3566"
-      }
+        "input_hash": "7a0d61f545c8d72b8993aef77858d15ab06a009e77d4f6a577a40eccd6d00975",
+        "discovery_hash": "6b15308b8961c940545ee13ccbbee1c0f81ae8e2f36a146c7020c9fc11fd9cf9"
+      },
+      "release_date": "",
+      "release_date_kind": "",
+      "release_date_source": "",
+      "release_date_evidence": "",
+      "release_date_precision": "",
+      "release_month_day": ""
     },
     {
       "url": "https://www.techadvisor.com/article/3318373/samsung-discontinued-this-app-for-all-its-smartphones-last-night.html",
@@ -17734,9 +17939,15 @@
       "fetch_status": "ok",
       "analysis_meta": {
         "rule_version": "v2-phase1-1",
-        "input_hash": "58d7bac34b97089ef74fdb319be10d81c14ab8cb8a5077924814c18952667c87",
-        "discovery_hash": "d4154462622d6c004bcbf767aad5fb1f1bd149df3b688d77b9d158abbaefea26"
-      }
+        "input_hash": "a81ecbff8b363d2095214ca2304cdc7df89f11e6bc7774a567c8ea1ad17184f4",
+        "discovery_hash": "685b711867420f1cb315f2cb3927c70f99384463c253836b0b6a85610a20d78a"
+      },
+      "release_date": "",
+      "release_date_kind": "",
+      "release_date_source": "",
+      "release_date_evidence": "",
+      "release_date_precision": "",
+      "release_month_day": ""
     },
     {
       "url": "https://www.phonearena.com/news/teardown-reveals-one-more-big-reason-to-love-apples-small-ipad-mini_id185674",
@@ -20042,8 +20253,8 @@
       "fetch_status": "ok",
       "analysis_meta": {
         "rule_version": "v2-phase1-1",
-        "input_hash": "8b424de8f8b9983f3323c6fb7a0129d6f92a2d8e9425aa22d178987290f20385",
-        "discovery_hash": "f078734005eeae315c669a0459018f67c433e2be4c51b08e557bacd6dc4f91fa"
+        "input_hash": "def91cd8a41a1ea7ee8d292f12dd29a065a1eb7cfdf820069b51511b3334e8df",
+        "discovery_hash": "09793945af401872c96ebb792941ab1b971204650ad1e72ef3f0d83cb84c81a7"
       },
       "release_date": "",
       "release_date_kind": "",
@@ -20078,9 +20289,15 @@
       "fetch_status": "ok",
       "analysis_meta": {
         "rule_version": "v2-phase1-1",
-        "input_hash": "e5d6503613d4d72ac6dcd1f1fb5889d34be16ae0981cec7e4a2ef63a2aef365c",
-        "discovery_hash": "1928d057c419d8d40137c1f694ede0cd2ec6e8fd942ba418c7fe321159b34bf3"
-      }
+        "input_hash": "9df67f66be7bbf08666a190fc9f1a208d9c97d2bb1e45f5c4d5f7a6c9bade91b",
+        "discovery_hash": "37eb8d949ec13db4c70159e276210f1a44f7fa9ee26596fdf381b74df99f097d"
+      },
+      "release_date": "",
+      "release_date_kind": "",
+      "release_date_source": "",
+      "release_date_evidence": "",
+      "release_date_precision": "",
+      "release_month_day": ""
     },
     {
       "url": "https://www.techadvisor.com/article/3317008/the-main-reasons-to-buy-galaxy-s27-pro-are-confirmed.html",

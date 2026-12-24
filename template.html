@@ -5099,8 +5099,8 @@ __CAT_SECTIONS_HTML__
   var liveVer = mVer ? mVer[0] : '';
 
   var footText = (document.querySelector('footer') || {}).textContent || '';
-  var mDate = footText.match(/\d{4}-\d{2}-\d{2}/);
-  var liveDate = mDate ? mDate[0] : '';
+  var mDate = footText.match(/最近更新：\s*(\d{4}-\d{2}-\d{2})/);
+  var liveDate = mDate ? mDate[1] : '';
 
   if (titleEl && liveVer) titleEl.textContent = '版本更新说明（当前 ' + liveVer + '）';
 

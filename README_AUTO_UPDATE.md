@@ -11,7 +11,7 @@
 
 工作流直接使用 `configure-pages@v5` → `upload-pages-artifact@v4` → `deploy-pages@v4`，发布只有 `index.html` 和 `.nojekyll` 的 `_site`。部署作业具有 `pages: write`、`id-token: write`，绑定 `github-pages` 环境；更新作业使用 `contents: write`。不依赖机器人推送触发另一个 Pages 构建。[GitHub 自定义工作流说明](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages)
 
-定时 `17 */12 * * *`，即北京时间 **08:17 / 20:17**，每天两次，也可手动运行。GitHub 调度可能延迟，无法保证绝不漏过来源的短 RSS 窗口。并发组覆盖取数、提交和部署，`cancel-in-progress: false`，防止本工作流互相覆盖。
+定时 `0 1 * * *`，即北京时间 **09:00**，每天一次，也可手动运行。GitHub 调度可能延迟，无法保证绝不漏过来源的短 RSS 窗口。并发组覆盖取数、提交和部署，`cancel-in-progress: false`，防止本工作流互相覆盖。
 
 常规自动更新只在文章、分析或实际重试状态变化时更新时间戳、递增小版本并提交；无变化重跑不生成时间戳提交。旧的 `--force-bump` 参数仅兼容命令，不会无变化递增版本。
 

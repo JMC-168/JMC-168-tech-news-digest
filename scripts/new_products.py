@@ -23,7 +23,7 @@ PENDING = '暂未官方确认（待核验）'
 NO_DIMENSIONS = '暂无可靠整机尺寸'
 UNKNOWN_TIME = '发布时间暂未知'
 UNKNOWN_REGION = '发布地区未注明'
-REVIEW_VERSION = 'curated-region-alias-v1'
+REVIEW_VERSION = 'curated-region-alias-v2'
 SITE_SHORT = {'Notebookcheck':'NC', 'PhoneArena':'PA', 'Android Headlines':'AH', 'Tech Advisor':'TA'}
 
 
@@ -90,6 +90,28 @@ def terminal_hardware(name, record):
     return not re.search(r'\b(?:Exynos|Snapdragon|Dimensity)\s+(?:Modem\s+)?[A-Z0-9]+|\b(?:SoC|chipset|modem)\b',name,re.I)
 
 
+def unknown_timing(text):
+    return bool(re.search(r'(?:发布|上市)(?:时间|日期|日)?(?:与地区)?(?:暂)?(?:未知|未注明|未定|未明确|未官宣)|未官宣(?:发布)?(?:地区与)?日期',text))
+
+
+def unknown_region(text):
+    return bool(re.search(r'地区(?:与(?:价格|日期))?(?:暂)?(?:未知|未注明|未定|未明确|未官宣)|未官宣(?:发布)?地区',text))
+
+
+def clean_timing(value):
+    """Normalize presentation only; never rewrite the curated source record."""
+    parts = list(dict.fromkeys(part.strip() for part in re.split(r'[；;\r\n]+',str(value or '')) if part.strip()))
+    context = '；'.join(part for part in parts if part not in (UNKNOWN_TIME,UNKNOWN_REGION,'全球'))
+    parts = [part for part in parts if not (
+        (part == UNKNOWN_TIME and unknown_timing(context)) or
+        (part == UNKNOWN_REGION and unknown_region(context)) or
+        (part == '全球' and re.search(r'美国|中国|日本|欧洲|巴西|印度|英国|全球',context)))]
+    timing = '；'.join(parts) or UNKNOWN_TIME
+    if not unknown_timing(timing) and not re.search(r'20\d{2}|\d{1,2}月\d{1,2}日|\b(?:CES|MWC|Q[1-4])\b|春节|明年|今年|春季|夏季|秋季|冬季|年初|年中|年末',timing,re.I) and not any(calendar_clues(timing)):
+        timing += '；'+UNKNOWN_TIME
+    return timing
+
+
 def region_suffix(timing, region):
     """Do not repeat geography already present in the maintained stage/time text."""
     if region in timing:
@@ -98,10 +120,13 @@ def region_suffix(timing, region):
     if core and core in timing:
         return ''
     if core.startswith(UNKNOWN_REGION):
-        return UNKNOWN_REGION
+        return '' if unknown_region(timing) else UNKNOWN_REGION
     places = re.findall(r'美国|全球|中国|日本|欧洲|巴西|印度|英国|巴基斯坦|南亚|海外|国际',core)
     if places:
-        return '/'.join(dict.fromkeys(place for place in places if place not in timing))
+        # A generic global scope is not an extra launch location. Keep the full
+        # maintained value in the tooltip and CSV; supplement specific places only.
+        specific_place = re.search(r'美国|中国|日本|欧洲|巴西|印度|英国|巴基斯坦|南亚',timing)
+        return '/'.join(dict.fromkeys(place for place in places if place not in timing and not (place == '全球' and specific_place)))
     return region
 
 
@@ -239,9 +264,7 @@ def build_products(items, overrides, categories, config=None):
             confirmed = ([] if all_prelaunch else product['times']) + [clue['text'] for clue in clues if not clue['estimated']]
             forecasts = [clue['text'] for clue in clues if clue['estimated']]
             product['timing'] = '；'.join(dict.fromkeys(confirmed or forecasts))
-        product['timing'] = product['timing'] or UNKNOWN_TIME
-        if UNKNOWN_TIME not in product['timing'] and not re.search(r'20\d{2}|\d{1,2}月\d{1,2}日|\b(?:CES|MWC|Q[1-4])\b|春节|明年|今年|春季|夏季|秋季|冬季|年初|年中|年末',product['timing'],re.I) and not any(calendar_clues(product['timing'])):
-            product['timing'] += '；'+UNKNOWN_TIME
+        product['timing'] = clean_timing(product['timing'])
         product['release_region'] = str(record.get('release_region') or UNKNOWN_REGION).strip() or UNKNOWN_REGION
         product['region_suffix'] = region_suffix(product['timing'],product['release_region'])
         product['notes'] = str(record.get('display_note') or '')

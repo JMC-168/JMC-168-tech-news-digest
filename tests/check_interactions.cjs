@@ -190,15 +190,16 @@ async function main() {
     else if(ch==='\r' && modelCsv[i+1]==='\n' && !inside){cells.push(value);parsed.push(cells.splice(0));value='';i++;}
     else value+=ch;
   }
-  assert.deepEqual(parsed[0],modelHeaders);
+  assert.deepEqual(parsed[0],modelHeaders.concat(['发布地区']));
   assert.equal(parsed.length,modelRows.length+1,'New CSV exports all products despite zero-result filter');
-  assert.ok(parsed.every(row=>row.length===9));
+  assert.ok(parsed.every(row=>row.length===10));
+  assert.ok(parsed.slice(1).every(row=>row[9].trim()),'Every model CSV row preserves region or the explicit unknown label');
   click(stageButton('upcoming'));
   assert.equal(window.__v15State().viewMode,'browse','Original sidebar stage filter still browses articles');
   click(document.getElementById('side-newmodels-btn'));
   click(document.getElementById('nm-back-home'));
   assert.equal(window.__v15State().viewMode,'home');
   assert.equal(articles.length,document.querySelectorAll('section.cat-section:not(#history-favs-section) [data-lifecycle]').length);
-  console.log(`[PASS] DOM: ${articles.length} articles, ${modelRows.length} models; independent model filters/search, compact sources, nine-column BOM CSV, preserved article controls and 17-column CSV`);
+  console.log(`[PASS] DOM: ${articles.length} articles, ${modelRows.length} models; nine-column table, ten-column model CSV with region, preserved article controls and 17-column CSV`);
 }
 main().catch(error=>{console.error(error);process.exitCode=1;});

@@ -702,7 +702,7 @@ def render_html(items: list[dict[str, Any]], clusters: list[dict[str, Any]], ver
     replacements = {
         "__NEW_MODELS_ROWS__": new_products.render_rows(models),
         "__NEW_MODELS_JSON__": new_products.script_json(models),
-        "__NEW_MODELS_HEADERS__": new_products.script_json(new_products.HEADERS),
+        "__NEW_MODELS_HEADERS__": new_products.script_json(new_products.CSV_HEADERS),
         "__NEW_MODELS_COUNT__": str(len(models)),
         "__NEW_MODELS_CATEGORIES__": model_categories,
         "__NEW_MODELS_UNRESOLVED_COUNT__": str(len(model_table['unresolved'])),

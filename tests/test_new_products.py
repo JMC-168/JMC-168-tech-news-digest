@@ -122,13 +122,13 @@ class NewProductTests(TestCase):
         self.assertFalse(soup.select('.np-src-fold'))
         self.assertEqual(soup.select_one('.np-src-single')['title'],'Samsung Galaxy S27 Ultra launches')
 
-    def test_csv_is_bom_and_exact_nine_column_order(self):
+    def test_csv_is_bom_keeps_nine_columns_and_appends_release_region(self):
         products=self.build([item()],curated())['products']
         exported=models.export_csv(products)
         self.assertTrue(exported.startswith('\ufeff'))
         rows=list(csv.reader(io.StringIO(exported.lstrip('\ufeff'))))
-        self.assertEqual(rows[0],['产品','产品类目','阶段/时间','美国机会','尺寸/屏幕','首选配件','开发建议','发现来源','核验来源'])
-        self.assertEqual(len(rows[1]),9)
+        self.assertEqual(rows[0],['产品','产品类目','阶段/时间','美国机会','尺寸/屏幕','首选配件','开发建议','发现来源','核验来源','发布地区'])
+        self.assertEqual(len(rows[1]),10)
         self.assertEqual(rows[1],products[0]['csv_cells'])
 
     def test_untrusted_text_and_links_are_escaped(self):

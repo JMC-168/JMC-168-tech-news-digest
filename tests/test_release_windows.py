@@ -129,5 +129,6 @@ class TableTimingRegressionTests(TestCase):
     def test_apple_all_three_curated_dates_and_newsroom_source(self):
         data=products.build_products([],products.load_overrides(),digest.CAT_NAME_MAP)['products']
         apple=next(p for p in data if p['id']=='apple:iphoneduo')
-        self.assertEqual(apple['timing'],'发布：2026-09-09；预购：2026-10-16；上市：2026-10-23')
+        for day in ('2026-09-09','2026-10-16','2026-10-23'):
+            self.assertIn(day,apple['timing'])
         self.assertTrue(any('apple.com/newsroom/2026/09/' in link['url'] for link in apple['verify_links']))

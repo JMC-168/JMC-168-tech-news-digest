@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
-  "last_updated": "2026-12-24T07:14:07+00:00",
-  "last_status": "新增 0 篇；分析/重试已同步",
+  "last_updated": "2026-12-24T08:09:38+00:00",
+  "last_status": "V29.4：合入45条外部核验记录，发布地区、显式别名及非整机过滤已同步。",
   "clusters": [
     {
       "title": "Razr Flex 27 欧洲与美国定价曝光，低于苹果三星竞品",
@@ -23830,5 +23830,5 @@
       }
     }
   ],
-  "new_products_config_hash": "c15b5d0ebdbeed5b22561f956558af181875e98fa4fe34cc52ebe307b5afa80d"
+  "new_products_config_hash": "8b7bdde30e66e5f7b20f0a08df624b4ae80cf1acf9672ab871627e61c1834902"
 }

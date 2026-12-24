@@ -1,0 +1,182 @@
+[
+  {
+    "id": "acer:prodesignerpe270xsmipruzx",
+    "name": "Acer ProDesigner PE270Xsmipruzx"
+  },
+  {
+    "id": "anbernic:rg47g1",
+    "name": "Anbernic RG 47G1"
+  },
+  {
+    "id": "apple:iphoneduo",
+    "name": "Apple iPhone Duo"
+  },
+  {
+    "id": "asus:xg259qdpgace",
+    "name": "Asus XG259QDPG Ace"
+  },
+  {
+    "id": "blackview:mega10",
+    "name": "Blackview Mega 10"
+  },
+  {
+    "id": "blurams:heliocam3604glte",
+    "name": "Blurams HelioCam 360 4G LTE"
+  },
+  {
+    "id": "edifier:wh950nbpro",
+    "name": "Edifier WH950NB Pro"
+  },
+  {
+    "id": "fevm:fnph1",
+    "name": "FEVM FNPH1"
+  },
+  {
+    "id": "fiio:gigas2",
+    "name": "FiiO Gigas 2"
+  },
+  {
+    "id": "immortalprotocols:violetphone",
+    "name": "Immortal Protocols Violet Phone"
+  },
+  {
+    "id": "itel:city300i5g",
+    "name": "Itel City 300i 5G"
+  },
+  {
+    "id": "lenovo:legionk798mkb",
+    "name": "Lenovo Legion K7 98 MKB"
+  },
+  {
+    "id": "lg:45gx950c",
+    "name": "LG 45GX950C"
+  },
+  {
+    "id": "oneplus:turbo7",
+    "name": "OnePlus Turbo 7"
+  },
+  {
+    "id": "oneplus:turbo7pro",
+    "name": "OnePlus Turbo 7 Pro"
+  },
+  {
+    "id": "oppo:reno17f",
+    "name": "Oppo Reno 17 F"
+  },
+  {
+    "id": "positivo:visiontab11harrypotteredition",
+    "name": "Positivo Vision Tab 11 Harry Potter Edition"
+  },
+  {
+    "id": "samsung:exynos2700",
+    "name": "Samsung Exynos 2700"
+  },
+  {
+    "id": "samsung:galaxys27",
+    "name": "Samsung Galaxy S27"
+  },
+  {
+    "id": "samsung:galaxywatch10",
+    "name": "Samsung Galaxy Watch 10"
+  },
+  {
+    "id": "ulefone:armorpad4",
+    "name": "Ulefone Armor Pad 4"
+  },
+  {
+    "id": "xiaomi:outdoorcameracw401dual",
+    "name": "Xiaomi Outdoor Camera CW401 Dual"
+  },
+  {
+    "id": "xiaomi:redminote18",
+    "name": "Xiaomi Redmi Note 18"
+  },
+  {
+    "id": "xiaomi:redminote18pro",
+    "name": "Xiaomi Redmi Note 18 Pro"
+  },
+  {
+    "id": "xiaomi:redminote18promax",
+    "name": "Xiaomi Redmi Note 18 Pro Max"
+  },
+  {
+    "id": "apple:iphoneduo2",
+    "name": "Apple iPhone Duo 2"
+  },
+  {
+    "id": "casio:ae1200",
+    "name": "Casio AE-1200"
+  },
+  {
+    "id": "google:pixel11a",
+    "name": "Google Pixel 11a"
+  },
+  {
+    "id": "honor:x90promax",
+    "name": "Honor X90 Pro Max"
+  },
+  {
+    "id": "hp:omentranscend14mini",
+    "name": "HP Omen Transcend 14 mini"
+  },
+  {
+    "id": "motorola:g88",
+    "name": "Motorola G88"
+  },
+  {
+    "id": "motorola:motoaipin",
+    "name": "Motorola Moto AI Pin"
+  },
+  {
+    "id": "motorola:razrflex",
+    "name": "Motorola Razr Flex"
+  },
+  {
+    "id": "motorola:razrflex27",
+    "name": "Motorola Razr Flex 27"
+  },
+  {
+    "id": "motorola:razrx",
+    "name": "Motorola Razr X"
+  },
+  {
+    "id": "nothing:phone4c",
+    "name": "Nothing Phone (4c)"
+  },
+  {
+    "id": "oppo:reno17f5g",
+    "name": "Oppo Reno 17 F 5G"
+  },
+  {
+    "id": "oura:ring5max",
+    "name": "Oura Ring 5 Max"
+  },
+  {
+    "id": "retroid:pocketflip3",
+    "name": "Retroid Pocket Flip 3"
+  },
+  {
+    "id": "samsung:galaxyfit4",
+    "name": "Samsung Galaxy Fit 4"
+  },
+  {
+    "id": "samsung:galaxys27fe",
+    "name": "Samsung Galaxy S27 FE"
+  },
+  {
+    "id": "samsung:galaxys27ultra",
+    "name": "Samsung Galaxy S27 Ultra"
+  },
+  {
+    "id": "samsung:galaxystudio",
+    "name": "Samsung Galaxy Studio"
+  },
+  {
+    "id": "samsung:galaxyxcover8",
+    "name": "Samsung Galaxy XCover 8"
+  },
+  {
+    "id": "xiaomi:18t",
+    "name": "Xiaomi 18T"
+  }
+]

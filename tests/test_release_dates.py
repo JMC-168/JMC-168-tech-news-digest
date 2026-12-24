@@ -85,6 +85,11 @@ class ReleaseDateTests(TestCase):
         text = "Samsung announced the Galaxy S26 date on December 21."
         self.assertEqual(extract_release_date(self.item, text, "article_html", self.config), {})
 
+    def test_named_model_title_does_not_inherit_intro_predecessor_alias(self):
+        self.item["title_en"] = "Samsung Galaxy Watch 10 launches"
+        text = "Samsung introduced the Galaxy Watch 9.\nSamsung released the Galaxy Watch 9 on December 21."
+        self.assertEqual(extract_release_date(self.item, text, "article_html", self.config), {})
+
     def test_unrelated_product_comparison_deal_and_firmware_dates_are_omitted(self):
         cases = [
             "Samsung Galaxy S25 was unveiled on December 22, 2026.",

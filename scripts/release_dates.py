@@ -70,7 +70,7 @@ def extract_release_date(item, text, source, config):
     sentences = [part.strip() for part in re.split(r"(?<=[.!?])\s+(?=[A-Z])|\n+", text) if part.strip()]
     aliases = []
     normalized_text = re.sub(r"\s+", " ", text).casefold()
-    if not models:
+    if not models and not re.search(settings["subject_alias_pattern"], title):
         for lead in re.split(r"(?<=[.!?])\s+(?=[A-Z])|\n+", text[:1000]):
             if re.search(settings["reject_pattern"], lead, re.I) or not re.search(settings["event_pattern"], lead, re.I):
                 continue

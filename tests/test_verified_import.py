@@ -175,6 +175,13 @@ class ReleaseRegionTests(TestCase):
         self.build(record);self.build(record)
         self.assertEqual(record,before)
 
+    def test_maintained_time_without_any_date_keeps_explicit_unknown_hint(self):
+        text='早期传闻：规格与设计已泄露（发布时间与地区未注明）'
+        record=self.record('发布地区未注明',text)
+        row=self.build(record)
+        self.assertIn(text,row['timing']);self.assertIn(models.UNKNOWN_TIME,row['timing'])
+        self.assertEqual(record['products']['samsung:galaxys27ultra']['stage_time'],text)
+
     def test_scheduled_refresh_preserves_region_and_imported_review_bytes(self):
         with tempfile.TemporaryDirectory() as directory:
             root=Path(directory);cache=root/'cache.json';version=root/'version.txt';review=root/'new_products.json';output=root/'index.html'

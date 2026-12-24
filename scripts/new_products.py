@@ -240,6 +240,8 @@ def build_products(items, overrides, categories, config=None):
             forecasts = [clue['text'] for clue in clues if clue['estimated']]
             product['timing'] = '；'.join(dict.fromkeys(confirmed or forecasts))
         product['timing'] = product['timing'] or UNKNOWN_TIME
+        if UNKNOWN_TIME not in product['timing'] and not re.search(r'20\d{2}|\d{1,2}月\d{1,2}日|\b(?:CES|MWC|Q[1-4])\b|春节|明年|今年|春季|夏季|秋季|冬季|年初|年中|年末',product['timing'],re.I):
+            product['timing'] += '；'+UNKNOWN_TIME
         product['release_region'] = str(record.get('release_region') or UNKNOWN_REGION).strip() or UNKNOWN_REGION
         product['region_suffix'] = region_suffix(product['timing'],product['release_region'])
         product['notes'] = str(record.get('display_note') or '')

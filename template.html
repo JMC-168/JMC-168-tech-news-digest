@@ -3192,6 +3192,72 @@ section, .cat-section, .overview, .fold-panel, #overview, #search-empty {
 .nm-table .nm-cat-pill { max-width:100%; box-sizing:border-box; white-space:normal; }.nm-table .np-src-sum { gap:4px; padding:3px 6px; }.nm-table .np-src-single,.nm-table .nm-src-site-meta { display:block; overflow:hidden; text-overflow:ellipsis; }
 .nm-empty { padding:24px; text-align:center; color:#64748b; }.nm-unresolved { padding:12px; margin-top:12px; border-radius:10px; background:#f8fafc; color:#64748b; font-size:13px; }.nm-unresolved summary { cursor:pointer; }.nm-unresolved ul { max-height:280px; overflow-y:auto; }.nm-unresolved li { margin-bottom:8px; }
 @media(max-width:700px) { .nm-search-input { flex-basis:100%; min-width:0; }.nm-toolbar-actions { width:100%; }.nm-note { font-size:12px; } }
+ #home-version-tag, #footer-version-tag {
+  cursor: pointer;
+  transition: color 0.15s, border-color 0.15s, background 0.15s;
+}
+#home-version-tag:hover, #footer-version-tag:hover {
+  color: #1d4ed8;
+  border-color: #93c5fd;
+  background: #eff6ff;
+}
+.cl-mask {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.45);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  z-index: 9999;
+}
+.cl-mask.open { display: flex; }
+.cl-dialog {
+  background: #fff;
+  border-radius: 14px;
+  max-width: 520px;
+  width: 100%;
+  max-height: 82vh;
+  overflow-y: auto;
+  padding: 20px 22px;
+  box-shadow: 0 20px 50px rgba(15, 23, 42, 0.22);
+  color: #0f172a;
+}
+.cl-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+.cl-title { font-size: 16px; font-weight: 700; }
+.cl-close {
+  border: 0;
+  background: #f1f5f9;
+  color: #475569;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  cursor: pointer;
+  font-size: 16px;
+  line-height: 1;
+}
+.cl-major {
+  background: #eff6ff;
+  border: 1px solid #bfdbfe;
+  border-radius: 10px;
+  padding: 12px 14px;
+  margin-bottom: 12px;
+}
+.cl-major h4 { margin: 0 0 6px; font-size: 14px; color: #1d4ed8; }
+.cl-major ul { margin: 0; padding-left: 18px; font-size: 13px; line-height: 1.7; }
+.cl-item {
+  border-top: 1px solid #e2e8f0;
+  padding: 10px 2px;
+  font-size: 13px;
+  line-height: 1.6;
+}
+.cl-ver { font-weight: 700; color: #0f172a; margin-right: 6px; }
+.cl-date { font-size: 12px; color: #64748b; }
 </style>
 </head>
 <body id="top">
@@ -4990,5 +5056,62 @@ __CAT_SECTIONS_HTML__
     updateMobileFilterBadge();
 
 })();
-</script></body>
+</script>
+<div id="cl-mask" class="cl-mask" role="dialog" aria-modal="true" aria-label="版本更新说明">
+  <div class="cl-dialog">
+    <div class="cl-head">
+      <div class="cl-title" id="cl-title">版本更新说明</div>
+      <button type="button" class="cl-close" id="cl-close" aria-label="关闭">×</button>
+    </div>
+    <div class="cl-major">
+      <h4 id="cl-major-title">V29 主要更新</h4>
+      <ul id="cl-major-list"></ul>
+    </div>
+    <div id="cl-history"></div>
+  </div>
+</div>
+<script>
+(function () {
+  var MAJOR_NOTES = {
+    title: 'V29 主要更新（大版本）',
+    items: [
+      '新增独立「新品型号表」标签页，精确 9 列并保留原有 10 个分类',
+      '支持 release_region 发布国家/地区标注，避免中国/美国新品混淆',
+      '完成型号去重、阶段修正与 42 款外部核验数据接入，支持导出新品表 CSV',
+      '「发现来源」默认折叠下拉，保持表格行紧凑'
+    ]
+  };
+  var HISTORY = [
+    { ver: 'V29.7', date: '2026-12-24', text: '当前线上版本，保留最新采集数据与新品型号表核验结果。' },
+    { ver: 'V29.5', date: '2026-12-24', text: '合入 42 款核验数据与发布地区标注，移出芯片 Exynos 2700，合并重复型号。' },
+    { ver: 'V29.3', date: '2026-12-24', text: '修复 Motorola Razr Flex 27 阶段误判与热点 Top 5 徽章折行。' },
+    { ver: 'V29.1', date: '2026-12-24', text: '上线「新品型号表」并启用 V29 主版本号规则（小改走 V29.x）。' }
+  ];
+
+  var mask = document.getElementById('cl-mask');
+  var listEl = document.getElementById('cl-major-list');
+  var histEl = document.getElementById('cl-history');
+  if (!mask || !listEl || !histEl) return;
+
+  document.getElementById('cl-major-title').textContent = MAJOR_NOTES.title;
+  listEl.innerHTML = MAJOR_NOTES.items.map(function (t) { return '<li>' + t + '</li>'; }).join('');
+  histEl.innerHTML = HISTORY.map(function (h) {
+    return '<div class="cl-item"><span class="cl-ver">' + h.ver + '</span><span class="cl-date">' + h.date + '</span><div>' + h.text + '</div></div>';
+  }).join('');
+
+  function openModal() { mask.classList.add('open'); }
+  function closeModal() { mask.classList.remove('open'); }
+
+  ['home-version-tag', 'footer-version-tag'].forEach(function (id) {
+    var el = document.getElementById(id);
+    if (!el) return;
+    el.setAttribute('title', '点击查看本版本更新内容');
+    el.addEventListener('click', openModal);
+  });
+  document.getElementById('cl-close').addEventListener('click', closeModal);
+  mask.addEventListener('click', function (e) { if (e.target === mask) closeModal(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeModal(); });
+})();
+</script>
+</body>
 </html>

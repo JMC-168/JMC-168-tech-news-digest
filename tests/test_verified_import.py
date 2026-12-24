@@ -181,6 +181,8 @@ class ReleaseRegionTests(TestCase):
         row=self.build(record)
         self.assertIn(text,row['timing']);self.assertIn(models.UNKNOWN_TIME,row['timing'])
         self.assertEqual(record['products']['samsung:galaxys27ultra']['stage_time'],text)
+        dated=self.build(self.record('发布地区未注明','预计 January 6（原文未注明年份）'))
+        self.assertNotIn(models.UNKNOWN_TIME,dated['timing'])
 
     def test_scheduled_refresh_preserves_region_and_imported_review_bytes(self):
         with tempfile.TemporaryDirectory() as directory:

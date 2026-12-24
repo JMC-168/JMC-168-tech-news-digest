@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
-  "last_updated": "2026-12-24T08:47:26+00:00",
-  "last_status": "V29.6：每天北京时间 09:00 自动更新；阶段时间去重、核验链接与表格列宽修正",
+  "last_updated": "2026-12-24T09:00:58+00:00",
+  "last_status": "新增 3 篇；分析/重试已同步",
   "clusters": [
     {
       "title": "Razr Flex 27 欧洲与美国定价曝光，低于苹果三星竞品",
@@ -782,6 +782,79 @@
         "rule_version": "v2-phase1-1",
         "input_hash": "40bbb51729d99597b6e839cfb473564944e41265626e5cc8ce002ef9cb78c1d6",
         "discovery_hash": "e11dfc0aa5cfa28eb0526961a5638a466559691490a76cc035e9a83750f3fa66"
+      }
+    },
+    {
+      "url": "https://www.notebookcheck.net/Huawei-reveals-new-wide-screen-smartphone-with-triple-cameras-and-up-to-512-GB-storage.1487743.0.html",
+      "norm_url": "https://www.notebookcheck.net/huawei-reveals-new-wide-screen-smartphone-with-triple-cameras-and-up-to-512-gb-storage.1487743.0.html",
+      "title_zh": "",
+      "title_en": "Huawei reveals new wide-screen smartphone with triple cameras and up to 512 GB storage",
+      "summary": "Huawei has revealed the design of the Nova 17 View ahead of its January 5, 2027, debut. Reservations are now open in China, with the wide-screen smartphone featuring three rear cameras, 12 GB of RAM…",
+      "date": "2026-12-24",
+      "date_display": "2026-12-24 CET",
+      "region": "美国",
+      "source": "Notebookcheck",
+      "category": "cat-pc",
+      "category_name": "笔记本与 PC 硬件",
+      "lifecycle": "new",
+      "is_featured": false,
+      "img": "https://www.notebookcheck.net/fileadmin/_processed_/webp/Notebooks/News/_nc5/huawei-nova-17-view-wide-screen-smartphone-png-q82-w672-h.webp",
+      "product_stage": "just_released",
+      "event_type": "launch",
+      "evidence_source": "article_html",
+      "evidence": [
+        "Doogee recently unveiled the Wide Core with a 6.38-inch display and a 16:10 aspect ratio, while iQOO is believed to be developing a 7-inch wide-screen smartphone."
+      ],
+      "reason_zh": "主要报道新型号的发布或首次开售事件。",
+      "provisional": false,
+      "fetch_status": "ok",
+      "release_date": "",
+      "release_date_kind": "",
+      "release_date_source": "",
+      "release_date_evidence": "",
+      "release_date_precision": "",
+      "release_month_day": "",
+      "analysis_meta": {
+        "rule_version": "v2-phase1-1",
+        "input_hash": "9ce87eebdbcd4fe27b02eb3c53447a4c26b4d0cc37297cc7e0c3c2e3618a080e",
+        "discovery_hash": "af1e024d28af2058304278ee6cfa300ae2acd8e8f72a4a85cc3dcbfb08335538",
+        "release_date_rule_version": "calendar-precision-v2"
+      }
+    },
+    {
+      "url": "https://www.techadvisor.com/article/3309593/tech-advisor-awards-2026-2027-best-new-mid-range-phone-of-year.html",
+      "norm_url": "https://www.techadvisor.com/article/3309593/tech-advisor-awards-2026-2027-best-new-mid-range-phone-of-year.html",
+      "title_zh": "",
+      "title_en": "Nothing Phone (4a) officially named as Tech Advisor’s Best Mid-Range Phone of the Year",
+      "summary": "Here at Tech Advisor, we’re quite strict when it comes to classifying phones. While some would set the bar higher, we require budget phones to be priced at or below £300/$300 when bought outright at…",
+      "date": "2026-12-24",
+      "date_display": "2026-12-24",
+      "region": "美国",
+      "source": "Tech Advisor",
+      "category": "cat-phone",
+      "category_name": "手机",
+      "lifecycle": "old",
+      "is_featured": false,
+      "img": "https://www.techadvisor.com/wp-content/uploads/2026/12/3309593-0-05619300-1796835211-nothing-phone-4a-best-mid-range-phone-of-the-year-1.jpg?quality=50&strip=all",
+      "product_stage": "unknown",
+      "event_type": "other",
+      "evidence_source": "rss_fulltext",
+      "evidence": [
+        "Here at Tech Advisor, we’re quite strict when it comes to classifying phones."
+      ],
+      "reason_zh": "存在否定表达或相互冲突的阶段线索，保留原分类并等待复核。",
+      "provisional": true,
+      "fetch_status": "ok",
+      "release_date": "",
+      "release_date_kind": "",
+      "release_date_source": "",
+      "release_date_evidence": "",
+      "release_date_precision": "",
+      "release_month_day": "",
+      "analysis_meta": {
+        "rule_version": "v2-phase1-1",
+        "input_hash": "c77767723dd7e295a57e305d7080b4669860c8397c6de9cb464c852480b53222",
+        "discovery_hash": "fbe7f9084f0da605a886df6898f38689313bb216762b7c544d1f3d3a08d5d102"
       }
     },
     {
@@ -2258,17 +2331,17 @@
       "source": "Notebookcheck",
       "category": "cat-gaming",
       "category_name": "游戏与主机",
-      "lifecycle": "other",
+      "lifecycle": "old",
       "is_featured": false,
       "img": "https://www.notebookcheck.net/fileadmin/_processed_/webp/Notebooks/News/_nc5/Epic-Games-Store-free-game-mystery-game-christmas-2026-fortune-seller-q82-w672-h.webp",
-      "product_stage": "unknown",
-      "event_type": "other",
+      "product_stage": "existing",
+      "event_type": "deal",
       "evidence_source": "article_html",
       "evidence": [
-        "Epic Games reveals gothic roguelike as new free mystery game for Christmas 2026"
+        "Deal | Epic Games reveals gothic roguelike as new free mystery game for Christmas 2026"
       ],
-      "reason_zh": "缺少一致的产品阶段线索，保留原分类并标记待复核。",
-      "provisional": true,
+      "reason_zh": "主要报道已有产品的促销或降价。",
+      "provisional": false,
       "fetch_status": "ok",
       "release_date": "",
       "release_date_kind": "",
@@ -2276,9 +2349,11 @@
       "release_date_evidence": "",
       "analysis_meta": {
         "rule_version": "v2-phase1-1",
-        "input_hash": "1543e17433ba41d75546c6bb9412df49c0dcf070e914820c08d88c437ff696ba",
-        "discovery_hash": "a342648ae044a807f04ee84f9a177c43358a54ad94d286c8760806b72cd8ff2b"
-      }
+        "input_hash": "a2fc9484a6e4eaa3897b88428fb416e24f2faac5d1db465dfff0316e38565cb7",
+        "discovery_hash": "906139c2c66a29e46f73685d42eb33b2d105b540c65ade5bb02cf2ac2b416414"
+      },
+      "release_date_precision": "",
+      "release_month_day": ""
     },
     {
       "url": "https://www.notebookcheck.net/Latest-PS5-firmware-jailbroken-ahead-of-Christmas.1487202.0.html",
@@ -3345,8 +3420,8 @@
       "release_date_evidence": "",
       "analysis_meta": {
         "rule_version": "v2-phase1-1",
-        "input_hash": "95fae2907e1e4dd435bca39b24dbc7146d040e1d630cd967ff1a915f3c186577",
-        "discovery_hash": "91defef7ceae4b215b8c127c42849877e949eae59a6f5c40776cb0733107a9a0"
+        "input_hash": "7a3354774feea365a1455ffa6c64a414c941bb17619d9d4ae75921b9cec35f6e",
+        "discovery_hash": "b7e81aba06695389527552bd95d63a562fd3ef4ef82925e90107da4bda37c8d0"
       },
       "release_date_precision": "",
       "release_month_day": ""
@@ -3415,8 +3490,8 @@
       "release_date_evidence": "",
       "analysis_meta": {
         "rule_version": "v2-phase1-1",
-        "input_hash": "97f40bc14fd45b9e38da8f60f44e6541019d089c7cfca302164114f2628b3100",
-        "discovery_hash": "02ce50bc0243eccf6da0ddf1feeb9c1520100112a53c68174239798f7d66a6ae"
+        "input_hash": "b7b024512fefb93a7fc79e06131fb76a205276066ea08209896b0fadbd9d116b",
+        "discovery_hash": "740384bdb40043b0f5cb78906550ab9d536f0f6beeafbb9b9e345d66098b9144"
       },
       "release_date_precision": "",
       "release_month_day": ""
@@ -3451,8 +3526,8 @@
       "release_date_evidence": "",
       "analysis_meta": {
         "rule_version": "v2-phase1-1",
-        "input_hash": "669a98fe4217eb0f41559ffd6a8bba9f5c038a421e56aa8fa9a11b4290f10e35",
-        "discovery_hash": "5caf3ae35230861406410f0dfc79fb7a074a6d660583ab24d903ac0128e365d6"
+        "input_hash": "e017c31309cff42bdf91aec479331c3fb089649dbf962b6ccb8fcceba0ac7aa2",
+        "discovery_hash": "be333a92ece783570146830c8aac40d382f4f04adc2b7896900487ad46e2adc4"
       },
       "release_date_precision": "",
       "release_month_day": ""
@@ -3487,8 +3562,8 @@
       "release_date_evidence": "",
       "analysis_meta": {
         "rule_version": "v2-phase1-1",
-        "input_hash": "534d97eb8a8b9b296553fb24b16c40745c3f709df95e54271c2f74b3a18ebd65",
-        "discovery_hash": "e55a7d97e079b9fda341a4c285630e93b4a0bc5eb8a9abf0d42fa202579ed2a6"
+        "input_hash": "636fbc89550eb1ff4f0085d73c7a00c1a335e94cd955f89ba1b8e50bd89c9b1e",
+        "discovery_hash": "630d4f2c505a69f3b674486a86899b65ce0f84bb444597873737a59855491291"
       },
       "release_date_precision": "",
       "release_month_day": ""
@@ -5035,6 +5110,42 @@
         "rule_version": "v2-phase1-1",
         "input_hash": "b11e29895c69ca744712ccd844433b04e86c4a5cf418daf4f04e7d251cbf7791",
         "discovery_hash": "b98acd6fff1b65d4420766f99db4eeb795cd0695da10e16e97fa5e8b4dec4580"
+      }
+    },
+    {
+      "url": "https://www.notebookcheck.net/Bluetooth-7-enables-HD-video-streaming-over-BLE-what-it-means.1486949.0.html",
+      "norm_url": "https://www.notebookcheck.net/bluetooth-7-enables-hd-video-streaming-over-ble-what-it-means.1486949.0.html",
+      "title_zh": "",
+      "title_en": "Bluetooth 7 enables HD video streaming over BLE – what it means",
+      "summary": "For many people, Bluetooth is little more than a way to connect their headphones. US company Argenox has now demonstrated that a new extension makes it possible to stream HD video over the energy-eff…",
+      "date": "2026-12-23",
+      "date_display": "2026-12-23 CET",
+      "region": "美国",
+      "source": "Notebookcheck",
+      "category": "cat-other",
+      "category_name": "其他科技资讯",
+      "lifecycle": "old",
+      "is_featured": false,
+      "img": "https://www.notebookcheck.net/fileadmin/_processed_/webp/Notebooks/News/_nc5/Bluetooth-7-q82-w672-h.webp",
+      "product_stage": "unknown",
+      "event_type": "other",
+      "evidence_source": "article_html",
+      "evidence": [
+        "Bluetooth 7 enables HD video streaming over BLE – what it means"
+      ],
+      "reason_zh": "缺少一致的产品阶段线索，保留原分类并标记待复核。",
+      "provisional": true,
+      "fetch_status": "ok",
+      "release_date": "",
+      "release_date_kind": "",
+      "release_date_source": "",
+      "release_date_evidence": "",
+      "release_date_precision": "",
+      "release_month_day": "",
+      "analysis_meta": {
+        "rule_version": "v2-phase1-1",
+        "input_hash": "45a7e517e942d9d7d1f4bc31d4239ce0ecf0456cd2ab119bd25d44c45223c428",
+        "discovery_hash": "d803c03cbd71224762f86a6c3f7d466f20643f665b073cd1c49a34fa34bbda9e"
       }
     },
     {
@@ -9121,8 +9232,8 @@
       "fetch_status": "ok",
       "analysis_meta": {
         "rule_version": "v2-phase1-1",
-        "input_hash": "dcf672aa987a7a9b7ac30a778b02b345bc5a776dc1361086c8bca70d98ecd007",
-        "discovery_hash": "4460b96deed8af70cde1aae832fc3b65575de2d93616e28074744a2fefca97d7"
+        "input_hash": "eec16818e0c06937e399937af3d379e8a513050637ce4df5c79c2d4b09a380fa",
+        "discovery_hash": "aab8ed007272486e94b10a2c769fc2ae65490a7fa4b0ba7f9e198838df59b4b5"
       },
       "release_date": "",
       "release_date_kind": "",
@@ -9158,8 +9269,8 @@
       "fetch_status": "ok",
       "analysis_meta": {
         "rule_version": "v2-phase1-1",
-        "input_hash": "9268e02d17291a08d6b9e3501f94f129f72732ee9697cadf15d4f9a105595343",
-        "discovery_hash": "762a97b9f7c74aa9dc52cebe05589a0f7d3b22780aaf8b6b1c470e8c280bc706"
+        "input_hash": "7adcc05c8987d1e443485cea38beff3304643ba33d49e53654bcd038ed871875",
+        "discovery_hash": "d30654802db72e08917827f550d053e1e4c4c84f0d59a45b0cd9185fae5b469b"
       },
       "release_date": "",
       "release_date_kind": "",
@@ -13436,8 +13547,8 @@
       "fetch_status": "ok",
       "analysis_meta": {
         "rule_version": "v2-phase1-1",
-        "input_hash": "7a0d61f545c8d72b8993aef77858d15ab06a009e77d4f6a577a40eccd6d00975",
-        "discovery_hash": "6b15308b8961c940545ee13ccbbee1c0f81ae8e2f36a146c7020c9fc11fd9cf9"
+        "input_hash": "e9ae207a4ef9497cf0f6270792c61e8f57ecb3c6131e3460a6eeb08149890931",
+        "discovery_hash": "bb79c299fff7fb50ac9b24827ed02e6265a3d0b9f60acbd12c442740cf4e3566"
       },
       "release_date": "",
       "release_date_kind": "",
@@ -17939,8 +18050,8 @@
       "fetch_status": "ok",
       "analysis_meta": {
         "rule_version": "v2-phase1-1",
-        "input_hash": "a81ecbff8b363d2095214ca2304cdc7df89f11e6bc7774a567c8ea1ad17184f4",
-        "discovery_hash": "685b711867420f1cb315f2cb3927c70f99384463c253836b0b6a85610a20d78a"
+        "input_hash": "58d7bac34b97089ef74fdb319be10d81c14ab8cb8a5077924814c18952667c87",
+        "discovery_hash": "d4154462622d6c004bcbf767aad5fb1f1bd149df3b688d77b9d158abbaefea26"
       },
       "release_date": "",
       "release_date_kind": "",
@@ -20253,8 +20364,8 @@
       "fetch_status": "ok",
       "analysis_meta": {
         "rule_version": "v2-phase1-1",
-        "input_hash": "def91cd8a41a1ea7ee8d292f12dd29a065a1eb7cfdf820069b51511b3334e8df",
-        "discovery_hash": "09793945af401872c96ebb792941ab1b971204650ad1e72ef3f0d83cb84c81a7"
+        "input_hash": "2a95ac155d18f8984f42d9e4517881ff9ab01597c30d83896829dfda8a828283",
+        "discovery_hash": "e4c12cfb2d8d12927c1bda7797c620c293259ece7582acc423f90cdf7e012a6a"
       },
       "release_date": "",
       "release_date_kind": "",
@@ -20289,8 +20400,8 @@
       "fetch_status": "ok",
       "analysis_meta": {
         "rule_version": "v2-phase1-1",
-        "input_hash": "9df67f66be7bbf08666a190fc9f1a208d9c97d2bb1e45f5c4d5f7a6c9bade91b",
-        "discovery_hash": "37eb8d949ec13db4c70159e276210f1a44f7fa9ee26596fdf381b74df99f097d"
+        "input_hash": "e5d6503613d4d72ac6dcd1f1fb5889d34be16ae0981cec7e4a2ef63a2aef365c",
+        "discovery_hash": "1928d057c419d8d40137c1f694ede0cd2ec6e8fd942ba418c7fe321159b34bf3"
       },
       "release_date": "",
       "release_date_kind": "",

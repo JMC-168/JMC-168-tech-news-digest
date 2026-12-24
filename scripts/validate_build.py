@@ -39,6 +39,16 @@ def validate(path):
         assert soup.select_one(selector), f"Missing V19/V2 control: {selector}"
     assert len(soup.select("#overview > details.fold-panel")) == 5
     assert len(soup.select(".stage-btn[data-stage-filter]")) == 5
+    from new_products import HEADERS
+    assert soup.select_one('#side-newmodels-btn') and soup.select_one('#newmodels-section')
+    assert [cell.get_text(strip=True) for cell in soup.select('.nm-table thead th')] == HEADERS, 'New-model table must have exactly nine columns'
+    ids=[]
+    for row in soup.select('#nm-tbody tr[data-nm-id]'):
+        ids.append(row['data-nm-id'])
+        assert len(row.select(':scope > td')) == 9
+    assert len(ids) == len(set(ids)), 'Duplicate models'
+    assert all(not fold.has_attr('open') for fold in soup.select('.np-src-fold')), 'Sources must default to collapsed'
+    assert len(soup.select('[data-nm-cat]')) == 11, 'Ten existing categories plus all'
     assert not soup.select_one("#fold-evidence").has_attr("open")
     assert not soup.select_one("#fold-product-stage").has_attr("open")
     for marker in ("hot-cluster-fav-btn", "导出全部 CSV", "bottom: 24px", "aspect-ratio: 16 / 10", "is-expanded"):

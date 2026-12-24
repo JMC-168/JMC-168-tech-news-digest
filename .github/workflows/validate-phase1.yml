@@ -17,13 +17,13 @@ jobs:
       - run: pip install -r requirements.txt
       - name: Python compile and unit tests
         run: |
-          python -m py_compile scripts/update_digest.py scripts/article_analysis.py scripts/release_dates.py scripts/versioning.py scripts/validate_build.py
+          python -m py_compile scripts/update_digest.py scripts/article_analysis.py scripts/release_dates.py scripts/new_products.py scripts/model_extraction.py scripts/versioning.py scripts/validate_build.py
           python -m unittest discover -s tests -v
       - name: Offline dry run and static page checks
         run: |
           python scripts/update_digest.py --dry-run --output /tmp/digest-offline.html
           python scripts/validate_build.py /tmp/digest-offline.html
-          git diff --exit-code -- data/cache.json data/version.txt
+          git diff --exit-code -- data/cache.json data/version.txt data/new_products.json
       - name: DOM interactions (favorites, mobile controls, full CSV)
         run: |
           npm install --prefix "$RUNNER_TEMP/digest-dom" --no-audit --no-fund linkedom@0.18.15
@@ -32,7 +32,10 @@ jobs:
         run: |
           cp data/cache.json /tmp/digest-cache.json
           cp data/version.txt /tmp/digest-version.txt
-          python scripts/update_digest.py --cache-file /tmp/digest-cache.json --version-file /tmp/digest-version.txt --output /tmp/digest-live.html --analysis-limit 12 --analysis-budget 90
+          cp data/new_products.json /tmp/digest-new-products.json
+          python scripts/update_digest.py --cache-file /tmp/digest-cache.json --version-file /tmp/digest-version.txt --new-products-file /tmp/digest-new-products.json --output /tmp/digest-live.html --analysis-limit 12 --analysis-budget 90
+          cmp data/new_products.json /tmp/digest-new-products.json
+          git diff --exit-code -- data/new_products.json
           python scripts/validate_build.py /tmp/digest-live.html
       - uses: actions/upload-artifact@v4
         with:
@@ -41,4 +44,5 @@ jobs:
             /tmp/digest-offline.html
             /tmp/digest-live.html
             /tmp/digest-cache.json
+            /tmp/digest-new-products.json
           retention-days: 3

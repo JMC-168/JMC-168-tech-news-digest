@@ -90,11 +90,15 @@ V19 字号、可展开英文原题、16:10 缩略图、固定收藏按钮、热�
 
 **导出全部 CSV** 不受当前页面、搜索、筛选或热点汇总影响，导出当前文章全集及未过期的历史收藏，按原键去重。原 12 列次序不变，追加 **产品阶段、事件类型、判断来源、判断依据、中文理由**，合计 17 列，UTF-8 BOM。
 
+## V29 新品型号表
+
+热点下方新增独立九列型号表，保留全部现有文章分类和功能。自动提取 / 去重 / 发现来源汇总与手工核验分离：`data/new_products.json` 是只读覆盖文件，定时任务不会重写；官网尺寸和核验链接需单独联网或人工 / AI 复核。新增独立“导出新品表 CSV”（UTF-8 BOM，全部型号九列），原“导出全部 CSV”仍为完整文章十七列。维护字段、日期精度与核验边界见 [新品型号表说明](docs/NEW_MODELS_TABLE.md)。首次功能升级使用 `--release-level major` 到 V29，日后小改走 V29.1。
+
 ## 验证
 
 ```sh
 pip install -r requirements.txt
-python3 -m py_compile scripts/update_digest.py scripts/article_analysis.py scripts/release_dates.py scripts/versioning.py scripts/validate_build.py
+python3 -m py_compile scripts/update_digest.py scripts/article_analysis.py scripts/release_dates.py scripts/new_products.py scripts/model_extraction.py scripts/versioning.py scripts/validate_build.py
 python3 -m unittest discover -s tests -v
 python3 scripts/update_digest.py --dry-run --output /tmp/digest-preview.html
 python3 scripts/validate_build.py /tmp/digest-preview.html

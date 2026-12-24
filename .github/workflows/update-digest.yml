@@ -54,7 +54,10 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           TZ: America/Los_Angeles
           RELEASE_LEVEL: ${{ github.event.inputs.release_level || 'auto' }}
-        run: python scripts/update_digest.py --release-level "$RELEASE_LEVEL"
+        run: |
+          cp data/new_products.json "$RUNNER_TEMP/new-products-before.json"
+          python scripts/update_digest.py --release-level "$RELEASE_LEVEL"
+          cmp data/new_products.json "$RUNNER_TEMP/new-products-before.json"
       - name: Validate generated page
         run: python scripts/validate_build.py index.html
       - name: Commit data or explicit release changes

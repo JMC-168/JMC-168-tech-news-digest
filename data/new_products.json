@@ -420,15 +420,11 @@
       "import_row_index": 14,
       "verification_sources": [
         {
-          "label": "Gizmochina",
-          "url": "https://www.gizmochina.com/2026/12/17/oneplus-turbo-7-pro-launches-with-a-snap-on-cooling-fan-185hz-display-and-9000mah-battery/"
-        },
-        {
-          "label": "EgyMonitor",
-          "url": "https://egymonitor.com/en/posts/oneplus-turbo-7-pro-launch-specs-185hz-9000mah-fan-case-2026"
+          "label": "Notebookcheck：Turbo 7 标准版发布报道",
+          "url": "https://www.notebookcheck.net/oneplus-launches-gaming-focused-smartphone-with-10-000-mah-battery-and-165-hz-display.1481722.0.html"
         }
       ],
-      "verification_note": "状态来自附件外部核验记录；具体范围以来源为准。"
+      "verification_note": "媒体正文明确为 Turbo 7 标准版（10,000mAh / 165Hz），与 Turbo 7 Pro 区分；美国上市未确认。"
     },
     "oneplus:turbo7pro": {
       "name": "OnePlus Turbo 7 Pro",
@@ -883,11 +879,11 @@
       "dimensions_screen": "爆料：展开 149×110×5.8mm；折叠 110×76×12.6mm；215g；6.92\" + 4.97\"",
       "us_opportunity": "★★★★☆（CES 2027 重点折叠屏，美国市场关注度高）",
       "preferred_accessories": "折叠壳、外屏钢化膜、内屏软膜",
-      "dev_advice": "建议与第 33 行合并；CES 2027 实机公布后第一时间锁尺寸。",
+      "dev_advice": "CES 2027 实机公布后第一时间锁尺寸。",
       "verification_status": "早期传闻/待核验",
       "is_new_hardware": true,
       "suggested_category": "手机",
-      "duplicate_or_note": "阶段正确（已为「即将发布」）；与第 33 行「Motorola Razr Flex」疑似同款重复",
+      "duplicate_or_note": "阶段已修正为即将发布；Razr Flex 与 Razr Flex 27 的同款记录和发现来源已合并。",
       "import_row_index": 34,
       "verification_sources": [
         {
@@ -1004,7 +1000,7 @@
       "stage": "upcoming",
       "category": "cat-wearable",
       "release_region": "发布地区未注明（预计全球/美国，未官宣）",
-      "stage_time": "早期传闻：预计 2027 年发布（监管泄露，未官宣地区与日期）",
+      "stage_time": "早期传闻：2027 年产品计划推测（仅充电器监管线索，具体发布日期与地区未官宣）",
       "dimensions_screen": "无屏幕（智能戒指）；尺寸暂无可靠数据",
       "us_opportunity": "★★★★☆（Oura 在美国智能戒指赛道占据头部心智）",
       "preferred_accessories": "戒指硅胶保护套、充电盒保护套、尺寸测量套件",
@@ -1016,11 +1012,12 @@
       "import_row_index": 38,
       "verification_sources": [
         {
-          "label": "Tech Advisor",
-          "url": "https://www.techadvisor.com/all"
+          "label": "Tech Advisor：Ring Max 充电器监管线索（非官宣）",
+          "url": "https://www.techadvisor.com/article/3320244/oura-ring-max-5-smart-device-fitness-tracker.html"
         }
       ],
-      "verification_note": "状态来自附件外部核验记录；具体范围以来源为准。"
+      "verification_note": "仅找到 Ring Max Charger 的监管线索报道，不能确认最终产品名、发布日期或尺寸。",
+      "display_note": "仅找到 Ring Max Charger 的监管线索报道，不能确认最终产品名、发布日期或尺寸。"
     },
     "retroid:pocketflip3": {
       "name": "Retroid Pocket Flip 3",
@@ -1127,23 +1124,24 @@
       "stage": "upcoming",
       "category": "cat-audio",
       "release_region": "发布地区未注明（未公布具体上市日）",
-      "stage_time": "2026-12-22 报道提及（Samsung 2027 音频阵容；具体发布日与地区未注明）",
-      "dimensions_screen": "无屏幕（蓝牙音箱）；整机三围暂无可靠数据",
-      "us_opportunity": "★★☆☆☆（音箱外设配件需求弱，且官方细节未完整披露）",
-      "preferred_accessories": "收纳包、壁挂/桌面支架",
-      "dev_advice": "暂不立项，待 CES 2027 或正式发布后观察。",
+      "stage_time": "2026-12-21 报道提及蓝牙认证（头戴式耳机，具体发布日期与地区未注明）",
+      "dimensions_screen": "无屏幕（传闻中的头戴式无线耳机）；整机尺寸暂无可靠数据",
+      "us_opportunity": "★★☆☆☆（头戴式耳机适配观察，美国上市及正式型号未确认）",
+      "preferred_accessories": "耳机收纳包、耳罩保护套（待实物尺寸确认）",
+      "dev_advice": "等待官方确认产品名称、耳机形态与尺寸后再评估专用配件。",
       "verification_status": "早期传闻/待核验",
       "is_new_hardware": true,
       "suggested_category": "音频与耳机",
-      "duplicate_or_note": "无重复；2027 无线蓝牙音箱/音频新品系列提及",
+      "duplicate_or_note": "发现来源为头戴式耳机，已移除错位的音箱/条形音箱报道。",
       "import_row_index": 43,
       "verification_sources": [
         {
-          "label": "GadgetHacks",
-          "url": "https://samsung.gadgethacks.com/news/samsung-2027-soundbar-lineup-what-works-without-samsung-tvs/"
+          "label": "SamMobile：Galaxy Studio 头戴式耳机传闻（非官宣）",
+          "url": "https://www.sammobile.com/news/samsung-galaxy-studio-headphones-airpods-max-rival/"
         }
       ],
-      "verification_note": "状态来自附件外部核验记录；具体范围以来源为准。"
+      "verification_note": "现有线索为头戴式耳机传闻与蓝牙认证报道，不代表官方发布；尺寸和上市地区待核验。",
+      "display_note": "现有线索为头戴式耳机传闻与蓝牙认证报道，不代表官方发布；尺寸和上市地区待核验。"
     },
     "samsung:galaxyxcover8": {
       "name": "Samsung Galaxy XCover 8",

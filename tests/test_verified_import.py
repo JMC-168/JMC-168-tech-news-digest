@@ -175,11 +175,11 @@ class ReleaseRegionTests(TestCase):
         self.build(record);self.build(record)
         self.assertEqual(record,before)
 
-    def test_maintained_time_without_any_date_keeps_explicit_unknown_hint(self):
+    def test_maintained_time_with_unknown_note_does_not_append_another(self):
         text='早期传闻：规格与设计已泄露（发布时间与地区未注明）'
         record=self.record('发布地区未注明',text)
         row=self.build(record)
-        self.assertIn(text,row['timing']);self.assertIn(models.UNKNOWN_TIME,row['timing'])
+        self.assertEqual(text,row['timing']);self.assertEqual(row['region_suffix'],'')
         self.assertEqual(record['products']['samsung:galaxys27ultra']['stage_time'],text)
         dated=self.build(self.record('发布地区未注明','预计 January 6（原文未注明年份）'))
         self.assertNotIn(models.UNKNOWN_TIME,dated['timing'])

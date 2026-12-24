@@ -10,7 +10,7 @@ import re
 from urllib.parse import urlparse
 
 from model_extraction import extract_models, model_matches, normalized
-from release_dates import date_display, valid_date, valid_month_day
+from release_dates import SOURCES, TABLE_TIMING_VERSION, date_display, extract_timing_clues, release_signals, valid_date, valid_month_day
 
 ROOT = Path(__file__).resolve().parents[1]
 OVERRIDES_PATH = ROOT / 'data/new_products.json'
@@ -19,6 +19,7 @@ HEADERS = ['产品', '产品类目', '阶段/时间', '美国机会', '尺寸/�
 STAGES = {'upcoming':'即将发布', 'just_released':'刚刚发布'}
 PENDING = '暂未官方确认（待核验）'
 NO_DIMENSIONS = '暂无可靠整机尺寸'
+UNKNOWN_TIME = '发布时间暂未知'
 SITE_SHORT = {'Notebookcheck':'NC', 'PhoneArena':'PA', 'Android Headlines':'AH', 'Tech Advisor':'TA'}
 
 
@@ -100,18 +101,23 @@ def recommendations(name, category, verified):
 
 
 def manual_time(record):
+    parts = []
     if 'release_time' in record:
-        return str(record['release_time'] or '')
-    if valid_date(record.get('release_date')):
-        return ('预计发布：' if record.get('release_date_estimated') else '发布：') + record['release_date']
-    if valid_month_day(record.get('release_month_day')):
+        parts.append(str(record['release_time'] or ''))
+    elif valid_date(record.get('release_date')):
+        parts.append(('预计发布：' if record.get('release_date_estimated') else '发布：') + record['release_date'])
+    elif valid_month_day(record.get('release_month_day')):
         month, day = map(int, record['release_month_day'].split('-'))
-        return f'发布：{month}月{day}日（原文未注明年份）'
-    return ''
+        parts.append(f'发布：{month}月{day}日（原文未注明年份）')
+    for field,label in (('preorder_date','预购'),('availability_date','上市')):
+        if valid_date(record.get(field)):
+            parts.append(label+'：'+record[field])
+    return '；'.join(part for part in parts if part)
 
 
 def build_products(items, overrides, categories, config=None):
     config = config or json.loads(MODEL_CONFIG_PATH.read_text(encoding='utf-8'))
+    timing_config = json.loads((ROOT / 'data/analysis_config.json').read_text(encoding='utf-8'))
     curated = overrides['products']
     alias_index = {}
     for raw_key, record in curated.items():
@@ -134,7 +140,7 @@ def build_products(items, overrides, categories, config=None):
             unresolved.append({'url':item['url'], 'title':item.get('title_zh') or item.get('title_en',''), 'source':item.get('source','')})
         for model in models:
             key = alias_index.get(key_for(model['id']), alias_index.get(key_for(model['name']), model['id']))
-            product = products.setdefault(key, {'id':key, 'name':model['name'], 'stage':item['product_stage'], 'categories':[], 'sources':{}, 'times':[]})
+            product = products.setdefault(key, {'id':key, 'name':model['name'], 'stage':item['product_stage'], 'categories':[], 'sources':{}, 'times':[], 'clues':[], 'signals':[]})
             product['categories'].append(item['category'])
             if item['product_stage'] == 'just_released':
                 product['stage'] = 'just_released'
@@ -144,10 +150,13 @@ def build_products(items, overrides, categories, config=None):
             timing = article_date(item, model, len(models)==1)
             if timing:
                 product['times'].append(timing)
+            product['signals'].append(release_signals(item,text,model))
+            source = item.get('evidence_source','title')
+            product['clues'].extend(extract_timing_clues(item,text if source in SOURCES else '',source if source in SOURCES else 'title',timing_config,model))
     # Curated entries survive the rolling article window unless explicitly hidden.
     for key, record in records.items():
         if key not in products and record.get('name') and record.get('include_without_articles',True) and record.get('product_stage') in STAGES:
-            products[key] = {'id':key, 'name':record['name'], 'stage':record['product_stage'], 'categories':[], 'sources':{}, 'times':[]}
+            products[key] = {'id':key, 'name':record['name'], 'stage':record['product_stage'], 'categories':[], 'sources':{}, 'times':[], 'clues':[], 'signals':[]}
     result = []
     for key, product in products.items():
         record = records.get(key,{})
@@ -157,14 +166,23 @@ def build_products(items, overrides, categories, config=None):
         category = record.get('category') or (Counter(product['categories']).most_common(1)[0][0] if product['categories'] else 'cat-other')
         product['category_id'] = category if category in categories else 'cat-other'
         product['category'] = categories[product['category_id']]
+        all_prelaunch = bool(product['signals']) and all(s['prelaunch'] and not s['confirmed'] for s in product['signals'])
+        if all_prelaunch:
+            product['stage'] = 'upcoming'
+        elif any(s['confirmed'] for s in product['signals']):
+            product['stage'] = 'just_released'
         product['stage'] = record.get('product_stage') if record.get('product_stage') in STAGES else product['stage']
         product['stage_label'] = STAGES[product['stage']]
         product['times'] = list(dict.fromkeys(product['times']))
         # Explicit empty curated values intentionally suppress an automatic value.
-        if any(field in record for field in ('release_time','release_date','release_month_day')):
+        if any(field in record for field in ('release_time','release_date','release_month_day','preorder_date','availability_date')):
             product['timing'] = manual_time(record)
         else:
-            product['timing'] = '；'.join(product['times'])
+            clues = [clue for clue in product['clues'] if clue['estimated'] or not all_prelaunch]
+            confirmed = ([] if all_prelaunch else product['times']) + [clue['text'] for clue in clues if not clue['estimated']]
+            forecasts = [clue['text'] for clue in clues if clue['estimated']]
+            product['timing'] = '；'.join(dict.fromkeys(confirmed or forecasts))
+        product['timing'] = product['timing'] or UNKNOWN_TIME
         product['sources'] = sorted(product['sources'].values(), key=lambda s:(s['date'],s['source'],s['url']), reverse=True)
         product['verify_links'] = [dict(v,url=safe_url(v.get('url'))) for v in record.get('verification_sources',[]) if safe_url(v.get('url'))]
         product['verified'] = record.get('verification_status') == 'verified' and bool(product['verify_links'])
@@ -180,6 +198,7 @@ def build_products(items, overrides, categories, config=None):
         product['csv_cells'] = csv_cells(product)
         product['search'] = ' '.join(product['csv_cells'] + [s['title'] for s in product['sources']]).lower()
         del product['categories']
+        del product['clues'], product['signals']
         result.append(product)
     return {'products':sorted(result,key=lambda p:(p['stage']!='just_released',p['name'].casefold())), 'unresolved':unresolved}
 
@@ -202,7 +221,7 @@ def export_csv(products):
 
 def fingerprint(overrides, config=None):
     config = config or json.loads(MODEL_CONFIG_PATH.read_text(encoding='utf-8'))
-    return hashlib.sha256(json.dumps([overrides,config],ensure_ascii=False,sort_keys=True,separators=(',',':')).encode()).hexdigest()
+    return hashlib.sha256(json.dumps([overrides,config,TABLE_TIMING_VERSION],ensure_ascii=False,sort_keys=True,separators=(',',':')).encode()).hexdigest()
 
 
 def script_json(value):

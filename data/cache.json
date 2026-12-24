@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "last_updated": "2026-12-24T06:25:50+00:00",
+  "last_updated": "2026-12-24T06:54:53+00:00",
   "last_status": "新增 0 篇；分析/重试已同步",
   "clusters": [
     {
@@ -23830,5 +23830,5 @@
       }
     }
   ],
-  "new_products_config_hash": "b5067df8dde24a208dbd5653ba48e02f8cbea3e18a7f69be35b6d6ca13177c89"
+  "new_products_config_hash": "c15b5d0ebdbeed5b22561f956558af181875e98fa4fe34cc52ebe307b5afa80d"
 }

@@ -150,6 +150,7 @@ async function main() {
   assert.ok(modelRows.length);
   assert.equal(new Set(modelRows.map(row=>row.getAttribute('data-nm-id'))).size,modelRows.length);
   assert.ok(modelRows.every(row=>row.children.length===9));
+  assert.ok(modelRows.every(row=>row.children[2].querySelector('div').textContent.trim()),'Every model must show timing or the explicit unknown placeholder');
   assert.equal(document.querySelectorAll('[data-nm-cat]').length,11);
   for(const fold of document.querySelectorAll('.np-src-fold')) {
     assert.equal(fold.hasAttribute('open'),false);

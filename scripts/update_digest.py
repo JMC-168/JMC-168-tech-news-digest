@@ -32,6 +32,7 @@ import requests
 from bs4 import BeautifulSoup
 from article_analysis import ANALYSIS_FIELDS, enrich_articles, load_config, migrate_legacy
 from release_dates import date_display
+from versioning import bump_version, normalize_version
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 TEMPLATE_PATH = BASE_DIR / "template.html"
@@ -468,7 +469,7 @@ def render_row_item(it: dict[str, Any], dup: dict[str, Any] | None) -> str:
     )
 
 
-def render_html(items: list[dict[str, Any]], clusters: list[dict[str, Any]], version: int, output_path: Path, updated_at: str = "") -> None:
+def render_html(items: list[dict[str, Any]], clusters: list[dict[str, Any]], version: str | int, output_path: Path, updated_at: str = "") -> None:
     tpl = TEMPLATE_PATH.read_text(encoding="utf-8")
     items_sorted = sorted(items, key=lambda x: (x.get("date", ""), 1 if x.get("is_featured") else 0), reverse=True)
 
@@ -572,7 +573,7 @@ def render_html(items: list[dict[str, Any]], clusters: list[dict[str, Any]], ver
             f'{feat_html}{arch_html}</section>'
         )
 
-    ver_label = f"当前版本：V{version}"
+    ver_label = f"当前版本：V{normalize_version(version)}"
     # Use the last material change, never the current render time.
     updated = datetime.fromisoformat(updated_at) if updated_at else datetime(1970, 1, 1, tzinfo=timezone.utc)
     bj_now = updated.astimezone(timezone(timedelta(hours=8))).strftime("%Y-%m-%d %H:%M")
@@ -733,6 +734,8 @@ def main() -> int:
     parser = argparse.ArgumentParser(description="RSS discovery + evidence analysis + static HTML.")
     parser.add_argument("--dry-run", action="store_true", help="离线渲染，不访问网络、不写入缓存或版本")
     parser.add_argument("--force-bump", action="store_true", help="兼容旧命令；无实际变化时不会递增版本")
+    parser.add_argument("--release-level", choices=("auto", "minor", "major"), default="auto",
+                        help="auto：数据变化才递增小版本；minor/major：显式发布小版本/主版本")
     parser.add_argument("--output", default=str(DEFAULT_OUTPUT))
     parser.add_argument("--cache-file", type=Path, default=CACHE_PATH)
     parser.add_argument("--version-file", type=Path, default=VERSION_PATH)
@@ -745,7 +748,10 @@ def main() -> int:
 
     cache = json.loads(args.cache_file.read_text(encoding="utf-8"))
     original = json.loads(json.dumps(cache))
-    version = int(args.version_file.read_text(encoding="utf-8").strip()) if args.version_file.exists() else 15
+    try:
+        version = normalize_version(args.version_file.read_text(encoding="utf-8")) if args.version_file.exists() else "15"
+    except ValueError as error:
+        parser.error(str(error))
     by_url = {norm_url(it.get("norm_url") or it.get("url", "")): it for it in cache.get("items", []) if it.get("url")}
     new_items = []
     warnings = []
@@ -804,13 +810,16 @@ def main() -> int:
     def material(data):
         return {key: value for key, value in data.items() if key not in ("last_updated", "last_status")}
     changed = material(cache) != material(original)
-    if not args.dry_run and changed:
-        version += 1
+    release_requested = args.release_level != "auto"
+    save_update = not args.dry_run and (changed or release_requested)
+    if save_update:
+        version = bump_version(version, "major" if args.release_level == "major" else "minor")
         cache["last_updated"] = datetime.now(timezone.utc).isoformat(timespec="seconds")
-        cache["last_status"] = f"新增 {sum(item['norm_url'] in by_url for item in new_items)} 篇；分析/重试已同步"
+        cache["last_status"] = (f"新增 {sum(item['norm_url'] in by_url for item in new_items)} 篇；分析/重试已同步"
+                                if changed else f"手动发布{'主版本' if args.release_level == 'major' else '小版本'} V{version}")
     out_path = Path(args.output)
     render_html(cache["items"], cache.get("clusters", []), version, out_path, cache.get("last_updated", ""))
-    if not args.dry_run and changed:
+    if save_update:
         write_atomic(args.cache_file, json.dumps(cache, ensure_ascii=False, indent=2) + "\n")
         write_atomic(args.version_file, f"{version}\n")
     print(f"[DONE] items={len(by_url)}, material_changed={changed}, V{version}, HTML={out_path.stat().st_size} bytes")

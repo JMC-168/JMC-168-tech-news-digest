@@ -13,7 +13,25 @@
 
 定时 `17 */12 * * *`，即北京时间 **08:17 / 20:17**，每天两次，也可手动运行。GitHub 调度可能延迟，无法保证绝不漏过来源的短 RSS 窗口。并发组覆盖取数、提交和部署，`cancel-in-progress: false`，防止本工作流互相覆盖。
 
-只在文章、分析或实际重试状态发生变化时更新数据时间戳、递增版本并提交；单纯再次执行或重新渲染不生成时间戳提交。旧的 `--force-bump` 参数仅兼容命令，不会无变化递增版本。
+常规自动更新只在文章、分析或实际重试状态变化时更新时间戳、递增小版本并提交；无变化重跑不生成时间戳提交。旧的 `--force-bump` 参数仅兼容命令，不会无变化递增版本。
+
+## 版本规则：小改用小版本，大改升主版本
+
+- 日常数据刷新、页面小修、文案和细节调整：`V28 → V28.1 → V28.2`。
+- 小版本按整数连续递增：`V28.9 → V28.10 → V28.11`，不会自动跳到 V29。
+- 大功能、架构或整体方案改动时，发布者明确选择主版本升级：`V28.11 → V29`，小版本归零；后续小改从 V29.1 开始。不根据新增文章数量判断大改。
+
+`data/version.txt` 保存 `28` 或 `28.1`（不带 V），兼容旧整数版本。程序不使用小数运算，避免把 28.10 当成 28.1。
+
+手动运行 **Update Tech News Digest** 时可选择 `release_level`：
+
+| 选项 | 用途 |
+| --- | --- |
+| auto（默认） | 定时/普通更新；数据实变才增加小版本，无变化保持版本 |
+| minor | 明确发布一次界面或代码小修，即使资讯数据没变，也增加小版本 |
+| major | 明确发布一次大改，主版本加一，小版本归零 |
+
+CLI 对应 `--release-level auto/minor/major`。显式 minor/major 是人为指定的一次发布，会更新版本、生成页和发布记录；常规自动任务仍不空提交。`--dry-run` 无论选哪种级别都不写缓存或版本。当前 V28 作为基准保留，后续首次小更新将进入 V28.1。
 
 ## 四站固定策略
 
@@ -76,7 +94,7 @@ V19 字号、可展开英文原题、16:10 缩略图、固定收藏按钮、热�
 
 ```sh
 pip install -r requirements.txt
-python3 -m py_compile scripts/update_digest.py scripts/article_analysis.py scripts/release_dates.py scripts/validate_build.py
+python3 -m py_compile scripts/update_digest.py scripts/article_analysis.py scripts/release_dates.py scripts/versioning.py scripts/validate_build.py
 python3 -m unittest discover -s tests -v
 python3 scripts/update_digest.py --dry-run --output /tmp/digest-preview.html
 python3 scripts/validate_build.py /tmp/digest-preview.html
@@ -88,4 +106,4 @@ python3 scripts/validate_build.py /tmp/digest-preview.html
 
 前端交互可使用 `linkedom@0.18.15` 运行 `node tests/check_interactions.cjs /tmp/digest-preview.html`；PR 工作流会临时安装该测试依赖。它验证 DOM 行为，不等同真实浏览器的视觉验收。此次本地结果见 [V2 第一阶段验收记录](docs/V2_PHASE1_ACCEPTANCE.md)。
 
-基底核对：本分支创建时 `main` 为 `5a205a1`，模板已有用户列出的 V19 控件，但 `data/version.txt` 仍写 18。沿用实际计数，不凭空跳号；后续有实际数据变化才递增。
+历史基底核对：V2 第一阶段从 `5a205a1` 创建时，模板已有用户列出的 V19 控件，但 `data/version.txt` 仍写 18，当时沿用实际计数。现从 V28 起采用上述主版本/小版本规则。

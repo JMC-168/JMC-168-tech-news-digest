@@ -1,0 +1,2 @@
+# Keep imported review evidence byte-identical across Windows and Linux checkouts.
+data/imports/*.json -text

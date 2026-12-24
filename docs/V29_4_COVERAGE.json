@@ -1,0 +1,88 @@
+{
+  "release": "V29.4",
+  "baseline_commit": "c8ef6b83eeaca0833cd2cbf4b00d61b7ac93097f",
+  "source_attachment": "new_products_verified_v29.json",
+  "source_sha256": "d6ee0d0c034db92c824979b4ed8b59617dac828f7baab4e7258813cd5d6db87d",
+  "definitions": {
+    "with_verification_links": "至少一个语法有效的外部 HTTP(S) 链接；含媒体或首页，不等于官方逐项确认或 HTTP 实测成功",
+    "with_time_reference": "阶段/时间文本包含年份、月日或展会/季度等线索，包含明确标注的报道/认证时间",
+    "with_release_date_or_window": "排除只有报道日期/贸易记录日期的条目后，可用的发布日或预计窗口",
+    "with_specs_or_form_clue": "含屏幕参数、公制尺寸、无屏幕硬件形态等线索；包括明确标注的爆料和参考型号，不代表全部为本机确认三围",
+    "verified_records": "核验状态为附件已核验或原有 verified 且有有效来源；按附件保留状态，非本次重新逐条官方确认",
+    "verified_with_metric_size": "外部核验状态为已核验且文本含 mm/cm 参数，包括厚度，不等于全部为完整三围",
+    "with_explicit_region": "release_region 有具体地区且不以发布地区未注明起头"
+  },
+  "before": {
+    "total": 45,
+    "counts": {
+      "with_verification_links": 2,
+      "with_time_reference": 6,
+      "with_release_date_or_window": 6,
+      "with_specs_or_form_clue": 2,
+      "with_explicit_region": 0,
+      "verified_records": 2,
+      "verified_with_metric_size": 1
+    },
+    "percent": {
+      "with_verification_links": 4.4,
+      "with_time_reference": 13.3,
+      "with_release_date_or_window": 13.3,
+      "with_specs_or_form_clue": 4.4,
+      "with_explicit_region": 0.0,
+      "verified_records": 4.4,
+      "verified_with_metric_size": 2.2
+    }
+  },
+  "attachment_before_dedup": {
+    "total": 45,
+    "counts": {
+      "with_verification_links": 45,
+      "with_time_reference": 43,
+      "with_release_date_or_window": 40,
+      "with_specs_or_form_clue": 39,
+      "with_explicit_region": 38,
+      "verified_records": 26,
+      "verified_with_metric_size": 10
+    },
+    "percent": {
+      "with_verification_links": 100.0,
+      "with_time_reference": 95.6,
+      "with_release_date_or_window": 88.9,
+      "with_specs_or_form_clue": 86.7,
+      "with_explicit_region": 84.4,
+      "verified_records": 57.8,
+      "verified_with_metric_size": 22.2
+    }
+  },
+  "after": {
+    "total": 42,
+    "counts": {
+      "with_verification_links": 42,
+      "with_time_reference": 40,
+      "with_release_date_or_window": 37,
+      "with_specs_or_form_clue": 37,
+      "with_explicit_region": 35,
+      "verified_records": 25,
+      "verified_with_metric_size": 9
+    },
+    "percent": {
+      "with_verification_links": 100.0,
+      "with_time_reference": 95.2,
+      "with_release_date_or_window": 88.1,
+      "with_specs_or_form_clue": 88.1,
+      "with_explicit_region": 83.3,
+      "verified_records": 59.5,
+      "verified_with_metric_size": 21.4
+    }
+  },
+  "reconciliation": {
+    "imported_records": 45,
+    "explicit_alias_merges": 2,
+    "non_terminal_removed": 1,
+    "displayed_records": 42,
+    "original_article_count": 787,
+    "attachment_stage_corrections": 7,
+    "stage_corrections_remaining_after_soc_removal": 6,
+    "category_corrections_on_original_records": 8
+  }
+}

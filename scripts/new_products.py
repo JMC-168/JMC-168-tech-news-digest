@@ -1,5 +1,6 @@
 """Read-only curated overrides + deterministic article aggregation for the nine-column table."""
 from collections import Counter
+from copy import deepcopy
 import csv
 import hashlib
 import html
@@ -16,10 +17,13 @@ ROOT = Path(__file__).resolve().parents[1]
 OVERRIDES_PATH = ROOT / 'data/new_products.json'
 MODEL_CONFIG_PATH = ROOT / 'data/model_config.json'
 HEADERS = ['产品', '产品类目', '阶段/时间', '美国机会', '尺寸/屏幕', '首选配件', '开发建议', '发现来源', '核验来源']
+CSV_HEADERS = HEADERS + ['发布地区']
 STAGES = {'upcoming':'即将发布', 'just_released':'刚刚发布'}
 PENDING = '暂未官方确认（待核验）'
 NO_DIMENSIONS = '暂无可靠整机尺寸'
 UNKNOWN_TIME = '发布时间暂未知'
+UNKNOWN_REGION = '发布地区未注明'
+REVIEW_VERSION = 'curated-region-alias-v1'
 SITE_SHORT = {'Notebookcheck':'NC', 'PhoneArena':'PA', 'Android Headlines':'AH', 'Tech Advisor':'TA'}
 
 
@@ -39,6 +43,66 @@ def safe_url(value):
 
 def key_for(value):
     return ':'.join(normalized(part) for part in str(value).split(':'))
+
+
+def record_stage(record):
+    value = record.get('stage', record.get('product_stage'))
+    return {'即将发布':'upcoming','刚刚发布':'just_released'}.get(value,value)
+
+
+def curated_records(curated):
+    """Resolve explicit redirects only; keep original imported rows untouched on disk."""
+    raw = {key_for(key):record for key,record in curated.items()}
+    if len(raw) != len(curated):
+        raise ValueError('Duplicate normalized curated model IDs')
+    def canonical(key):
+        visited = set()
+        while raw[key].get('merged_into'):
+            if key in visited:
+                raise ValueError('Cyclic curated model redirect: '+key)
+            visited.add(key)
+            key = key_for(raw[key]['merged_into'])
+            if key not in raw:
+                raise ValueError('Missing curated redirect target: '+key)
+        return key
+    destinations = {key:canonical(key) for key in raw}
+    effective = {key:deepcopy(record) for key,record in raw.items() if destinations[key]==key}
+    alias_index = {}
+    for key,record in raw.items():
+        target = destinations[key]
+        for alias in [key,record.get('name','')] + record.get('aliases',[]):
+            if not alias:
+                continue
+            alias_key = key_for(alias)
+            if alias_key in alias_index and alias_index[alias_key] != target:
+                raise ValueError('Conflicting curated model aliases: '+alias)
+            alias_index[alias_key] = target
+        if target != key:
+            primary = effective[target]
+            links = primary.get('verification_sources',[]) + record.get('verification_sources',[])
+            primary['verification_sources'] = list({link['url']:link for link in links}.values())
+    return effective,alias_index
+
+
+def terminal_hardware(name, record):
+    if record.get('is_new_hardware') is False or record.get('verification_status') == '非整机硬件':
+        return False
+    return not re.search(r'\b(?:Exynos|Snapdragon|Dimensity)\s+(?:Modem\s+)?[A-Z0-9]+|\b(?:SoC|chipset|modem)\b',name,re.I)
+
+
+def region_suffix(timing, region):
+    """Do not repeat geography already present in the maintained stage/time text."""
+    if region in timing:
+        return ''
+    core = re.split(r'[（(]',region,maxsplit=1)[0].strip()
+    if core and core in timing:
+        return ''
+    if core.startswith(UNKNOWN_REGION):
+        return UNKNOWN_REGION
+    places = re.findall(r'美国|全球|中国|日本|欧洲|巴西|印度|英国|巴基斯坦|南亚|海外|国际',core)
+    if places:
+        return '/'.join(dict.fromkeys(place for place in places if place not in timing))
+    return region
 
 
 def discovery_key(item):
@@ -118,18 +182,7 @@ def manual_time(record):
 def build_products(items, overrides, categories, config=None):
     config = config or json.loads(MODEL_CONFIG_PATH.read_text(encoding='utf-8'))
     timing_config = json.loads((ROOT / 'data/analysis_config.json').read_text(encoding='utf-8'))
-    curated = overrides['products']
-    alias_index = {}
-    for raw_key, record in curated.items():
-        canonical = key_for(raw_key)
-        for alias in [raw_key, record.get('name','')] + record.get('aliases', []):
-            if not alias:
-                continue
-            key = key_for(alias)
-            if key in alias_index and alias_index[key] != canonical:
-                raise ValueError('Conflicting curated model aliases: ' + alias)
-            alias_index[key] = canonical
-    records = {key_for(key):value for key,value in curated.items()}
+    records,alias_index = curated_records(overrides['products'])
     products, unresolved = {}, []
     for item in items:
         if not candidate(item):
@@ -140,6 +193,8 @@ def build_products(items, overrides, categories, config=None):
             unresolved.append({'url':item['url'], 'title':item.get('title_zh') or item.get('title_en',''), 'source':item.get('source','')})
         for model in models:
             key = alias_index.get(key_for(model['id']), alias_index.get(key_for(model['name']), model['id']))
+            if not terminal_hardware(model['name'],records.get(key,{})):
+                continue
             product = products.setdefault(key, {'id':key, 'name':model['name'], 'stage':item['product_stage'], 'categories':[], 'sources':{}, 'times':[], 'clues':[], 'signals':[]})
             product['categories'].append(item['category'])
             if item['product_stage'] == 'just_released':
@@ -155,12 +210,12 @@ def build_products(items, overrides, categories, config=None):
             product['clues'].extend(extract_timing_clues(item,text if source in SOURCES else '',source if source in SOURCES else 'title',timing_config,model))
     # Curated entries survive the rolling article window unless explicitly hidden.
     for key, record in records.items():
-        if key not in products and record.get('name') and record.get('include_without_articles',True) and record.get('product_stage') in STAGES:
-            products[key] = {'id':key, 'name':record['name'], 'stage':record['product_stage'], 'categories':[], 'sources':{}, 'times':[], 'clues':[], 'signals':[]}
+        if key not in products and record.get('name') and record.get('include_without_articles',True) and record_stage(record) in STAGES and terminal_hardware(record['name'],record):
+            products[key] = {'id':key, 'name':record['name'], 'stage':record_stage(record), 'categories':[], 'sources':{}, 'times':[], 'clues':[], 'signals':[]}
     result = []
     for key, product in products.items():
         record = records.get(key,{})
-        if record.get('hidden'):
+        if record.get('hidden') or not terminal_hardware(product['name'],record):
             continue
         product['name'] = record.get('name') or product['name']
         category = record.get('category') or (Counter(product['categories']).most_common(1)[0][0] if product['categories'] else 'cat-other')
@@ -171,11 +226,13 @@ def build_products(items, overrides, categories, config=None):
             product['stage'] = 'upcoming'
         elif any(s['confirmed'] for s in product['signals']):
             product['stage'] = 'just_released'
-        product['stage'] = record.get('product_stage') if record.get('product_stage') in STAGES else product['stage']
+        product['stage'] = record_stage(record) if record_stage(record) in STAGES else product['stage']
         product['stage_label'] = STAGES[product['stage']]
         product['times'] = list(dict.fromkeys(product['times']))
         # Explicit empty curated values intentionally suppress an automatic value.
-        if any(field in record for field in ('release_time','release_date','release_month_day','preorder_date','availability_date')):
+        if 'stage_time' in record:
+            product['timing'] = str(record['stage_time'] or '')
+        elif any(field in record for field in ('release_time','release_date','release_month_day','preorder_date','availability_date')):
             product['timing'] = manual_time(record)
         else:
             clues = [clue for clue in product['clues'] if clue['estimated'] or not all_prelaunch]
@@ -183,18 +240,24 @@ def build_products(items, overrides, categories, config=None):
             forecasts = [clue['text'] for clue in clues if clue['estimated']]
             product['timing'] = '；'.join(dict.fromkeys(confirmed or forecasts))
         product['timing'] = product['timing'] or UNKNOWN_TIME
+        product['release_region'] = str(record.get('release_region') or UNKNOWN_REGION).strip() or UNKNOWN_REGION
+        product['region_suffix'] = region_suffix(product['timing'],product['release_region'])
+        product['notes'] = str(record.get('display_note') or '')
         product['sources'] = sorted(product['sources'].values(), key=lambda s:(s['date'],s['source'],s['url']), reverse=True)
         product['verify_links'] = [dict(v,url=safe_url(v.get('url'))) for v in record.get('verification_sources',[]) if safe_url(v.get('url'))]
-        product['verified'] = record.get('verification_status') == 'verified' and bool(product['verify_links'])
+        product['verification_status'] = str(record.get('verification_status') or 'pending')
+        product['verified'] = product['verification_status'] in ('verified','已核验') and bool(product['verify_links'])
+        product['verification_label'] = '已核验' if product['verified'] else ('早期传闻/待核验' if product['verification_status']=='早期传闻/待核验' else PENDING)
         product['verified_fields'] = record.get('verified_fields',[]) if product['verified'] else []
         product['verify_note'] = str(record.get('verification_note','')) if product['verified'] else PENDING
         dimensions = str(record.get('dimensions') or NO_DIMENSIONS) if product['verified'] else NO_DIMENSIONS
         screen = str(record.get('screen') or '') if product['verified'] else ''
-        product['dimensions'] = dimensions + ('；'+screen if screen else '')
+        product['dimensions'] = str(record['dimensions_screen'] or NO_DIMENSIONS) if 'dimensions_screen' in record else dimensions + ('；'+screen if screen else '')
+        product['specs_note'] = '外部资料中的爆料或参考线索，未作为已确认整机尺寸。' if 'dimensions_screen' in record and not product['verified'] else ''
         product['us_opportunity'] = str(record.get('us_opportunity') or '★★☆☆☆（仅作适配观察，美国上市未确认）')
         accessories, advice = recommendations(product['name'], product['category_id'], product['verified'])
         product['preferred_accessories'] = str(record.get('preferred_accessories', accessories))
-        product['development_advice'] = str(record.get('development_advice', advice))
+        product['development_advice'] = str(record.get('dev_advice', record.get('development_advice', advice)))
         product['csv_cells'] = csv_cells(product)
         product['search'] = ' '.join(product['csv_cells'] + [s['title'] for s in product['sources']]).lower()
         del product['categories']
@@ -204,16 +267,16 @@ def build_products(items, overrides, categories, config=None):
 
 
 def csv_cells(product):
-    status = '已核验' if product['verified'] else PENDING
+    status = product['verification_label']
     verification = status + ('；'+product['verify_note'] if product['verify_note'] and product['verify_note'] != status else '')
     verification += '\n'+'\n'.join(s.get('label','核验来源')+' '+s['url'] for s in product['verify_links'])
-    return [product['name'], product['category'], product['stage_label']+('；'+product['timing'] if product['timing'] else ''), product['us_opportunity'], product['dimensions'], product['preferred_accessories'], product['development_advice'], '\n'.join(s['source']+' · '+s['date']+' '+s['url'] for s in product['sources']), verification.strip()]
+    return [product['name'], product['category'], product['stage_label']+('；'+product['timing'] if product['timing'] else ''), product['us_opportunity'], product['dimensions'], product['preferred_accessories'], product['development_advice'], '\n'.join(s['source']+' · '+s['date']+' '+s['url'] for s in product['sources']), verification.strip(), product['release_region']]
 
 
 def export_csv(products):
     output = io.StringIO(newline='')
     writer = csv.writer(output, lineterminator='\r\n')
-    writer.writerow(HEADERS)
+    writer.writerow(CSV_HEADERS)
     for product in products:
         writer.writerow(["'"+value if value[:1] in ('=','+','-','@') else value for value in product['csv_cells']])
     return '\ufeff'+output.getvalue()
@@ -221,7 +284,7 @@ def export_csv(products):
 
 def fingerprint(overrides, config=None):
     config = config or json.loads(MODEL_CONFIG_PATH.read_text(encoding='utf-8'))
-    return hashlib.sha256(json.dumps([overrides,config,TABLE_TIMING_VERSION],ensure_ascii=False,sort_keys=True,separators=(',',':')).encode()).hexdigest()
+    return hashlib.sha256(json.dumps([overrides,config,TABLE_TIMING_VERSION,REVIEW_VERSION],ensure_ascii=False,sort_keys=True,separators=(',',':')).encode()).hexdigest()
 
 
 def script_json(value):
@@ -244,12 +307,15 @@ def render_rows(products):
         else:
             source_html='<span class="nm-muted">暂无当前窗口报道</span>'
         verify_class='nm-ver-ok' if product['verified'] else 'nm-ver-pending'
-        verify_label='已核验' if product['verified'] else PENDING
+        verify_label=product['verification_label']
         verification=f'<span class="nm-ver-badge {verify_class}">{verify_label}</span>'
         if product['verified_fields']:
             verification+=f'<small>已核对：{esc("、".join(product["verified_fields"]))}</small>'
         if product['verified'] and product['verify_note']:
             verification+=f'<small>{esc(product["verify_note"])}</small>'
         verification+=''.join(link(v,v.get('label','核验来源')+' ↗','nm-ver-link') for v in product['verify_links'])
-        rows.append(f'<tr data-nm-id="{esc(product["id"])}"><td><strong class="nm-model-name">{esc(product["name"])}</strong><small>{len(sources)} 篇 / {len({s["source"] for s in sources})} 站</small></td><td><span class="nm-cat-pill">{esc(product["category"])}</span></td><td><span class="nm-stage-badge nm-stage-{product["stage"]}">{product["stage_label"]}</span><div>{esc(product["timing"])}</div></td><td>{esc(product["us_opportunity"])}</td><td>{esc(product["dimensions"])}</td><td>{esc(product["preferred_accessories"])}</td><td>{esc(product["development_advice"])}</td><td>{source_html}</td><td>{verification}</td></tr>')
+        region_html=f'<small class="nm-release-region">{esc(product["region_suffix"])}</small>' if product['region_suffix'] else ''
+        note_html=f'<small class="nm-curation-note">{esc(product["notes"])}</small>' if product['notes'] else ''
+        spec_html=f'<small class="nm-spec-note">{esc(product["specs_note"])}</small>' if product['specs_note'] else ''
+        rows.append(f'<tr data-nm-id="{esc(product["id"])}"><td><strong class="nm-model-name">{esc(product["name"])}</strong><small>{len(sources)} 篇 / {len({s["source"] for s in sources})} 站</small>{note_html}</td><td><span class="nm-cat-pill">{esc(product["category"])}</span></td><td><span class="nm-stage-badge nm-stage-{product["stage"]}">{product["stage_label"]}</span><div title="发布地区：{esc(product["release_region"])}">{esc(product["timing"])}</div>{region_html}</td><td>{esc(product["us_opportunity"])}</td><td>{esc(product["dimensions"])}{spec_html}</td><td>{esc(product["preferred_accessories"])}</td><td>{esc(product["development_advice"])}</td><td>{source_html}</td><td>{verification}</td></tr>')
     return ''.join(rows)

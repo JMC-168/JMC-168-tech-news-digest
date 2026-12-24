@@ -1,0 +1,1209 @@
+{
+  "metadata": {
+    "source_site": "https://jmc-168.github.io/JMC-168-tech-news-digest/",
+    "baseline_version": "V29.3",
+    "baseline_updated": "2026-12-24 15:14（北京时间）",
+    "verified_at": "2026-12-24 15:29（北京时间）",
+    "total_rows": 45,
+    "notes": "逐条通过品牌官网、权威科技媒体与规格库核验；所有未官宣信息均标注「预计 / 爆料」，所有发布地区均明确写明或标注「发布地区未注明」，不编造参数与 URL。"
+  },
+  "summary_stats": {
+    "before_v29_3": {
+      "total": 45,
+      "verified": 2,
+      "pending": 43,
+      "with_date_or_window": 6,
+      "with_dims_or_screen": 1
+    },
+    "after_verification": {
+      "total": 45,
+      "status_breakdown": {
+        "已核验": 26,
+        "非整机硬件": 1,
+        "早期传闻/待核验": 18
+      },
+      "with_external_verify_url": 45,
+      "with_date_or_window": 43,
+      "with_explicit_release_region": 38,
+      "with_specs_or_screen_or_type": 39,
+      "with_confirmed_dimensions_mm_or_cm": 8,
+      "stage_corrections_count": 7
+    }
+  },
+  "stage_corrections": [
+    {
+      "row_index": 6,
+      "model_name": "Blurams HelioCam 360 4G LTE",
+      "from": "刚刚发布",
+      "to": "即将发布",
+      "reason": "阶段修正：由「刚刚发布」改为「即将发布」（目前为官网预售阶段，预计 2027-01 发货）"
+    },
+    {
+      "row_index": 13,
+      "model_name": "LG 45GX950C",
+      "from": "刚刚发布",
+      "to": "即将发布",
+      "reason": "阶段修正：由「刚刚发布」改为「即将发布」（2026-12-17 官宣，将在 CES 2027 亮相，尚未开售）"
+    },
+    {
+      "row_index": 16,
+      "model_name": "Oppo Reno 17 F",
+      "from": "刚刚发布",
+      "to": "即将发布",
+      "reason": "重复项（建议与第 37 行「Oppo Reno 17 F 5G」合并）；分类建议由「电视、影像与智能硬件」改为「手机」"
+    },
+    {
+      "row_index": 18,
+      "model_name": "Samsung Exynos 2700",
+      "from": "刚刚发布",
+      "to": "即将发布",
+      "reason": "非整机硬件（移动处理器 SoC 芯片，建议移出新品型号表或单列芯片观察）"
+    },
+    {
+      "row_index": 19,
+      "model_name": "Samsung Galaxy S27",
+      "from": "刚刚发布",
+      "to": "即将发布",
+      "reason": "阶段修正：由「刚刚发布」改为「即将发布」（尚未官宣，预计 2027-01 至 02 Unpacked）"
+    },
+    {
+      "row_index": 20,
+      "model_name": "Samsung Galaxy Watch 10",
+      "from": "刚刚发布",
+      "to": "即将发布",
+      "reason": "阶段修正：由「刚刚发布」改为「即将发布」（历代夏季 Unpacked，预计 2027-07）"
+    },
+    {
+      "row_index": 29,
+      "model_name": "Honor X90 Pro Max",
+      "from": "即将发布",
+      "to": "刚刚发布",
+      "reason": "阶段修正：由「即将发布」改为「刚刚发布」（2026-12 已在中国发布/开启预售）"
+    }
+  ],
+  "products": [
+    {
+      "row_index": 1,
+      "model_name": "Acer ProDesigner PE270Xsmipruzx",
+      "category": "游戏与主机",
+      "suggested_category": "笔记本与 PC 硬件",
+      "live_stage": "刚刚发布",
+      "corrected_stage": "刚刚发布",
+      "is_new_hardware": true,
+      "duplicate_or_note": "分类建议由「游戏与主机」改为「笔记本与 PC 硬件」（双模创作/电竞显示器，型号完整写法 PE270X SMIPRUZX）",
+      "release_region": "美国/全球",
+      "stage_time": "2026-12-23 美国官网上架/发布（5K 72Hz / 1440p 144Hz 双模显示器）",
+      "dimensions_screen": "26.5\"（标称 27\"）5K UHD（5120×2880）72Hz / 1440p 144Hz 双模，USB-C 90W 供电；整机三围暂无可靠数据",
+      "verification_status": "已核验",
+      "verify_links": [
+        {
+          "label": "Acer US Official Store",
+          "url": "https://store.acer.com/en-us/27-prodesigner-pe0-creator-monitor-pe270x-smipruzx"
+        },
+        {
+          "label": "Notebookcheck",
+          "url": "https://www.notebookcheck.net/Acer-launches-27-inch-dual-mode-monitor-with-5K-at-72-Hz-and-1440p-at-144-Hz.1486922.0.html"
+        }
+      ],
+      "us_opportunity": "★★★☆☆（已在 Acer 美国官网上架，属细分创作者/双模显示器）",
+      "preferred_accessories": "防眩光膜、显示器挂灯、支架臂、USB-C 视频线",
+      "dev_advice": "常规配件市场有限，可关注 90W USB-C 线材与通用支架，不建议专用开模。"
+    },
+    {
+      "row_index": 2,
+      "model_name": "Anbernic RG 47G1",
+      "category": "游戏与主机",
+      "suggested_category": "游戏与主机",
+      "live_stage": "刚刚发布",
+      "corrected_stage": "刚刚发布",
+      "is_new_hardware": true,
+      "duplicate_or_note": "无重复，真实新品开源/安卓掌机",
+      "release_region": "美国/全球（中国仓有货、美国仓首发缺货）",
+      "stage_time": "2026-12-19 官网全球开售（$149.99 / $174.99；中国仓有货，美国仓首发缺货）",
+      "dimensions_screen": "153×105.7×23mm；334g；4.7\" 4:3 120Hz LTPS",
+      "verification_status": "已核验",
+      "verify_links": [
+        {
+          "label": "Anbernic 官网",
+          "url": "https://anbernic.com/products/rg-47g1"
+        },
+        {
+          "label": "HeldGames",
+          "url": "https://heldgames.com/guides/anbernic-rg-47g1-preview"
+        },
+        {
+          "label": "Retro Catalog",
+          "url": "https://retrocatalog.com/retro-handhelds/anbernic-rg-47g1"
+        }
+      ],
+      "us_opportunity": "★★★☆☆（美国官网直售但首发美国仓缺货，掌机细分人群明确）",
+      "preferred_accessories": "硬壳收纳包、4.7\" 钢化膜、摇杆帽、硅胶保护套",
+      "dev_advice": "三围已核验，可小批量试水钢化膜与通用 4.7\" 收纳包；硅胶壳视销量再开模。"
+    },
+    {
+      "row_index": 3,
+      "model_name": "Apple iPhone Duo",
+      "category": "手机",
+      "suggested_category": "手机",
+      "live_stage": "刚刚发布",
+      "corrected_stage": "刚刚发布",
+      "is_new_hardware": true,
+      "duplicate_or_note": "无重复，已正式上市（距今约 2 个月，仍处首发周期）",
+      "release_region": "美国/全球",
+      "stage_time": "2026-09-09 美国/全球发布；2026-10-16 预购；2026-10-23 上市",
+      "dimensions_screen": "展开 164.6×117.8×5.2mm；折叠 117.8×84.1×11.3mm；254g；内屏 7.6\" / 外屏 5.4\"",
+      "verification_status": "已核验",
+      "verify_links": [
+        {
+          "label": "Apple 技术规格",
+          "url": "https://support.apple.com/en-us/148588"
+        },
+        {
+          "label": "Apple Newsroom",
+          "url": "https://www.apple.com/newsroom/2026/09/apple-unveils-iphone-duo/"
+        },
+        {
+          "label": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/IPhone_Duo"
+        }
+      ],
+      "us_opportunity": "★★★★★（Apple 美国及全球核心旗舰，销量与配件需求极强）",
+      "preferred_accessories": "折叠壳、外屏钢化膜、内屏软膜、铰链保护配件",
+      "dev_advice": "核心主推款；已上市成熟销售期，重点验证铰链耐折性与防起翘内屏膜体验。"
+    },
+    {
+      "row_index": 4,
+      "model_name": "Asus XG259QDPG Ace",
+      "category": "笔记本与 PC 硬件",
+      "suggested_category": "笔记本与 PC 硬件",
+      "live_stage": "刚刚发布",
+      "corrected_stage": "刚刚发布",
+      "is_new_hardware": true,
+      "duplicate_or_note": "无重复；2026-08 Gamescom 首秀，12-18 确认全球发布，价格与具体开售日未公布",
+      "release_region": "全球（具体美国上市日与售价未公布）",
+      "stage_time": "2026-08 Gamescom 亮相；2026-12-18 确认全球发布（价格/美国上市日未公布）",
+      "dimensions_screen": "24.5\" 1080p 560Hz Tandem RGB QD-OLED；整机三围暂无可靠数据",
+      "verification_status": "已核验",
+      "verify_links": [
+        {
+          "label": "ASUS ROG 官网",
+          "url": "https://rog.asus.com/monitors/23-to-24-5-inches/rog-strix-oled-xg259qdpg-ace/"
+        },
+        {
+          "label": "Notebookcheck",
+          "url": "https://www.notebookcheck.net/XG259QDPG-Ace-Asus-confirms-new-details-and-global-launch-for-ultra-fast-OLED-monitor.1481642.0.html"
+        }
+      ],
+      "us_opportunity": "★★★☆☆（全球发布已确认，电竞细分需求明确但具体美国开售日未定）",
+      "preferred_accessories": "显示器支架臂、防尘罩、高带宽 DP/HDMI 线材",
+      "dev_advice": "不涉及专用开模，仅跟进电竞通用线材与支架兼容。"
+    },
+    {
+      "row_index": 5,
+      "model_name": "Blackview Mega 10",
+      "category": "平板与阅读器",
+      "suggested_category": "平板与阅读器",
+      "live_stage": "刚刚发布",
+      "corrected_stage": "刚刚发布",
+      "is_new_hardware": true,
+      "duplicate_or_note": "无重复；官网已上架规格但价格/开售日尚未公布",
+      "release_region": "全球跨境渠道（美国官方渠道未确认）",
+      "stage_time": "2026-12 全球官网上架规格（价格/开售日未公布；美国渠道未定）",
+      "dimensions_screen": "13.2\" 2.2K；厚度 7.7mm；重 759g；12,000mAh（完整长宽暂无可靠数据）",
+      "verification_status": "已核验",
+      "verify_links": [
+        {
+          "label": "GadgetListings",
+          "url": "https://gadgetlistings.com/blog/blackview-mega-10-android-tablet-13-inch-keyboard-mouse-stylus"
+        }
+      ],
+      "us_opportunity": "★★☆☆☆（主打跨境/新兴市场，美国本土品牌声量较弱）",
+      "preferred_accessories": "13.2\" 平板保护套、钢化膜、蓝牙键盘套装",
+      "dev_advice": "观望为主；等亚马逊/美国仓实际出货量起来后再考虑通用膜/包。"
+    },
+    {
+      "row_index": 6,
+      "model_name": "Blurams HelioCam 360 4G LTE",
+      "category": "电视、影像与智能硬件",
+      "suggested_category": "电视、影像与智能硬件",
+      "live_stage": "刚刚发布",
+      "corrected_stage": "即将发布",
+      "is_new_hardware": true,
+      "duplicate_or_note": "阶段修正：由「刚刚发布」改为「即将发布」（目前为官网预售阶段，预计 2027-01 发货）",
+      "release_region": "美国/全球（官网已开启预售）",
+      "stage_time": "官网预售中；预计 2027-01 美国/全球发货（太阳能 4G LTE 户外摄像头）",
+      "dimensions_screen": "无屏幕（无线太阳能 360° 4G LTE 户外摄像头）；整机三围暂无可靠数据",
+      "verification_status": "已核验",
+      "verify_links": [
+        {
+          "label": "Blurams 官网",
+          "url": "https://www.blurams.com/products/blurams-f20g-outdoor-camera"
+        }
+      ],
+      "us_opportunity": "★★★☆☆（美国官网已开放预售，属户外安防细分品类）",
+      "preferred_accessories": "防雨安装支架、太阳能板延长线、存储卡、防盗壳",
+      "dev_advice": "不建议专用开模；仅关注通用户外摄像头安装支架与 MicroSD 配套。"
+    },
+    {
+      "row_index": 7,
+      "model_name": "Edifier WH950NB Pro",
+      "category": "音频与耳机",
+      "suggested_category": "音频与耳机",
+      "live_stage": "刚刚发布",
+      "corrected_stage": "刚刚发布",
+      "is_new_hardware": true,
+      "duplicate_or_note": "无重复；日本率先上市",
+      "release_region": "日本（海外/美国未定）",
+      "stage_time": "2026-12-18 日本发布开售（28,980 JPY ≈ $179；海外/美国未定）",
+      "dimensions_screen": "无屏幕（头戴式无线降噪耳机）；整机三围暂无可靠数据",
+      "verification_status": "已核验",
+      "verify_links": [
+        {
+          "label": "Gizmochina",
+          "url": "https://www.gizmochina.com/2026/12/21/edifier-wh950nb-pro-headphones-launched-specs-price/"
+        },
+        {
+          "label": "Note.com",
+          "url": "https://note.com/2223252/n/nd1d338aa468b?hl=en"
+        }
+      ],
+      "us_opportunity": "★★☆☆☆（当前仅日本开售，美国未官宣；后续若出海则可升星）",
+      "preferred_accessories": "硬壳耳机收纳包、替换耳罩、音频线",
+      "dev_advice": "暂不开模，先确认与现款 WH950NB 收纳包/耳罩是否通用。"
+    },
+    {
+      "row_index": 8,
+      "model_name": "FEVM FNPH1",
+      "category": "笔记本与 PC 硬件",
+      "suggested_category": "笔记本与 PC 硬件",
+      "live_stage": "刚刚发布",
+      "corrected_stage": "刚刚发布",
+      "is_new_hardware": true,
+      "duplicate_or_note": "无重复；中国低调开售",
+      "release_region": "中国（海外/美国未定）",
+      "stage_time": "2026-12-23 中国开售（CNY 7,499 起；海外/美国未定）",
+      "dimensions_screen": "无屏幕（0.4L 超薄迷你主机，厚约 2cm，Panther Lake，3×M.2 + OCuLink）",
+      "verification_status": "已核验",
+      "verify_links": [
+        {
+          "label": "Notebookcheck",
+          "url": "https://www.notebookcheck.net/Ultra-slim-mini-PC-launches-with-powerful-Panther-Lake-CPU-three-M-2-slots-and-OCuLink.1486978.0.html"
+        },
+        {
+          "label": "WindowsForum",
+          "url": "https://windowsforum.com/news/fevm-fnph1-panther-lake-mini-pc-2cm-thin-design-with-64gb-ram-and-oculink.452400/"
+        }
+      ],
+      "us_opportunity": "★☆☆☆☆（中国首发小众迷你主机，美国暂无官方渠道）",
+      "preferred_accessories": "迷你主机收纳包、VESA 挂架、OCuLink 转接线",
+      "dev_advice": "不针对美国市场立项；仅观察通用迷你主机配件需求。"
+    },
+    {
+      "row_index": 9,
+      "model_name": "FiiO Gigas 2",
+      "category": "音频与耳机",
+      "suggested_category": "音频与耳机",
+      "live_stage": "刚刚发布",
+      "corrected_stage": "刚刚发布",
+      "is_new_hardware": true,
+      "duplicate_or_note": "无重复；便携模拟耳放新品，官方美版发售时间待进一步确认",
+      "release_region": "发布地区未注明（未明确官宣美版）",
+      "stage_time": "2026-12 便携模拟耳放发布（发布地区未注明；美版未确认）",
+      "dimensions_screen": "无屏幕（可换 21700 电池，3W/声道）；整机三围暂无可靠数据",
+      "verification_status": "已核验",
+      "verify_links": [
+        {
+          "label": "YouTube Shorts 报道",
+          "url": "https://www.youtube.com/shorts/3zFcs3Io_pc"
+        }
+      ],
+      "us_opportunity": "★★☆☆☆（HiFi 小众发烧器材，且美版发售未明）",
+      "preferred_accessories": "皮革保护套、便携收纳包、4.4mm 平衡线",
+      "dev_advice": "不建议专用开模，发烧品类受众极窄。"
+    },
+    {
+      "row_index": 10,
+      "model_name": "Immortal Protocols Violet Phone",
+      "category": "手机",
+      "suggested_category": "手机",
+      "live_stage": "刚刚发布",
+      "corrected_stage": "刚刚发布",
+      "is_new_hardware": true,
+      "duplicate_or_note": "基于旧款 Motorola Moto G Play (2024) 硬件改装，运行自研 VioletOS（不支持传统通话/短信/911）",
+      "release_region": "美国（仅支持 T-Mobile LTE 数据，圣诞前后限量交付）",
+      "stage_time": "2026-12-22 美国发布（$99；限量圣诞前后交付；仅 T-Mobile LTE 数据）",
+      "dimensions_screen": "6.5\" HD+ 90Hz（复用 Moto G Play 2024 硬件平台，Snapdragon 680）；三围参考 Moto G Play 2024（官方未单列）",
+      "verification_status": "已核验",
+      "verify_links": [
+        {
+          "label": "Engadget",
+          "url": "https://www.engadget.com/2355340/this-99-phone-comes-with-six-apps-and-lets-you-vibe-code-the-rest/"
+        },
+        {
+          "label": "Gizmochina",
+          "url": "https://www.gizmochina.com/2026/12/22/violet-phone-launches-for-99-with-violetos-not-android-or-linux/"
+        }
+      ],
+      "us_opportunity": "★☆☆☆☆（极客玩具属性，不支持通话短信，量级极小）",
+      "preferred_accessories": "手机壳、钢化膜（理论上兼容 Moto G Play 2024）",
+      "dev_advice": "不开模，若偶有需求可直接复用 Moto G Play 2024 现有库存。"
+    },
+    {
+      "row_index": 11,
+      "model_name": "Itel City 300i 5G",
+      "category": "手机",
+      "suggested_category": "手机",
+      "live_stage": "刚刚发布",
+      "corrected_stage": "刚刚发布",
+      "is_new_hardware": true,
+      "duplicate_or_note": "无重复；南亚/新兴市场百元级 5G 机",
+      "release_region": "巴基斯坦/南亚（美国未定）",
+      "stage_time": "2026-12-07 巴基斯坦/南亚发布（美国未定）",
+      "dimensions_screen": "168.22×79.62×8.37mm；6.78\" 120Hz IPS",
+      "verification_status": "已核验",
+      "verify_links": [
+        {
+          "label": "FSL Specs",
+          "url": "https://fsl-specs.com/mobiles/itel-city-300i-5g-specs/"
+        }
+      ],
+      "us_opportunity": "★☆☆☆☆（主攻南亚新兴市场，无美国销售计划）",
+      "preferred_accessories": "TPU 清水壳、通用 6.78\" 膜",
+      "dev_advice": "美国市场跳过。"
+    },
+    {
+      "row_index": 12,
+      "model_name": "Lenovo Legion K7 98 MKB",
+      "category": "笔记本与 PC 硬件",
+      "suggested_category": "笔记本与 PC 硬件",
+      "live_stage": "刚刚发布",
+      "corrected_stage": "刚刚发布",
+      "is_new_hardware": true,
+      "duplicate_or_note": "无重复；98 配列透明键帽 8K 回报率机械键盘",
+      "release_region": "发布地区未注明（中国/全球上市信息未明确）",
+      "stage_time": "2026-12-24 公开亮相（发布地区与价格未注明）",
+      "dimensions_screen": "无屏幕（98 配列机械键盘，含数字区，透明键帽，8K 回报率）；三围暂无可靠数据",
+      "verification_status": "已核验",
+      "verify_links": [
+        {
+          "label": "Gizmochina",
+          "url": "https://www.gizmochina.com/2026/12/24/legion-k7-98-mkb-8k-polling-transparent-keyboard/"
+        }
+      ],
+      "us_opportunity": "★★☆☆☆（机械键盘配件通用，美国具体开售未确认）",
+      "preferred_accessories": "键盘防尘罩、腕托、个性键帽、收纳包",
+      "dev_advice": "不需专用开模，通用 98 配列腕托/收纳包可覆盖。"
+    },
+    {
+      "row_index": 13,
+      "model_name": "LG 45GX950C",
+      "category": "笔记本与 PC 硬件",
+      "suggested_category": "笔记本与 PC 硬件",
+      "live_stage": "刚刚发布",
+      "corrected_stage": "即将发布",
+      "is_new_hardware": true,
+      "duplicate_or_note": "阶段修正：由「刚刚发布」改为「即将发布」（2026-12-17 官宣，将在 CES 2027 亮相，尚未开售）",
+      "release_region": "美国/全球（CES 2027 拉斯维加斯亮相）",
+      "stage_time": "2026-12-17 官宣；预计 CES 2027（2027-01-04 至 01-08 美国拉斯维加斯）亮相，价格/上市日未定",
+      "dimensions_screen": "45\" 21:9 800R 曲面 5K2K Tandem WOLED 165Hz；整机三围暂无可靠数据",
+      "verification_status": "已核验",
+      "verify_links": [
+        {
+          "label": "TheDeskBrief",
+          "url": "https://thedeskbrief.com/lg-45gx950c/"
+        },
+        {
+          "label": "iGameMag",
+          "url": "https://igamemag.com/lg-45gx950c-ultragear-evo-gx9/"
+        },
+        {
+          "label": "DisplaySpecifications",
+          "url": "https://www.displayspecifications.com/en/news/f88f1112"
+        }
+      ],
+      "us_opportunity": "★★★☆☆（将在美国 CES 2027 亮相，高端带鱼屏旗舰，受众相对集中）",
+      "preferred_accessories": "大承重显示器支架臂、防尘罩、DP 2.1/HDMI 2.1 线",
+      "dev_advice": "关注 CES 2027 后通用重型支架与线材需求，无需专用开模。"
+    },
+    {
+      "row_index": 14,
+      "model_name": "OnePlus Turbo 7",
+      "category": "游戏与主机",
+      "suggested_category": "手机",
+      "live_stage": "刚刚发布",
+      "corrected_stage": "刚刚发布",
+      "is_new_hardware": true,
+      "duplicate_or_note": "分类建议由「游戏与主机」改为「手机」（电竞向智能手机，与 Turbo 7 Pro 同场发布）",
+      "release_region": "中国（海外/美国未定）",
+      "stage_time": "2026-12-17 中国首发（海外/美国未定）",
+      "dimensions_screen": "165Hz 高刷屏、10,000mAh 电池；整机三围暂无可靠数据",
+      "verification_status": "已核验",
+      "verify_links": [
+        {
+          "label": "Gizmochina",
+          "url": "https://www.gizmochina.com/2026/12/17/oneplus-turbo-7-pro-launches-with-a-snap-on-cooling-fan-185hz-display-and-9000mah-battery/"
+        },
+        {
+          "label": "EgyMonitor",
+          "url": "https://egymonitor.com/en/posts/oneplus-turbo-7-pro-launch-specs-185hz-9000mah-fan-case-2026"
+        }
+      ],
+      "us_opportunity": "★★☆☆☆（当前仅中国首发，美国上市未定）",
+      "preferred_accessories": "散热背夹壳、钢化膜、镜头膜",
+      "dev_advice": "观望是否推出国际/美国版（或更名版），暂不为美国仓开模。"
+    },
+    {
+      "row_index": 15,
+      "model_name": "OnePlus Turbo 7 Pro",
+      "category": "手机",
+      "suggested_category": "手机",
+      "live_stage": "刚刚发布",
+      "corrected_stage": "刚刚发布",
+      "is_new_hardware": true,
+      "duplicate_or_note": "无重复；官方亮点为可拆卸散热风扇保护壳",
+      "release_region": "中国（海外/美国未定）",
+      "stage_time": "2026-12-17 中国首发（海外/美国未定）",
+      "dimensions_screen": "185Hz 高刷屏、9,000mAh 电池；整机三围暂无可靠数据",
+      "verification_status": "已核验",
+      "verify_links": [
+        {
+          "label": "Gizmochina",
+          "url": "https://www.gizmochina.com/2026/12/17/oneplus-turbo-7-pro-launches-with-a-snap-on-cooling-fan-185hz-display-and-9000mah-battery/"
+        },
+        {
+          "label": "EgyMonitor",
+          "url": "https://egymonitor.com/en/posts/oneplus-turbo-7-pro-launch-specs-185hz-9000mah-fan-case-2026"
+        }
+      ],
+      "us_opportunity": "★★☆☆☆（中国首发，美国市场未官宣；若以 OnePlus R/Nord 系列出海可重评）",
+      "preferred_accessories": "磁吸散热背夹壳、钢化膜、游戏肩键配件",
+      "dev_advice": "先跟踪出海更名动态，国内若做散热壳可关注卡扣/风道设计。"
+    },
+    {
+      "row_index": 16,
+      "model_name": "Oppo Reno 17 F",
+      "category": "电视、影像与智能硬件",
+      "suggested_category": "手机",
+      "live_stage": "刚刚发布",
+      "corrected_stage": "即将发布",
+      "is_new_hardware": true,
+      "duplicate_or_note": "重复项（建议与第 37 行「Oppo Reno 17 F 5G」合并）；分类建议由「电视、影像与智能硬件」改为「手机」",
+      "release_region": "全球/印度等（美国未定）",
+      "stage_time": "报道预计 2026-12-23 全球/印度等发布（未官宣美国上市）",
+      "dimensions_screen": "158.2×74.5×8.4–8.6mm；194–197g；6.57\" AMOLED 120Hz",
+      "verification_status": "已核验",
+      "verify_links": [
+        {
+          "label": "SpecsUniverse",
+          "url": "https://specsuniverse.com/devices/oppo-reno-17-f-5g/"
+        }
+      ],
+      "us_opportunity": "★☆☆☆☆（Oppo 手机无美国主流渠道）",
+      "preferred_accessories": "手机壳、钢化膜、镜头膜",
+      "dev_advice": "建议合并至 Oppo Reno 17 F 5G；美国市场不立项。"
+    },
+    {
+      "row_index": 17,
+      "model_name": "Positivo Vision Tab 11 Harry Potter Edition",
+      "category": "平板与阅读器",
+      "suggested_category": "平板与阅读器",
+      "live_stage": "刚刚发布",
+      "corrected_stage": "刚刚发布",
+      "is_new_hardware": true,
+      "duplicate_or_note": "无重复；巴西本土品牌联名平板（原站已核验）",
+      "release_region": "巴西（国际/美国未定）",
+      "stage_time": "2026-12-21 巴西发布（BRL 1,799 ≈ $320；国际/美国未公布）",
+      "dimensions_screen": "11\" 显示屏；厚 8.5mm；重 500g（完整长宽暂无可靠数据）",
+      "verification_status": "已核验",
+      "verify_links": [
+        {
+          "label": "Notebookcheck",
+          "url": "https://www.notebookcheck.net/Affordable-11-inch-Android-tablet-launches-with-8-core-processor-4G-and-microSD-support.1485915.0.html"
+        }
+      ],
+      "us_opportunity": "★☆☆☆☆（仅巴西市场发售，且自带联名保护套与魔杖手写笔）",
+      "preferred_accessories": "11\" 通用平板膜、收纳袋",
+      "dev_advice": "美国市场跳过。"
+    },
+    {
+      "row_index": 18,
+      "model_name": "Samsung Exynos 2700",
+      "category": "手机",
+      "suggested_category": "芯片/非整机硬件",
+      "live_stage": "刚刚发布",
+      "corrected_stage": "即将发布",
+      "is_new_hardware": false,
+      "duplicate_or_note": "非整机硬件（移动处理器 SoC 芯片，建议移出新品型号表或单列芯片观察）",
+      "release_region": "全球（芯片组件，预计搭载于 2027 旗舰机型）",
+      "stage_time": "2026-12 规格曝光（2nm GAA SF2P 芯片，未正式随整机全球上市）",
+      "dimensions_screen": "不适用（手机处理器 SoC：10 核 CPU + Xclipse 970 GPU）",
+      "verification_status": "非整机硬件",
+      "verify_links": [
+        {
+          "label": "SamMobile",
+          "url": "https://www.sammobile.com/news/samsung-exynos-2700-everything-to-know/"
+        }
+      ],
+      "us_opportunity": "不适用（上游芯片组件，非终端可售配件设备）",
+      "preferred_accessories": "不适用",
+      "dev_advice": "移出终端配件新品表，作为 Samsung Galaxy S27 系列上游情报保留即可。"
+    },
+    {
+      "row_index": 19,
+      "model_name": "Samsung Galaxy S27",
+      "category": "手机",
+      "suggested_category": "手机",
+      "live_stage": "刚刚发布",
+      "corrected_stage": "即将发布",
+      "is_new_hardware": true,
+      "duplicate_or_note": "阶段修正：由「刚刚发布」改为「即将发布」（尚未官宣，预计 2027-01 至 02 Unpacked）",
+      "release_region": "美国/全球（预计，尚未官宣）",
+      "stage_time": "高可信爆料：预计 2027-01 至 2027-02 美国/全球 Unpacked 发布（未官宣）",
+      "dimensions_screen": "爆料（S27 Pro）：154.06×73.77×7.95mm，约 6.5\"（标准版 S27 三围暂无可靠数据）",
+      "verification_status": "早期传闻/待核验",
+      "verify_links": [
+        {
+          "label": "Cashify",
+          "url": "https://www.cashify.in/samsung-galaxy-s27-s27-plus-and-s27-pro-release-date-specs-and-price"
+        },
+        {
+          "label": "OdinCase",
+          "url": "https://odincase.com/blogs/news/samsung-galaxy-s27-pro-everything-we-know-release-date-price-specs-leaks"
+        }
+      ],
+      "us_opportunity": "★★★★★（Galaxy S 系列美国长期主力旗舰，历代必卖）",
+      "preferred_accessories": "手机壳、钢化膜、镜头膜、磁吸支架",
+      "dev_advice": "重点盯防；等 CAD/真机尺寸确认后再锁模具，目前仅做供应链准备。"
+    },
+    {
+      "row_index": 20,
+      "model_name": "Samsung Galaxy Watch 10",
+      "category": "手表与穿戴",
+      "suggested_category": "手表与穿戴",
+      "live_stage": "刚刚发布",
+      "corrected_stage": "即将发布",
+      "is_new_hardware": true,
+      "duplicate_or_note": "阶段修正：由「刚刚发布」改为「即将发布」（历代夏季 Unpacked，预计 2027-07）",
+      "release_region": "美国/全球（预计，尚未官宣）",
+      "stage_time": "早期传闻：预计 2027-07 美国/全球夏季 Unpacked 发布（未官宣）",
+      "dimensions_screen": "爆料：40mm / 44mm（1.34\" / 1.47\"）；精确厚度/重量暂无可靠数据",
+      "verification_status": "早期传闻/待核验",
+      "verify_links": [
+        {
+          "label": "PhoneArena",
+          "url": "https://www.phonearena.com/galaxy-watch-10-release-date-price-features-news"
+        }
+      ],
+      "us_opportunity": "★★★★☆（Galaxy Watch 美国主流旗舰穿戴，长期需求稳定）",
+      "preferred_accessories": "表带、保护壳、表盘膜、充电底座",
+      "dev_advice": "距离发布尚早（约半年以上），列入中长期观察，不开模。"
+    },
+    {
+      "row_index": 21,
+      "model_name": "Ulefone Armor Pad 4",
+      "category": "平板与阅读器",
+      "suggested_category": "平板与阅读器",
+      "live_stage": "刚刚发布",
+      "corrected_stage": "刚刚发布",
+      "is_new_hardware": true,
+      "duplicate_or_note": "无重复；三防平板新品",
+      "release_region": "全球跨境渠道（无美版运营商）",
+      "stage_time": "2026-12 发布（全球跨境渠道，无美国运营商版本）",
+      "dimensions_screen": "261.74×166.76×14.3mm；834–835g；10.36\" IPS；11,800mAh",
+      "verification_status": "已核验",
+      "verify_links": [
+        {
+          "label": "DeviceSpecifications",
+          "url": "https://www.devicespecifications.com/en/model/2ec96923"
+        },
+        {
+          "label": "TechMansion",
+          "url": "https://techmansion.tech/devices/ulefone-armor-pad-4/"
+        }
+      ],
+      "us_opportunity": "★★☆☆☆（户外三防细分小众，跨境渠道为主）",
+      "preferred_accessories": "10.36\" 钢化膜、手持/车载支架、肩带",
+      "dev_advice": "自带三防机身无需保护壳；仅评估通用车载支架与膜。"
+    },
+    {
+      "row_index": 22,
+      "model_name": "Xiaomi Outdoor Camera CW401 Dual",
+      "category": "电视、影像与智能硬件",
+      "suggested_category": "电视、影像与智能硬件",
+      "live_stage": "刚刚发布",
+      "corrected_stage": "刚刚发布",
+      "is_new_hardware": true,
+      "duplicate_or_note": "无重复；双镜头户外安防摄像头",
+      "release_region": "欧洲（美国未定）",
+      "stage_time": "2026-12 欧洲发布开售（<€80；美国未定）",
+      "dimensions_screen": "无屏幕（双镜头 355° 追踪户外摄像头）；整机三围暂无可靠数据",
+      "verification_status": "已核验",
+      "verify_links": [
+        {
+          "label": "Gizmochina",
+          "url": "https://www.gizmochina.com/2026/12/20/xiaomis-dual-lens-outdoor-security-camera-reaches-europe-with-355-tracking-for-under-e80/"
+        },
+        {
+          "label": "Xiaomi Global",
+          "url": "https://www.mi.com/global/product/xiaomi-outdoor-camera-cw401-dual/"
+        }
+      ],
+      "us_opportunity": "★☆☆☆☆（欧洲开售，小米安防设备美国暂无官方渠道）",
+      "preferred_accessories": "户外防水支架、延长电源线、MicroSD 卡",
+      "dev_advice": "美国市场跳过。"
+    },
+    {
+      "row_index": 23,
+      "model_name": "Xiaomi Redmi Note 18",
+      "category": "手机",
+      "suggested_category": "手机",
+      "live_stage": "刚刚发布",
+      "corrected_stage": "刚刚发布",
+      "is_new_hardware": true,
+      "duplicate_or_note": "无重复；中国首发",
+      "release_region": "中国（海外/美国未定）",
+      "stage_time": "2026-12-22 中国发布（海外/美国未定）",
+      "dimensions_screen": "暂无可靠整机尺寸（系列 Pro 已公布 6.83\" AMOLED）",
+      "verification_status": "已核验",
+      "verify_links": [
+        {
+          "label": "91mobiles",
+          "url": "https://www.91mobiles.com/hub/redmi-note-18-series-china-launch-confirmed-december-22/"
+        }
+      ],
+      "us_opportunity": "★☆☆☆☆（中国首发，Redmi 系列无美国官方主流渠道）",
+      "preferred_accessories": "手机壳、钢化膜、镜头膜",
+      "dev_advice": "美国市场跳过；若做欧洲/东南亚跨境可跟进。"
+    },
+    {
+      "row_index": 24,
+      "model_name": "Xiaomi Redmi Note 18 Pro",
+      "category": "手机",
+      "suggested_category": "手机",
+      "live_stage": "刚刚发布",
+      "corrected_stage": "刚刚发布",
+      "is_new_hardware": true,
+      "duplicate_or_note": "无重复；中国首发",
+      "release_region": "中国（海外/美国未定）",
+      "stage_time": "2026-12-22 中国发布（海外/美国未定）",
+      "dimensions_screen": "163.45×78.27×8.6mm；225g；6.83\" AMOLED",
+      "verification_status": "已核验",
+      "verify_links": [
+        {
+          "label": "91mobiles",
+          "url": "https://www.91mobiles.com/hub/redmi-note-18-series-china-launch-confirmed-december-22/"
+        },
+        {
+          "label": "Beebom Gadgets",
+          "url": "https://gadgets.beebom.com/mobile/redmi-note-18-pro"
+        }
+      ],
+      "us_opportunity": "★☆☆☆☆（中国首发，美国暂无官方渠道）",
+      "preferred_accessories": "手机壳、钢化膜、镜头膜",
+      "dev_advice": "美国市场跳过；尺寸已明确，供非美跨境团队参考。"
+    },
+    {
+      "row_index": 25,
+      "model_name": "Xiaomi Redmi Note 18 Pro Max",
+      "category": "手机",
+      "suggested_category": "手机",
+      "live_stage": "刚刚发布",
+      "corrected_stage": "刚刚发布",
+      "is_new_hardware": true,
+      "duplicate_or_note": "无重复；中国首发",
+      "release_region": "中国（海外/美国未定）",
+      "stage_time": "2026-12-22 中国发布（海外/美国未定）",
+      "dimensions_screen": "暂无可靠整机尺寸",
+      "verification_status": "已核验",
+      "verify_links": [
+        {
+          "label": "91mobiles",
+          "url": "https://www.91mobiles.com/hub/redmi-note-18-series-china-launch-confirmed-december-22/"
+        }
+      ],
+      "us_opportunity": "★☆☆☆☆（中国首发，美国暂无官方渠道）",
+      "preferred_accessories": "手机壳、钢化膜、镜头膜",
+      "dev_advice": "美国市场跳过。"
+    },
+    {
+      "row_index": 26,
+      "model_name": "Apple iPhone Duo 2",
+      "category": "电视、影像与智能硬件",
+      "suggested_category": "手机",
+      "live_stage": "即将发布",
+      "corrected_stage": "即将发布",
+      "is_new_hardware": true,
+      "duplicate_or_note": "分类建议由「电视、影像与智能硬件」改为「手机」；目前仍处 P2 原型机早期传闻阶段",
+      "release_region": "美国/全球（预计，尚未官宣）",
+      "stage_time": "早期传闻：预计 2027 年秋季美国/全球发布（目前处 P2 原型阶段，设计可能变更）",
+      "dimensions_screen": "暂无可靠整机尺寸（传闻改用类似 iPhone 18 Pro 相机模组凸台）",
+      "verification_status": "早期传闻/待核验",
+      "verify_links": [
+        {
+          "label": "MacRumors",
+          "url": "https://www.macrumors.com/2026/12/23/iphone-duo-2-rumored-to-get-new-camera-plateau/"
+        }
+      ],
+      "us_opportunity": "★★★★★（Apple 折叠旗舰二代，长期必争但尚早）",
+      "preferred_accessories": "折叠壳、外屏膜、内屏软膜",
+      "dev_advice": "长期情报跟踪，2027 上半年之前不开模。"
+    },
+    {
+      "row_index": 27,
+      "model_name": "Casio AE-1200",
+      "category": "手表与穿戴",
+      "suggested_category": "手表与穿戴",
+      "live_stage": "即将发布",
+      "corrected_stage": "即将发布",
+      "is_new_hardware": true,
+      "duplicate_or_note": "经典表款 AE-1200 的 3 款新配色版本（非全新硬件架构）",
+      "release_region": "英国（美国发售未定）",
+      "stage_time": "2026-12-21 报道即将登陆英国（£55；美国上市未定）",
+      "dimensions_screen": "经典 AE-1200 数显表壳（非智能手表）；本次新配色报道未单列变更",
+      "verification_status": "已核验",
+      "verify_links": [
+        {
+          "label": "Notebookcheck",
+          "url": "https://www.notebookcheck.net/Three-Casio-Royale-affordable-AE-1200-watches-are-coming-to-the-UK.1485923.0.html"
+        }
+      ],
+      "us_opportunity": "★★☆☆☆（英国新配色，经典电子表改装配件可复用老款）",
+      "preferred_accessories": "替换表带、屏幕保护膜、防撞圈",
+      "dev_advice": "直接复用既有 AE-1200 经典款配件，无需新开发。"
+    },
+    {
+      "row_index": 28,
+      "model_name": "Google Pixel 11a",
+      "category": "手机",
+      "suggested_category": "手机",
+      "live_stage": "即将发布",
+      "corrected_stage": "即将发布",
+      "is_new_hardware": true,
+      "duplicate_or_note": "无重复；历代节奏预计 2027 Q1",
+      "release_region": "美国/全球（预计，尚未官宣）",
+      "stage_time": "早期传闻：历代节奏预计 2027 Q1 美国/全球发布（未官宣）",
+      "dimensions_screen": "爆料：6.3\" 120Hz OLED；整机三围暂无可靠数据",
+      "verification_status": "早期传闻/待核验",
+      "verify_links": [
+        {
+          "label": "Droid Life",
+          "url": "https://www.droid-life.com/pixel-11a-everything-we-know-specs-price-date/"
+        }
+      ],
+      "us_opportunity": "★★★★☆（Pixel a 系列美国中端主力，销量与配件需求稳定）",
+      "preferred_accessories": "手机壳、钢化膜、镜头膜",
+      "dev_advice": "密切关注 2027 Q1 前 CAD 尺寸泄漏，确认后优先立项打样。"
+    },
+    {
+      "row_index": 29,
+      "model_name": "Honor X90 Pro Max",
+      "category": "手机",
+      "suggested_category": "手机",
+      "live_stage": "即将发布",
+      "corrected_stage": "刚刚发布",
+      "is_new_hardware": true,
+      "duplicate_or_note": "阶段修正：由「即将发布」改为「刚刚发布」（2026-12 已在中国发布/开启预售）",
+      "release_region": "中国（海外/美国未定）",
+      "stage_time": "2026-12 中国发布/预售（海外/美国未定）",
+      "dimensions_screen": "6.96\" AMOLED；13,300–13,500mAh 超大电池；整机三围暂无可靠数据",
+      "verification_status": "已核验",
+      "verify_links": [
+        {
+          "label": "Unite4Buy",
+          "url": "https://unite4buy.com/review/Review-Honor-X90-Pro-Max/"
+        }
+      ],
+      "us_opportunity": "★☆☆☆☆（中国发布/预售，荣耀手机无美国官方渠道）",
+      "preferred_accessories": "大尺寸手机壳、钢化膜、镜头膜",
+      "dev_advice": "美国市场跳过。"
+    },
+    {
+      "row_index": 30,
+      "model_name": "HP Omen Transcend 14 mini",
+      "category": "笔记本与 PC 硬件",
+      "suggested_category": "笔记本与 PC 硬件",
+      "live_stage": "即将发布",
+      "corrected_stage": "即将发布",
+      "is_new_hardware": true,
+      "duplicate_or_note": "泄露名亦作 HP HyperX Omen Transcend 14（搭载 Nvidia RTX Spark ARM 芯片）",
+      "release_region": "美国/全球（预计 CES 2027 确认详情，尚未官宣）",
+      "stage_time": "高可信爆料：预计 2027-01 CES 2027（美国）公布更多规格（未官宣开售日）",
+      "dimensions_screen": "14\" 紧凑双风扇游戏本（Nvidia RTX Spark ARM）；整机三围暂无可靠数据",
+      "verification_status": "早期传闻/待核验",
+      "verify_links": [
+        {
+          "label": "Notebookcheck",
+          "url": "https://www.notebookcheck.net/HP-Omen-Transcend-14-mini-gaming-laptop-leaks-with-ARM-chip.1485390.0.html"
+        }
+      ],
+      "us_opportunity": "★★★☆☆（HP 美国主流笔记本品牌，CES 2027 后有望登陆美国）",
+      "preferred_accessories": "14\" 内胆包、键盘膜、屏幕膜、氮化镓电源",
+      "dev_advice": "CES 2027 后跟进具体模具尺寸，暂用 14\" 通用内胆包覆盖。"
+    },
+    {
+      "row_index": 31,
+      "model_name": "Motorola G88",
+      "category": "电视、影像与智能硬件",
+      "suggested_category": "手机",
+      "live_stage": "即将发布",
+      "corrected_stage": "即将发布",
+      "is_new_hardware": true,
+      "duplicate_or_note": "分类建议由「电视、影像与智能硬件」改为「手机」",
+      "release_region": "发布地区未注明（依据 Moto G87 节奏推算，美版未定）",
+      "stage_time": "早期传闻：规格与设计已泄露（发布时间与地区未注明）",
+      "dimensions_screen": "爆料：直屏 AMOLED + 6,500mAh；整机三围与精确尺寸暂无可靠数据",
+      "verification_status": "早期传闻/待核验",
+      "verify_links": [
+        {
+          "label": "91mobiles",
+          "url": "https://www.91mobiles.com/hub/moto-g88-specifications-design-leaked/"
+        }
+      ],
+      "us_opportunity": "★★☆☆☆（Moto G 系列美国渠道稳健，但该具体型号是否美版待确认）",
+      "preferred_accessories": "手机壳、钢化膜",
+      "dev_advice": "等官方公布发售地区与精确尺寸后再评估。"
+    },
+    {
+      "row_index": 32,
+      "model_name": "Motorola Moto AI Pin",
+      "category": "手表与穿戴",
+      "suggested_category": "手表与穿戴",
+      "live_stage": "即将发布",
+      "corrected_stage": "即将发布",
+      "is_new_hardware": true,
+      "duplicate_or_note": "无重复；圆形夹式 AI 穿戴设备（含 16MP / 4K 摄像头、LED 提示灯）",
+      "release_region": "美国/全球（预计 CES 2027 拉斯维加斯亮相）",
+      "stage_time": "高可信爆料：预计 CES 2027（2027-01-06 至 01-09 美国拉斯维加斯）正式亮相",
+      "dimensions_screen": "无屏幕（AirTag 形态圆形 AI 别针，含 16MP 4K 摄像头）；整机三围暂无可靠数据",
+      "verification_status": "早期传闻/待核验",
+      "verify_links": [
+        {
+          "label": "PhoneArena",
+          "url": "https://www.phonearena.com/news/motorolas-moto-ai-pin-packs-a-clever-privacy-trick-and-two-color-options_id185752"
+        },
+        {
+          "label": "Smartprix",
+          "url": "https://www.smartprix.com/bytes/motorola-is-working-on-an-ai-pin-with-a-16mp-camera-and-4k-video-recording/"
+        }
+      ],
+      "us_opportunity": "★★★☆☆（将在美国 CES 2027 亮相，属新兴 AI 穿戴赛道）",
+      "preferred_accessories": "硅胶保护套、挂绳、磁吸背夹",
+      "dev_advice": "CES 2027 观察市场反馈与定价，确认有量再考虑挂绳/硅胶套。"
+    },
+    {
+      "row_index": 33,
+      "model_name": "Motorola Razr Flex",
+      "category": "手机",
+      "suggested_category": "手机",
+      "live_stage": "即将发布",
+      "corrected_stage": "即将发布",
+      "is_new_hardware": true,
+      "duplicate_or_note": "重复项（建议与第 34 行「Motorola Razr Flex 27」、第 35 行「Motorola Razr X」核实合并）",
+      "release_region": "美国/全球（预计 CES 2027 亮相，已预热未官宣）",
+      "stage_time": "预计 2027-01-06（CES 2027 美国/全球发布；已预热未正式开售）",
+      "dimensions_screen": "爆料：展开 149×110×5.8mm；折叠 110×76×12.6mm；215g；6.92\" + 4.97\"",
+      "verification_status": "早期传闻/待核验",
+      "verify_links": [
+        {
+          "label": "Android Headlines",
+          "url": "https://www.androidheadlines.com/motorola-razr-flex"
+        },
+        {
+          "label": "PhoneArena",
+          "url": "https://www.phonearena.com/news/motorola-razr-flex-27-launch-date-confirmed-leaked-pictures-alongside-iphone-duo_id185576"
+        }
+      ],
+      "us_opportunity": "★★★★☆（Motorola Razr 系列美国认可度高，直面竞争 iPhone Duo）",
+      "preferred_accessories": "折叠壳、外屏钢化膜、内屏软膜",
+      "dev_advice": "高度关注 CES 2027（1 月 6 日）；确认最终三围后快速推进打样。"
+    },
+    {
+      "row_index": 34,
+      "model_name": "Motorola Razr Flex 27",
+      "category": "手机",
+      "suggested_category": "手机",
+      "live_stage": "即将发布",
+      "corrected_stage": "即将发布",
+      "is_new_hardware": true,
+      "duplicate_or_note": "阶段正确（已为「即将发布」）；与第 33 行「Motorola Razr Flex」疑似同款重复",
+      "release_region": "美国/全球（预计 CES 2027，已预热未官宣）",
+      "stage_time": "预计 2027-01-06（CES 2027 美国/全球发布；已预热未正式开售）",
+      "dimensions_screen": "爆料：展开 149×110×5.8mm；折叠 110×76×12.6mm；215g；6.92\" + 4.97\"",
+      "verification_status": "早期传闻/待核验",
+      "verify_links": [
+        {
+          "label": "PhoneArena",
+          "url": "https://www.phonearena.com/news/motorola-razr-flex-27-launch-date-confirmed-leaked-pictures-alongside-iphone-duo_id185576"
+        }
+      ],
+      "us_opportunity": "★★★★☆（CES 2027 重点折叠屏，美国市场关注度高）",
+      "preferred_accessories": "折叠壳、外屏钢化膜、内屏软膜",
+      "dev_advice": "建议与第 33 行合并；CES 2027 实机公布后第一时间锁尺寸。"
+    },
+    {
+      "row_index": 35,
+      "model_name": "Motorola Razr X",
+      "category": "手机",
+      "suggested_category": "手机",
+      "live_stage": "即将发布",
+      "corrected_stage": "即将发布",
+      "is_new_hardware": true,
+      "duplicate_or_note": "疑似与 Motorola Razr Flex / Razr Flex 27 属同系列或同一产品不同爆料称呼",
+      "release_region": "美国/全球（预计，尚未官宣）",
+      "stage_time": "早期传闻：预计 2027 年初（美国/全球，未官宣）",
+      "dimensions_screen": "暂无可靠整机尺寸（需待 CES 2027 核实是否为 Razr Flex 别名）",
+      "verification_status": "早期传闻/待核验",
+      "verify_links": [
+        {
+          "label": "Android Headlines",
+          "url": "https://www.androidheadlines.com/motorola-razr-flex"
+        }
+      ],
+      "us_opportunity": "★★★☆☆（待 CES 2027 确认是否独立机型或别名）",
+      "preferred_accessories": "折叠壳、外屏膜、内屏软膜",
+      "dev_advice": "暂不单独开模，先与 Razr Flex 合并观察。"
+    },
+    {
+      "row_index": 36,
+      "model_name": "Nothing Phone (4c)",
+      "category": "手机",
+      "suggested_category": "手机",
+      "live_stage": "即将发布",
+      "corrected_stage": "即将发布",
+      "is_new_hardware": true,
+      "duplicate_or_note": "无重复；定位入门机（Dimensity 6300）",
+      "release_region": "印度（美国未定）",
+      "stage_time": "爆料预计 2026-12 底印度发布（未官宣美国上市）",
+      "dimensions_screen": "6.7\" HD+ 120Hz；整机三围暂无可靠数据",
+      "verification_status": "早期传闻/待核验",
+      "verify_links": [
+        {
+          "label": "Gadgets 360",
+          "url": "https://www.gadgets360.com/mobiles/news/nothing-phone-4c-india-launch-leaked-design-chipset-display-specifications-features-12506636"
+        },
+        {
+          "label": "Digit.in",
+          "url": "https://www.digit.in/news/mobile-phones/nothing-phone-4c-may-launch-in-india-soon-from-price-to-specs-all-you-should-know.html"
+        }
+      ],
+      "us_opportunity": "★☆☆☆☆（主打印度入门市场，Nothing 低端机通常无美国官方版）",
+      "preferred_accessories": "透明防摔壳、钢化膜",
+      "dev_advice": "美国市场暂不跟进。"
+    },
+    {
+      "row_index": 37,
+      "model_name": "Oppo Reno 17 F 5G",
+      "category": "电视、影像与智能硬件",
+      "suggested_category": "手机",
+      "live_stage": "即将发布",
+      "corrected_stage": "即将发布",
+      "is_new_hardware": true,
+      "duplicate_or_note": "主条目建议保留此处（合并第 16 行「Oppo Reno 17 F」）；分类建议由「电视、影像与智能硬件」改为「手机」",
+      "release_region": "全球/印度等（美国未定）",
+      "stage_time": "报道预计 2026-12-23 全球/印度等发布（未官宣美国上市）",
+      "dimensions_screen": "158.2×74.5×8.4–8.6mm；194–197g；6.57\" AMOLED 120Hz",
+      "verification_status": "已核验",
+      "verify_links": [
+        {
+          "label": "SpecsUniverse",
+          "url": "https://specsuniverse.com/devices/oppo-reno-17-f-5g/"
+        }
+      ],
+      "us_opportunity": "★☆☆☆☆（Oppo 手机无美国主流渠道）",
+      "preferred_accessories": "手机壳、钢化膜、镜头膜",
+      "dev_advice": "美国市场跳过。"
+    },
+    {
+      "row_index": 38,
+      "model_name": "Oura Ring 5 Max",
+      "category": "手表与穿戴",
+      "suggested_category": "手表与穿戴",
+      "live_stage": "即将发布",
+      "corrected_stage": "即将发布",
+      "is_new_hardware": true,
+      "duplicate_or_note": "监管泄露早期传闻，未官宣",
+      "release_region": "发布地区未注明（预计全球/美国，未官宣）",
+      "stage_time": "早期传闻：预计 2027 年发布（监管泄露，未官宣地区与日期）",
+      "dimensions_screen": "无屏幕（智能戒指）；尺寸暂无可靠数据",
+      "verification_status": "早期传闻/待核验",
+      "verify_links": [
+        {
+          "label": "Tech Advisor",
+          "url": "https://www.techadvisor.com/all"
+        }
+      ],
+      "us_opportunity": "★★★★☆（Oura 在美国智能戒指赛道占据头部心智）",
+      "preferred_accessories": "戒指硅胶保护套、充电盒保护套、尺寸测量套件",
+      "dev_advice": "长期关注监管认证与尺寸公布，目前不开模。"
+    },
+    {
+      "row_index": 39,
+      "model_name": "Retroid Pocket Flip 3",
+      "category": "游戏与主机",
+      "suggested_category": "游戏与主机",
+      "live_stage": "即将发布",
+      "corrected_stage": "即将发布",
+      "is_new_hardware": true,
+      "duplicate_or_note": "无重复；官方已预热",
+      "release_region": "全球/美国（预计官网直售，未公布具体开售日）",
+      "stage_time": "2026-12-17 官方预热；预计 2027 年上市（全球/美国直售）",
+      "dimensions_screen": "暂无可靠整机尺寸（翻盖开源/复古掌机）",
+      "verification_status": "已核验",
+      "verify_links": [
+        {
+          "label": "HeldGames",
+          "url": "https://heldgames.com/guides/retroid-pocket-flip-3-preview"
+        }
+      ],
+      "us_opportunity": "★★★☆☆（复古掌机玩家在美国有稳定小众需求）",
+      "preferred_accessories": "翻盖收纳包、屏幕膜、摇杆帽",
+      "dev_advice": "等正式公布尺寸后考虑小批收纳包与贴膜。"
+    },
+    {
+      "row_index": 40,
+      "model_name": "Samsung Galaxy Fit 4",
+      "category": "手机",
+      "suggested_category": "手表与穿戴",
+      "live_stage": "即将发布",
+      "corrected_stage": "即将发布",
+      "is_new_hardware": true,
+      "duplicate_or_note": "分类建议由「手机」改为「手表与穿戴」；已有 FCC 认证及 Manager App 上架迹象",
+      "release_region": "欧洲/全球（报道泄露欧版 €79.90；已过美国 FCC，但官方未官宣美国上市日）",
+      "stage_time": "高可信爆料：已过 FCC 且 App 现身，预计 2027 初欧洲/全球发布（约 €79.90；美版日期未定）",
+      "dimensions_screen": "爆料：电池 ~240mAh（黑/银/绿）；整机三围与屏幕精确尺寸暂无可靠数据",
+      "verification_status": "早期传闻/待核验",
+      "verify_links": [
+        {
+          "label": "Android Central",
+          "url": "https://www.androidcentral.com/wearables/galaxy-fit-4s-rumored-certification-has-us-thinking-battery-life-and-launch"
+        },
+        {
+          "label": "FitCoin",
+          "url": "https://www.fitcoin.co/articles/samsung-galaxy-fit-4"
+        }
+      ],
+      "us_opportunity": "★★★☆☆（已过 FCC 认证，若美国开售属高性价比轻量穿戴）",
+      "preferred_accessories": "替换表带、屏幕软膜、充电线",
+      "dev_advice": "待官方确认尺寸与美国上市后再开发表带/贴膜。"
+    },
+    {
+      "row_index": 41,
+      "model_name": "Samsung Galaxy S27 FE",
+      "category": "手机",
+      "suggested_category": "手机",
+      "live_stage": "即将发布",
+      "corrected_stage": "即将发布",
+      "is_new_hardware": true,
+      "duplicate_or_note": "无重复；仅在贸易记录中发现疑似型号，属极早期研发",
+      "release_region": "发布地区未注明（极早期研发，尚未官宣）",
+      "stage_time": "早期传闻：2026-12-21 现身贸易记录（极早期研发，发布时间与地区未定）",
+      "dimensions_screen": "暂无可靠整机尺寸",
+      "verification_status": "早期传闻/待核验",
+      "verify_links": [
+        {
+          "label": "91mobiles",
+          "url": "https://www.91mobiles.com/hub/samsung-galaxy-s27-fe-spotted-early-development-tipped/"
+        }
+      ],
+      "us_opportunity": "★★★★☆（Galaxy FE 系列美国市场认可度高，但尚处早期）",
+      "preferred_accessories": "手机壳、钢化膜、镜头膜",
+      "dev_advice": "中长期跟踪，预计还需半年以上，不开模。"
+    },
+    {
+      "row_index": 42,
+      "model_name": "Samsung Galaxy S27 Ultra",
+      "category": "手机",
+      "suggested_category": "手机",
+      "live_stage": "即将发布",
+      "corrected_stage": "即将发布",
+      "is_new_hardware": true,
+      "duplicate_or_note": "无重复；高关注年度安卓旗舰",
+      "release_region": "美国/全球（预计，尚未官宣）",
+      "stage_time": "高可信爆料：预计 2027-01 至 2027-02 美国/全球 Unpacked 发布（未官宣）",
+      "dimensions_screen": "爆料：163.76×78.25×7.97mm；6.9\"（最终尺寸以发布为准）",
+      "verification_status": "早期传闻/待核验",
+      "verify_links": [
+        {
+          "label": "Cashify",
+          "url": "https://www.cashify.in/samsung-galaxy-s27-s27-plus-and-s27-pro-release-date-specs-and-price"
+        },
+        {
+          "label": "OdinCase",
+          "url": "https://odincase.com/blogs/news/samsung-galaxy-s27-pro-everything-we-know-release-date-price-specs-leaks"
+        }
+      ],
+      "us_opportunity": "★★★★★（Samsung 美国绝对旗舰，配件客单价与销量双高）",
+      "preferred_accessories": "防摔壳、钢化膜（注意超声波指纹）、镜头膜、磁吸支架",
+      "dev_advice": "最高优先级跟进；一旦精确 CAD/真机确认立刻打样备货。"
+    },
+    {
+      "row_index": 43,
+      "model_name": "Samsung Galaxy Studio",
+      "category": "音频与耳机",
+      "suggested_category": "音频与耳机",
+      "live_stage": "即将发布",
+      "corrected_stage": "即将发布",
+      "is_new_hardware": true,
+      "duplicate_or_note": "无重复；2027 无线蓝牙音箱/音频新品系列提及",
+      "release_region": "发布地区未注明（未公布具体上市日）",
+      "stage_time": "2026-12-22 报道提及（Samsung 2027 音频阵容；具体发布日与地区未注明）",
+      "dimensions_screen": "无屏幕（蓝牙音箱）；整机三围暂无可靠数据",
+      "verification_status": "早期传闻/待核验",
+      "verify_links": [
+        {
+          "label": "GadgetHacks",
+          "url": "https://samsung.gadgethacks.com/news/samsung-2027-soundbar-lineup-what-works-without-samsung-tvs/"
+        }
+      ],
+      "us_opportunity": "★★☆☆☆（音箱外设配件需求弱，且官方细节未完整披露）",
+      "preferred_accessories": "收纳包、壁挂/桌面支架",
+      "dev_advice": "暂不立项，待 CES 2027 或正式发布后观察。"
+    },
+    {
+      "row_index": 44,
+      "model_name": "Samsung Galaxy XCover 8",
+      "category": "手机",
+      "suggested_category": "手机",
+      "live_stage": "即将发布",
+      "corrected_stage": "即将发布",
+      "is_new_hardware": true,
+      "duplicate_or_note": "无重复；三防手机系列（线上另有 XCover 8 Pro 5G 传闻/参数页）",
+      "release_region": "发布地区未注明（通常面向 B2B/欧洲/美国特定渠道）",
+      "stage_time": "发布时间与地区暂未官宣（第三方库仅见 XCover 8 Pro 5G 参数页面）",
+      "dimensions_screen": "参考 XCover 8 Pro 5G 页面：6.67\" LCD（标准版 XCover 8 整机三围暂无可靠数据）",
+      "verification_status": "早期传闻/待核验",
+      "verify_links": [
+        {
+          "label": "Gadgets Now",
+          "url": "https://gadgetsnow.indiatimes.com/compare-mobile-phones/samsung-galaxy-xcover-8-pro-5g-vs-samsung-galaxy-z-fold-8-1-tb-16-gb"
+        }
+      ],
+      "us_opportunity": "★★☆☆☆（偏行业 B2B 三防机，消费端配件量较小）",
+      "preferred_accessories": "钢化膜、腰夹/车载支架、备用电池",
+      "dev_advice": "观察即可，消费端不开模。"
+    },
+    {
+      "row_index": 45,
+      "model_name": "Xiaomi 18T",
+      "category": "电视、影像与智能硬件",
+      "suggested_category": "手机",
+      "live_stage": "即将发布",
+      "corrected_stage": "即将发布",
+      "is_new_hardware": true,
+      "duplicate_or_note": "分类建议由「电视、影像与智能硬件」改为「手机」；已现身 EEC 数据库",
+      "release_region": "欧洲/全球（美国未定）",
+      "stage_time": "高可信爆料：预计 2027-01 至 2027-02 欧洲/全球发布（已过 EEC 认证；美国未定）",
+      "dimensions_screen": "爆料：直屏 1.5K OLED（165Hz 或 185Hz）；整机三围暂无可靠数据",
+      "verification_status": "早期传闻/待核验",
+      "verify_links": [
+        {
+          "label": "mStore.ie",
+          "url": "https://mstore.ie/xiaomi-18t-ireland/"
+        }
+      ],
+      "us_opportunity": "★☆☆☆☆（小米 T 系列主攻欧洲/全球，无美国官方渠道）",
+      "preferred_accessories": "手机壳、钢化膜、镜头膜",
+      "dev_advice": "美国市场跳过；若做欧洲跨境可关注 2027-01/02 发布。"
+    }
+  ]
+}

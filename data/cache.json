@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "last_updated": "2026-12-24T09:00:58+00:00",
+  "last_updated": "2026-12-24T09:29:22+00:00",
   "last_status": "新增 3 篇；分析/重试已同步",
   "clusters": [
     {
@@ -855,6 +855,114 @@
         "rule_version": "v2-phase1-1",
         "input_hash": "c77767723dd7e295a57e305d7080b4669860c8397c6de9cb464c852480b53222",
         "discovery_hash": "fbe7f9084f0da605a886df6898f38689313bb216762b7c544d1f3d3a08d5d102"
+      }
+    },
+    {
+      "url": "https://www.notebookcheck.net/710-off-MSI-Raider-16-HX-with-RTX-5080-32-GB-DDR5-RAM-gets-limited-time-discount.1487352.0.html",
+      "norm_url": "https://www.notebookcheck.net/710-off-msi-raider-16-hx-with-rtx-5080-32-gb-ddr5-ram-gets-limited-time-discount.1487352.0.html",
+      "title_zh": "",
+      "title_en": "$710 off: MSI Raider 16 HX with RTX 5080, 32 GB DDR5 RAM gets limited-time discount",
+      "summary": "Deal | The MSI Raider 16 HX gaming laptop with the Nvidia GeForce RTX 5080 laptop GPU, an Intel Core Ultra 9 275HX CPU, and 32 GB of DDR5 RAM is now on sale at Best Buy. However, gamers will need to…",
+      "date": "2026-12-24",
+      "date_display": "2026-12-24 CET",
+      "region": "美国",
+      "source": "Notebookcheck",
+      "category": "cat-deals-carrier",
+      "category_name": "促销与运营商",
+      "lifecycle": "old",
+      "is_featured": false,
+      "img": "https://www.notebookcheck.net/fileadmin/_processed_/webp/Notebooks/News/_nc5/MSI-Raider-16-HX-gaming-laptop-is-now-on-sale-for-a-limited-time-q82-w672-h.webp",
+      "product_stage": "existing",
+      "event_type": "deal",
+      "evidence_source": "article_html",
+      "evidence": [
+        "Deal | $710 off: MSI Raider 16 HX with RTX 5080, 32 GB DDR5 RAM gets limited-time discount"
+      ],
+      "reason_zh": "主要报道已有产品的促销或降价。",
+      "provisional": false,
+      "fetch_status": "ok",
+      "release_date": "",
+      "release_date_kind": "",
+      "release_date_source": "",
+      "release_date_evidence": "",
+      "release_date_precision": "",
+      "release_month_day": "",
+      "analysis_meta": {
+        "rule_version": "v2-phase1-1",
+        "input_hash": "1551c2bcec38560402fc68b32cd2036b289c20131302b3b62ca20881d2c54d94",
+        "discovery_hash": "29936fa7fcf2daed471fc99091ba83b6cd45c9f2b97977bb8e5e56cbbad98216"
+      }
+    },
+    {
+      "url": "https://www.notebookcheck.net/Samsung-has-significantly-improved-the-Galaxy-Book6-Pro-14-s-OLED-touchscreen-but-PWM-flicker-remains-a-problem.1487502.0.html",
+      "norm_url": "https://www.notebookcheck.net/samsung-has-significantly-improved-the-galaxy-book6-pro-14-s-oled-touchscreen-but-pwm-flicker-remains-a-problem.1487502.0.html",
+      "title_zh": "",
+      "title_en": "Samsung has significantly improved the Galaxy Book6 Pro 14’s OLED touchscreen, but PWM flicker remains a problem",
+      "summary": "Earlier Galaxy Book models didn’t get particularly bright, but Samsung has made a big improvement with the Galaxy Book6 Pro 14. PWM flicker, however, remains a problem.",
+      "date": "2026-12-24",
+      "date_display": "2026-12-24 CET",
+      "region": "美国",
+      "source": "Notebookcheck",
+      "category": "cat-phone",
+      "category_name": "手机",
+      "lifecycle": "old",
+      "is_featured": false,
+      "img": "https://www.notebookcheck.net/fileadmin/_processed_/webp/Notebooks/Samsung/Galaxy_Book6_Pro_14/galaxy_book6_pro_14_case_07-JPG-q82-w672-h.webp",
+      "product_stage": "unknown",
+      "event_type": "other",
+      "evidence_source": "article_html",
+      "evidence": [
+        "Samsung has significantly improved the Galaxy Book6 Pro 14’s OLED touchscreen, but PWM flicker remains a problem"
+      ],
+      "reason_zh": "缺少一致的产品阶段线索，保留原分类并标记待复核。",
+      "provisional": true,
+      "fetch_status": "ok",
+      "release_date": "",
+      "release_date_kind": "",
+      "release_date_source": "",
+      "release_date_evidence": "",
+      "release_date_precision": "",
+      "release_month_day": "",
+      "analysis_meta": {
+        "rule_version": "v2-phase1-1",
+        "input_hash": "31f867622e0b0f18fee6e2a0b25e202a11c6ef455416c0dc8256ff30eb50288d",
+        "discovery_hash": "943c2c0857a9be213149ddc1b4eaf124ec2afd6e416fff7229c3a2eb00c645ec"
+      }
+    },
+    {
+      "url": "https://www.notebookcheck.net/Kimi-K3-2-Flash-China-s-fast-new-AI-is-free-to-try-but-wordy.1487824.0.html",
+      "norm_url": "https://www.notebookcheck.net/kimi-k3-2-flash-china-s-fast-new-ai-is-free-to-try-but-wordy.1487824.0.html",
+      "title_zh": "",
+      "title_en": "Kimi K3.2 Flash: China's fast new AI is free to try, but wordy",
+      "summary": "Moonshot AI has released Kimi K3.2 Flash, its first fast, low-cost model. It is live in the Kimi app, on Kimi.com and in Kimi Work, and Kimi.com lets you pick it without a subscription. Artificial An…",
+      "date": "2026-12-24",
+      "date_display": "2026-12-24 CET",
+      "region": "美国",
+      "source": "Notebookcheck",
+      "category": "cat-ai-soft",
+      "category_name": "AI、系统与软件",
+      "lifecycle": "other",
+      "is_featured": false,
+      "img": "https://www.notebookcheck.net/fileadmin/_processed_/webp/Notebooks/News/_nc5/kimi-k3-2-flash-teaser-q82-w672-h.webp",
+      "product_stage": "unknown",
+      "event_type": "launch",
+      "evidence_source": "article_html",
+      "evidence": [
+        "When K3.1 Pro launched, the pricing page also listed only limited usage for free accounts, without a number."
+      ],
+      "reason_zh": "发布线索的硬件主体尚未确认，保留原分类。",
+      "provisional": true,
+      "fetch_status": "ok",
+      "release_date": "",
+      "release_date_kind": "",
+      "release_date_source": "",
+      "release_date_evidence": "",
+      "release_date_precision": "",
+      "release_month_day": "",
+      "analysis_meta": {
+        "rule_version": "v2-phase1-1",
+        "input_hash": "ff763a56d0f29df7c6128c031241fc79e188cdfa530688f20752c37c98e9190e",
+        "discovery_hash": "7413afb0819702355c9fa448e95e4b2486f53bb9e39a1c6c5a900c89e88c3f7e"
       }
     },
     {

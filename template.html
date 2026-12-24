@@ -5082,20 +5082,40 @@ __CAT_SECTIONS_HTML__
     ]
   };
   var HISTORY = [
-    { ver: 'V29.7', date: '2026-12-24', text: '当前线上版本，保留最新采集数据与新品型号表核验结果。' },
+    { ver: 'V29.7', date: '2026-12-24', text: '保留最新采集数据与新品型号表核验结果。' },
     { ver: 'V29.5', date: '2026-12-24', text: '合入 42 款核验数据与发布地区标注，移出芯片 Exynos 2700，合并重复型号。' },
     { ver: 'V29.3', date: '2026-12-24', text: '修复 Motorola Razr Flex 27 阶段误判与热点 Top 5 徽章折行。' },
     { ver: 'V29.1', date: '2026-12-24', text: '上线「新品型号表」并启用 V29 主版本号规则（小改走 V29.x）。' }
   ];
 
   var mask = document.getElementById('cl-mask');
+  var titleEl = document.getElementById('cl-title');
   var listEl = document.getElementById('cl-major-list');
   var histEl = document.getElementById('cl-history');
   if (!mask || !listEl || !histEl) return;
 
+  var verText = (document.getElementById('home-version-tag') || {}).textContent || '';
+  var mVer = verText.match(/V\d+(?:\.\d+)?/);
+  var liveVer = mVer ? mVer[0] : '';
+
+  var footText = (document.querySelector('footer') || {}).textContent || '';
+  var mDate = footText.match(/\d{4}-\d{2}-\d{2}/);
+  var liveDate = mDate ? mDate[0] : '';
+
+  if (titleEl && liveVer) titleEl.textContent = '版本更新说明（当前 ' + liveVer + '）';
+
+  var shownHistory = HISTORY.slice();
+  if (liveVer && !shownHistory.some(function (h) { return h.ver === liveVer; })) {
+    shownHistory.unshift({
+      ver: liveVer,
+      date: liveDate,
+      text: '当前线上版本（日常数据更新，已同步最新抓取结果）。'
+    });
+  }
+
   document.getElementById('cl-major-title').textContent = MAJOR_NOTES.title;
   listEl.innerHTML = MAJOR_NOTES.items.map(function (t) { return '<li>' + t + '</li>'; }).join('');
-  histEl.innerHTML = HISTORY.map(function (h) {
+  histEl.innerHTML = shownHistory.map(function (h) {
     return '<div class="cl-item"><span class="cl-ver">' + h.ver + '</span><span class="cl-date">' + h.date + '</span><div>' + h.text + '</div></div>';
   }).join('');
 

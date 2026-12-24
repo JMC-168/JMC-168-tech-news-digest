@@ -18,16 +18,26 @@
       "verified_fields": [
         "型号",
         "机身三围",
-        "屏幕"
+        "屏幕",
+        "发布日",
+        "预购日",
+        "上市日"
       ],
-      "verification_note": "核验范围为型号与规格；官网未给出本表可用的准确发布日期。",
+      "verification_note": "型号、规格以及发布、预购和上市日期已按 Apple 官方技术规格与 Newsroom 核对。",
       "verification_sources": [
         {
           "label": "Apple 官方技术规格",
           "url": "https://support.apple.com/en-us/148588"
+        },
+        {
+          "label": "Apple 官方发布公告（发布 / 预购 / 上市）",
+          "url": "https://www.apple.com/newsroom/2026/09/apple-unveils-iphone-duo/"
         }
       ],
-      "verified_at": "2026-12-24"
+      "verified_at": "2026-12-24",
+      "release_date": "2026-09-09",
+      "preorder_date": "2026-10-16",
+      "availability_date": "2026-10-23"
     },
     "positivo:visiontab11harrypotteredition": {
       "name": "Positivo Vision Tab 11 Harry Potter Edition",

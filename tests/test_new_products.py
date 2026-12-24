@@ -56,7 +56,7 @@ class NewProductTests(TestCase):
         row=item(release_date='2026-12-21',release_date_kind='launch',release_date_source='rss_summary',release_date_evidence='Samsung Galaxy S27 Ultra was launched on December 21, 2026.')
         self.assertEqual(self.build([row])['products'][0]['timing'],'发布：2026-12-21')
         row['release_date']=''
-        self.assertEqual(self.build([row])['products'][0]['timing'],'')
+        self.assertEqual(self.build([row])['products'][0]['timing'],models.UNKNOWN_TIME)
 
     def test_month_day_retains_explicit_missing_year_note(self):
         row=item(release_month_day='12-21',release_date_precision='month_day',release_date_kind='first_sale',release_date_source='rss_fulltext',release_date_evidence='Samsung Galaxy S27 Ultra went on sale on December 21.')
@@ -66,7 +66,7 @@ class NewProductTests(TestCase):
 
     def test_date_for_other_variant_is_not_reused(self):
         row=item(release_date='2026-12-21',release_date_kind='launch',release_date_source='rss_summary',release_date_evidence='Samsung Galaxy S27 Pro was unveiled on December 21, 2026.')
-        self.assertEqual(self.build([row])['products'][0]['timing'],'')
+        self.assertEqual(self.build([row])['products'][0]['timing'],models.UNKNOWN_TIME)
 
     def test_pending_entries_have_honest_placeholders(self):
         product=self.build([item()])['products'][0]
@@ -94,7 +94,7 @@ class NewProductTests(TestCase):
     def test_empty_override_intentionally_suppresses_automatic_date(self):
         overrides=curated();overrides['products']['samsung:galaxys27ultra']['release_time']=''
         row=item(release_date='2026-12-21',release_date_kind='launch',release_date_source='rss_summary',release_date_evidence='Galaxy S27 Ultra launched on December 21, 2026.')
-        self.assertEqual(self.build([row],overrides)['products'][0]['timing'],'')
+        self.assertEqual(self.build([row],overrides)['products'][0]['timing'],models.UNKNOWN_TIME)
 
     def test_verified_without_valid_source_cannot_claim_verified(self):
         overrides=curated();overrides['products']['samsung:galaxys27ultra']['verification_sources']=[{'url':'javascript:alert(1)'}]

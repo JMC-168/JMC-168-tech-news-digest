@@ -308,7 +308,7 @@ class ProductRegistry:
             timing = extract_timing(product, item, scoped, self.analysis_config)
             observation["models"].append(dict(product, specs=specs[:8], timing=timing[:4]))
         candidates = list(links) + (links_from_html(content, item["url"]) if content else [])
-        observation["links"] = sorted({url for url in candidates if url})
+        observation["links"] = sorted({url for url in candidates if url and any(self.official_url(product["brand"], url) for product in models)})
         # Content fingerprints are for idempotence; full article text is never stored.
         observation["input_hash"] = hashlib.sha256((text + source).encode()).hexdigest()
         self.store["observations"][key] = observation

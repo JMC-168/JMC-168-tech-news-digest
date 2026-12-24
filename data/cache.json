@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
-  "last_updated": "2026-12-24T06:20:36+00:00",
-  "last_status": "新增 1 篇；分析/重试已同步",
+  "last_updated": "2026-12-24T06:25:50+00:00",
+  "last_status": "新增 0 篇；分析/重试已同步",
   "clusters": [
     {
       "title": "Razr Flex 27 欧洲与美国定价曝光，低于苹果三星竞品",
@@ -584,13 +584,13 @@
       "img": "https://www.notebookcheck.net/fileadmin/_processed_/webp/Notebooks/News/_nc5/Pectin-runs-macOS-27.2.1-on-200-Raspberry-Pi-5-with-one-command-png-q82-w480-h.webp",
       "product_stage": "unknown",
       "event_type": "other",
-      "evidence_source": "rss_summary",
+      "evidence_source": "article_html",
       "evidence": [
-        "Pectin installs macOS 27.2.1 on a compatible Raspberry Pi computer with just one command, enabling hobbyists to run Xcode, Safari, and other apps cheaply."
+        "Pectin runs macOS 27.2.1 on $200 Raspberry Pi 5 with one command"
       ],
       "reason_zh": "缺少一致的产品阶段线索，保留原分类并标记待复核。",
       "provisional": true,
-      "fetch_status": "not_requested",
+      "fetch_status": "ok",
       "release_date": "",
       "release_date_kind": "",
       "release_date_source": "",
@@ -599,7 +599,7 @@
       "release_month_day": "",
       "analysis_meta": {
         "rule_version": "v2-phase1-1",
-        "input_hash": "a14514363965d1175a24768eb0b529c028eb75bcdb544981215936dffaff23a6",
+        "input_hash": "06afc9ec96483850e66c70b8f630155084ec2abbbba65ac7cde195e6efef1e1b",
         "discovery_hash": "c2ed01d0199ba3e158eb4958e5754afaa9077a6684ff6cd83f45eee465759b16"
       }
     },

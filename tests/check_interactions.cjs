@@ -137,6 +137,33 @@ async function main() {
   const legacyRow = rows.find(row=>row[10]===old.url);
   assert.equal(legacyRow[14],'旧规则');
   assert.equal(legacyRow[12],'尚待确认');
-  console.log(`[PASS] DOM interactions: ${articles.length} articles; hot bulk favorites, evidence snapshots, legacy/expired favorites, mobile badge, English title, unfiltered 17-column CSV`);
+  click(document.getElementById('side-products-btn'));
+  assert.equal(window.__v15State().viewMode,'products');
+  assert.ok(!document.getElementById('products-section').classList.contains('is-view-hidden'));
+  assert.ok(document.getElementById('overview').classList.contains('is-view-hidden'));
+  assert.ok(document.getElementById('hot-section').classList.contains('is-view-hidden'));
+  assert.ok([...document.querySelectorAll('section.cat-section')].every(section=>section.classList.contains('is-view-hidden') || section.classList.contains('is-hidden')));
+  const productRows=[...document.querySelectorAll('.product-row')];
+  const productData=productRows.map(row=>JSON.parse(row.getAttribute('data-product-meta')));
+  assert.equal(new Set(productData.map(product=>product.id)).size,productData.length);
+  if (productRows.length) {
+    click(stageButton('upcoming'));
+    assert.equal(window.__v15State().viewMode,'products');
+    assert.equal(productRows.filter(row=>!row.classList.contains('is-hidden')).length,productData.filter(product=>product.stage==='upcoming').length);
+    click(stageButton('all'));
+    const productSearch=document.getElementById('search-input');
+    productSearch.value=productData[0].name;
+    productSearch.dispatchEvent(new Event('input',{bubbles:true}));
+    assert.ok(!productRows[0].classList.contains('is-hidden'));
+    productSearch.value='impossible-product-search-12345';
+    productSearch.dispatchEvent(new Event('input',{bubbles:true}));
+    assert.equal(productRows.filter(row=>!row.classList.contains('is-hidden')).length,0);
+    assert.ok(!document.getElementById('product-empty').classList.contains('is-hidden'));
+  }
+  click(document.getElementById('products-back-home-btn'));
+  assert.equal(window.__v15State().viewMode,'home');
+  assert.equal(window.__v15State().currentQuery,'');
+  assert.equal(articles.length,document.querySelectorAll('section.cat-section:not(#history-favs-section) [data-lifecycle]').length);
+  console.log(`[PASS] DOM interactions: ${articles.length} articles; ${productRows.length} product rows, preserved categories, product filters/search, favorites, mobile controls, unfiltered 17-column CSV`);
 }
 main().catch(error=>{console.error(error);process.exitCode=1;});

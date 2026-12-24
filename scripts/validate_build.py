@@ -39,6 +39,14 @@ def validate(path):
         assert soup.select_one(selector), f"Missing V19/V2 control: {selector}"
     assert len(soup.select("#overview > details.fold-panel")) == 5
     assert len(soup.select(".stage-btn[data-stage-filter]")) == 5
+    assert soup.select_one("#side-products-btn") and soup.select_one("#products-section")
+    assert [cell.get_text(strip=True) for cell in soup.select(".product-table thead th")] == ["产品型号", "发布时间 / 预计月份", "尺寸 / 屏幕", "发现来源", "核验来源"]
+    model_ids = []
+    for row in soup.select(".product-row"):
+        meta = json.loads(row["data-product-meta"])
+        model_ids.append(meta["id"])
+        assert meta["discoveries"] and len(row.select(":scope > td")) == 4
+    assert len(model_ids) == len(set(model_ids)), "Duplicate product models"
     assert not soup.select_one("#fold-evidence").has_attr("open")
     assert not soup.select_one("#fold-product-stage").has_attr("open")
     for marker in ("hot-cluster-fav-btn", "导出全部 CSV", "bottom: 24px", "aspect-ratio: 16 / 10", "is-expanded"):

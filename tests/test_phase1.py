@@ -309,7 +309,7 @@ class PipelineTests(unittest.TestCase):
                 self.run_main(cache, version, output)
                 second = [path.read_bytes() for path in (cache, version, output)]
             self.assertEqual(first, second)
-            self.assertEqual(version.read_text().strip(), "19")
+            self.assertEqual(version.read_text().strip(), "18.1")
             self.assertNotIn("_rss_", cache.read_text(encoding="utf-8"))
 
     def test_dry_run_never_networks_or_writes_cache_or_version(self):

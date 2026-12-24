@@ -26,7 +26,7 @@
 | `release_time` | 可选的人工时间说明，例如“预计2027年3月发布”；显式空字符串会压住自动日期 |
 | `release_date` / `release_month_day` | 可选准确 YYYY-MM-DD / 无年份 MM-DD；后者自动附缺年份说明 |
 | `release_date_estimated` | 准确日期仍是预计时标 true，不能因日历经过便当成已发布 |
-| `dimensions` / `screen` | 已维护三围 / 屏幕信息；缺三围显示“暂无可靠整机尺寸” |
+| `dimensions` / `screen` | 已核验时展示；待核验草稿仍保存在文件，但不当作可靠尺寸展示。缺三围显示“暂无可靠整机尺寸” |
 | `us_opportunity` | 星级及保守括注；默认仅作适配观察，美国上市未确认，不代表销量预测 |
 | `preferred_accessories` / `development_advice` | 覆盖默认形态建议；自动建议会区分手机、折叠机、戒指、耳机、芯片等，未核验时先观察、暂不开模 |
 | `verification_status` | verified 或 pending；只有 verified 且有有效核验 URL 才显示已核验 |
@@ -48,3 +48,12 @@
 ## 检查
 
 Python 单测覆盖型号去重、只读覆盖保护、主版本 V29 / 小版本 V29.1、原日期字段复用 / 缺年份说明、来源聚合、9 列 CSV 顺序与安全转义。离线构建检查占位符、表头与型号唯一性，运行内联 JS `node --check`。DOM 测试覆盖独立标签页、联动计数、来源折叠、表内搜索和导出全部 9 列，以及原 17 列 CSV / 收藏等回归；DOM 检查不等同真实浏览器视觉验收。
+
+### 本地验收快照（2026-12-24）
+
+- 最新 main 的 PR #8 合并提交为 `ab3d04a`；随后自动刷新至 `372c03e` / V28.1，本分支已同步后再生成 V29。
+- 787 篇文章中，53 条去重发现来源汇总为 45 个型号。2 个条目有明确列出的手工核验字段、43 个仍待核验；57 篇尚不能识别完整型号，未虚构产品名。
+- 仅 2 个型号能复用原缓存中的产品日期。Positivo 为 `12月21日（原文未注明年份）`，没有补入文章年份。
+- 四站 RSS 实抓为 Notebookcheck 500、Tech Advisor 20、Android Headlines 35、PhoneArena 50 条。生成此次发布快照时显式设置 `--analysis-limit 0 --analysis-budget 0`，没有新增正文请求；日常工作流仍使用既有四站策略和预算。
+- Python 编译、**76 项单测**、占位符与内联 JS 语法检查、787 篇文章 / 45 行型号的 DOM 回归均通过。新 CSV 验证 UTF-8 BOM、完整 9 列及零结果筛选下仍导出全部型号；原文章 CSV 仍验证完整 17 列。
+- 运行前后核验覆盖文件 SHA-256 一致；离线重建 `material_changed=False`，输出 HTML 与 V29 提交预览逐字节相同。

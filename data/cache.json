@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
-  "last_updated": "2026-12-23T19:02:46+00:00",
-  "last_status": "新增 72 篇；分析/重试已同步",
+  "last_updated": "2026-12-24T00:40:32+00:00",
+  "last_status": "按原文月日补齐 2 条产品日期；未推测年份",
   "clusters": [
     {
       "title": "Razr Flex 27 欧洲与美国定价曝光，低于苹果三星竞品",
@@ -391,6 +391,7 @@
       "event_type": "launch",
       "evidence_source": "article_html",
       "evidence": [
+        "Positivo released the Vision Tab 11 Harry Potter Edition in Brazil on December 21 at a suggested retail price of BRL 1,799 (approximately $320).",
         "Affordable 11-inch Android tablet launches with 8-core processor, 4G and microSD support"
       ],
       "reason_zh": "主要报道新型号的发布或首次开售事件。",
@@ -400,12 +401,14 @@
         "rule_version": "v2-phase1-1",
         "input_hash": "54c631aa6e66998ad0746d6a52617656327bf4de930e2aa985319d1f9ed94d62",
         "discovery_hash": "",
-        "release_date_rule_version": "absolute-event-v1"
+        "release_date_rule_version": "calendar-precision-v2"
       },
       "release_date": "",
-      "release_date_kind": "",
-      "release_date_source": "",
-      "release_date_evidence": ""
+      "release_date_kind": "launch",
+      "release_date_source": "article_html",
+      "release_date_evidence": "Positivo released the Vision Tab 11 Harry Potter Edition in Brazil on December 21 at a suggested retail price of BRL 1,799 (approximately $320).",
+      "release_date_precision": "month_day",
+      "release_month_day": "12-21"
     },
     {
       "url": "https://www.notebookcheck.net/Affordable-mini-PC-with-16-GB-RAM-Ryzen-5-APU-and-plenty-of-ports-arrives-on-shelves.1485386.0.html",
@@ -803,6 +806,7 @@
       "event_type": "launch",
       "evidence_source": "article_html",
       "evidence": [
+        "Positivo released the Vision Tab 11 Harry Potter Edition in Brazil on December 21 at a suggested retail price of BRL 1,799 (approximately $320).",
         "Affordable 11-inch Android tablet launches with 8-core processor, 4G and microSD support"
       ],
       "reason_zh": "主要报道新型号的发布或首次开售事件。",
@@ -812,12 +816,14 @@
         "rule_version": "v2-phase1-1",
         "input_hash": "4a77ab6953845fadf694c5977d76046838f3e6e765a56ae1dac8a40bbb9fb71c",
         "discovery_hash": "b62bc29f50dbb79345ae1d3e421e87ca2a7261f93a83f1f776e794d2577e574c",
-        "release_date_rule_version": "absolute-event-v1"
+        "release_date_rule_version": "calendar-precision-v2"
       },
       "release_date": "",
-      "release_date_kind": "",
-      "release_date_source": "",
-      "release_date_evidence": ""
+      "release_date_kind": "launch",
+      "release_date_source": "article_html",
+      "release_date_evidence": "Positivo released the Vision Tab 11 Harry Potter Edition in Brazil on December 21 at a suggested retail price of BRL 1,799 (approximately $320).",
+      "release_date_precision": "month_day",
+      "release_month_day": "12-21"
     },
     {
       "url": "https://www.phonearena.com/news/garmin-forerunner-70-great-price_id185746",

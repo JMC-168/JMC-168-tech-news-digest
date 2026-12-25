@@ -700,7 +700,7 @@ def render_html(items: list[dict[str, Any]], clusters: list[dict[str, Any]], ver
     models = model_table["products"]
     analyses = product_analysis.build_analyses(models)
     model_categories = ''.join(f'<button class="nm-filter-btn nm-cat-btn" data-nm-cat="{cid}" type="button" aria-pressed="false"><span>{esc(name)}</span> (<span class="nm-cat-count">0</span>)</button>' for cid,name,_ in CAT_ORDER)
-    unresolved = ''.join(f'<li><a href="{esc(item["url"])}" target="_blank" rel="noopener noreferrer">{esc(item["title"])}</a> · {esc(item["source"])}</li>' for item in model_table['unresolved'] if new_products.safe_url(item['url']))
+    unresolved = new_products.render_unresolved(model_table['unresolved'])
     ali_count = 0
     ali_json = BASE_DIR / "data" / "1688_new_arrivals.json"
     if ali_json.exists():

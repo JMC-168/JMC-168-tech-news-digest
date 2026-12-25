@@ -122,6 +122,34 @@ class NewProductTests(TestCase):
         self.assertFalse(soup.select('.np-src-fold'))
         self.assertEqual(soup.select_one('.np-src-single')['title'],'Samsung Galaxy S27 Ultra launches')
 
+    def test_unresolved_preserves_both_titles_and_renders_chinese_with_original_hover(self):
+        row=item(title='A mysterious device appears',title_zh='神秘设备曝光')
+        with patch.object(models,'extract_models',return_value=[]):
+            unresolved=self.build([row])['unresolved']
+        self.assertEqual(unresolved[0]['title_zh'],'神秘设备曝光')
+        self.assertEqual(unresolved[0]['title'],'A mysterious device appears')
+        link=BeautifulSoup(models.render_unresolved(unresolved),'html.parser').select_one('a')
+        self.assertEqual(link.get_text(),'神秘设备曝光')
+        self.assertEqual(link['title'],'A mysterious device appears')
+        self.assertEqual(link['href'],row['url'])
+
+    def test_unresolved_title_fallback_and_escaping(self):
+        for translated in ('',None,'   ','English original'):
+            with self.subTest(translated=translated):
+                html=models.render_unresolved([{'url':'https://example.org/a','title_zh':translated,'title':'English original'}])
+                link=BeautifulSoup(html,'html.parser').select_one('a')
+                self.assertEqual(link.get_text(),'English original')
+                self.assertFalse(link.has_attr('title'))
+        html=models.render_unresolved([
+            {'url':'https://example.org/a','title_zh':'<中文标题>','title':'Original "quoted" <script>evil()</script>'},
+            {'url':'javascript:alert(1)','title':'Unsafe link'},
+        ])
+        soup=BeautifulSoup(html,'html.parser')
+        self.assertEqual(len(soup.select('a')),1)
+        self.assertEqual(soup.a.get_text(),'<中文标题>')
+        self.assertEqual(soup.a['title'],'Original "quoted" <script>evil()</script>')
+        self.assertFalse(soup.select('script'))
+
     def test_csv_is_bom_keeps_nine_columns_and_appends_release_region(self):
         products=self.build([item()],curated())['products']
         exported=models.export_csv(products)

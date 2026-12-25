@@ -215,7 +215,8 @@ def build_products(items, overrides, categories, config=None):
         text = '\n'.join([item.get('summary','')] + item.get('evidence',[]))
         models = extract_models(item, text, config)
         if not models:
-            unresolved.append({'url':item['url'], 'title':item.get('title_zh') or item.get('title_en',''), 'source':item.get('source','')})
+            unresolved.append({'url':item['url'], 'title_zh':item.get('title_zh',''),
+                               'title':item.get('title_en') or item.get('title',''), 'source':item.get('source','')})
         for model in models:
             key = alias_index.get(key_for(model['id']), alias_index.get(key_for(model['name']), model['id']))
             if not terminal_hardware(model['name'],records.get(key,{})):
@@ -289,6 +290,21 @@ def build_products(items, overrides, categories, config=None):
         del product['clues'], product['signals']
         result.append(product)
     return {'products':sorted(result,key=lambda p:(p['stage']!='just_released',p['name'].casefold())), 'unresolved':unresolved}
+
+
+def render_unresolved(items):
+    esc = lambda value: html.escape(str(value or ''), quote=True)
+    rows = []
+    for item in items:
+        url = safe_url(item.get('url'))
+        if not url:
+            continue
+        original = str(item.get('title_en') or item.get('title') or '').strip()
+        translated = str(item.get('title_zh') or '').strip()
+        display = translated or original
+        tooltip = f' title="{esc(original)}"' if original and original != display else ''
+        rows.append(f'<li><a href="{esc(url)}" target="_blank" rel="noopener noreferrer"{tooltip}>{esc(display)}</a> · {esc(item.get("source", ""))}</li>')
+    return ''.join(rows)
 
 
 def csv_cells(product):

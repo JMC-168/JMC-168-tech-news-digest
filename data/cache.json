@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
-  "last_updated": "2026-12-25T06:15:09+00:00",
-  "last_status": "新增 74 篇；分析/重试已同步",
+  "last_updated": "2026-12-25T06:21:35+00:00",
+  "last_status": "新增 3 篇；分析/重试已同步",
   "clusters": [
     {
       "title": "Razr Flex 27 欧洲与美国定价曝光，低于苹果三星竞品",
@@ -676,6 +676,42 @@
         "rule_version": "v2-phase1-1",
         "input_hash": "f3918fe2e28963cb417452e48e8667befc045af0b2b47c9f3d31250a9fc76d0a",
         "discovery_hash": "7470ee75db368affb7231c0becf8857f36cbadbe16f2756d2d79757dced94ba1"
+      }
+    },
+    {
+      "url": "https://www.phonearena.com/news/going-caseless-no-longer-seems-risky_id185781",
+      "norm_url": "https://www.phonearena.com/news/going-caseless-no-longer-seems-risky_id185781",
+      "title_zh": "",
+      "title_en": "Going caseless no longer seems as risky as it once did",
+      "summary": "Improvements in the materials used to build smartphones could mean that phones no longer need to wear a case.",
+      "date": "2026-12-25",
+      "date_display": "2026-12-25",
+      "region": "美国",
+      "source": "PhoneArena",
+      "category": "cat-other",
+      "category_name": "其他科技资讯",
+      "lifecycle": "old",
+      "is_featured": false,
+      "img": "https://m-cdn.phonearena.com/images/article/185781-two/Going-caseless-no-longer-seems-as-risky-as-it-once-did.webp?1798179377",
+      "product_stage": "unknown",
+      "event_type": "other",
+      "evidence_source": "rss_summary",
+      "evidence": [
+        "Improvements in the materials used to build smartphones could mean that phones no longer need to wear a case."
+      ],
+      "reason_zh": "缺少一致的产品阶段线索，保留原分类并标记待复核。",
+      "provisional": true,
+      "fetch_status": "ok",
+      "release_date": "",
+      "release_date_kind": "",
+      "release_date_source": "",
+      "release_date_evidence": "",
+      "release_date_precision": "",
+      "release_month_day": "",
+      "analysis_meta": {
+        "rule_version": "v2-phase1-1",
+        "input_hash": "f6e3d74384d9b662059534b2acf581a9d0dbe9e1c24f8d384572ab79146dd54a",
+        "discovery_hash": "0e162c09016a11ea6f68101f9120a32961c9f8268fe9c75afbfec37c99dc0103"
       }
     },
     {
@@ -3655,6 +3691,42 @@
         "rule_version": "v2-phase1-1",
         "input_hash": "b7b6447fa769d4226afcbf8b300fc5786d889c046ecc2b451db7b5038442130d",
         "discovery_hash": "f0fd40f7e0ff698ddce1d28b1ce9086d232ed3b626ca683f2577b15645deab4f"
+      }
+    },
+    {
+      "url": "https://www.techadvisor.com/article/3315725/motorola-razr-flex-27-release-date-price-specs-rumours.html",
+      "norm_url": "https://www.techadvisor.com/article/3315725/motorola-razr-flex-27-release-date-price-specs-rumours.html",
+      "title_zh": "",
+      "title_en": "Motorola Razr Flex: Moto’s iPhone Duo rival could be a lot cheaper",
+      "summary": "Motorola Razr Flex 27: In summary Motorola’s first passport-style foldable phone Billed to be a direct competitor to the iPhone Duo and the Samsung Galaxy Z Fold 8 The phone may undercut Apple and Sa…",
+      "date": "2026-12-24",
+      "date_display": "2026-12-24",
+      "region": "美国",
+      "source": "Tech Advisor",
+      "category": "cat-phone",
+      "category_name": "手机",
+      "lifecycle": "old",
+      "is_featured": false,
+      "img": "https://www.techadvisor.com/wp-content/uploads/2026/12/3313854-0-68084600-1797346663-Motorola-Razr-Flex-27-official-teaser.png",
+      "product_stage": "unknown",
+      "event_type": "other",
+      "evidence_source": "rss_fulltext",
+      "evidence": [
+        "Motorola Razr Flex 27: In summary Motorola’s first passport-style foldable phone Billed to be a direct competitor to the iPhone Duo and the Samsung Galaxy Z Fold 8 The phone may un"
+      ],
+      "reason_zh": "存在否定表达或相互冲突的阶段线索，保留原分类并等待复核。",
+      "provisional": true,
+      "fetch_status": "ok",
+      "release_date": "",
+      "release_date_kind": "",
+      "release_date_source": "",
+      "release_date_evidence": "",
+      "release_date_precision": "",
+      "release_month_day": "",
+      "analysis_meta": {
+        "rule_version": "v2-phase1-1",
+        "input_hash": "e58dfca68dea4cc08efa0c8e279b04b6dfdfecbdefaacf2d5ca130f782a87ed4",
+        "discovery_hash": "ceea00f40cf69d6852ba17700bf3530def86006f6721fa73c0fc80a0335e4cd9"
       }
     },
     {
@@ -23314,6 +23386,42 @@
         "rule_version": "v2-phase1-1",
         "input_hash": "16678525081099c30b13943fae51c5c1a36904d9da003e8590ef2bf8e533d0b7",
         "discovery_hash": "f3e2cdd63c9dc748b09625dced39d2b06a2991d0a6dfc2aa226d258c0846519f"
+      }
+    },
+    {
+      "url": "https://www.notebookcheck.net/New-open-source-OpenAI-Skydive-alternative-is-just-30-MB-runs-natively-on-Mac-and-Windows.1482396.0.html",
+      "norm_url": "https://www.notebookcheck.net/new-open-source-openai-skydive-alternative-is-just-30-mb-runs-natively-on-mac-and-windows.1482396.0.html",
+      "title_zh": "",
+      "title_en": "New open-source OpenAI Skydive alternative is just 30 MB, runs natively on Mac and Windows",
+      "summary": "Dive Makeup is a new open-source Skydive alternative written entirely in Go. The roughly 30 MB app runs natively on macOS and Windows, starts as a read-only screen tutor and only takes control of you…",
+      "date": "2026-12-18",
+      "date_display": "2026-12-18 CET",
+      "region": "美国",
+      "source": "Notebookcheck",
+      "category": "cat-ai-soft",
+      "category_name": "AI、系统与软件",
+      "lifecycle": "other",
+      "is_featured": false,
+      "img": "https://www.notebookcheck.net/fileadmin/_processed_/webp/Notebooks/News/_nc5/OoenAI-Skydive-alternative-png-q82-w672-h.webp",
+      "product_stage": "unknown",
+      "event_type": "other",
+      "evidence_source": "article_html",
+      "evidence": [
+        "New open-source OpenAI Skydive alternative is just 30 MB, runs natively on Mac and Windows"
+      ],
+      "reason_zh": "主要报道软件或 AI 服务，归为非硬件资讯。",
+      "provisional": true,
+      "fetch_status": "ok",
+      "release_date": "",
+      "release_date_kind": "",
+      "release_date_source": "",
+      "release_date_evidence": "",
+      "release_date_precision": "",
+      "release_month_day": "",
+      "analysis_meta": {
+        "rule_version": "v2-phase1-1",
+        "input_hash": "9c976618d62552692aa2f4043c1ecc2dee69ce0c4bcad09d1ad84a6f9c666077",
+        "discovery_hash": "57a97ea054fedd280343cddd6629780977fd363cb708fde7d0c5e087426f6a05"
       }
     }
   ],

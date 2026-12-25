@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
-  "last_updated": "2026-12-25T08:16:49+00:00",
-  "last_status": "V30.4：待补完整型号报道优先中文标题，英文原题保留悬停提示",
+  "last_updated": "2026-12-25T08:17:49+00:00",
+  "last_status": "新增 3 篇；分析/重试已同步",
   "clusters": [
     {
       "title": "Razr Flex 27 欧洲与美国定价曝光，低于苹果三星竞品",
@@ -712,6 +712,115 @@
         "rule_version": "v2-phase1-1",
         "input_hash": "f6e3d74384d9b662059534b2acf581a9d0dbe9e1c24f8d384572ab79146dd54a",
         "discovery_hash": "0e162c09016a11ea6f68101f9120a32961c9f8268fe9c75afbfec37c99dc0103"
+      }
+    },
+    {
+      "url": "https://www.notebookcheck.net/Netherlands-bans-sales-of-Ray-Ban-Meta-glasses-What-it-means.1488339.0.html",
+      "norm_url": "https://www.notebookcheck.net/netherlands-bans-sales-of-ray-ban-meta-glasses-what-it-means.1488339.0.html",
+      "title_zh": "",
+      "title_en": "Netherlands bans sales of Ray-Ban Meta glasses: What it means",
+      "summary": "A court in Amsterdam has banned Meta from selling its camera glasses in the Netherlands with immediate effect, including the Ray-Ban and Oakley models. Meta plans to appeal. Here is what the ruling m…",
+      "date": "2026-12-25",
+      "date_display": "2026-12-25 CET",
+      "region": "美国",
+      "source": "Notebookcheck",
+      "category": "cat-home-mobility",
+      "category_name": "电视、影像与智能硬件",
+      "lifecycle": "other",
+      "is_featured": false,
+      "img": "https://www.notebookcheck.net/fileadmin/_processed_/webp/Notebooks/News/_nc5/ray-ban-meta-niederlande-teaser-q82-w672-h.webp",
+      "product_stage": "unknown",
+      "event_type": "other",
+      "evidence_source": "article_html",
+      "evidence": [
+        "Netherlands bans sales of Ray-Ban Meta glasses: What it means"
+      ],
+      "reason_zh": "缺少一致的产品阶段线索，保留原分类并标记待复核。",
+      "provisional": true,
+      "fetch_status": "ok",
+      "release_date": "",
+      "release_date_kind": "",
+      "release_date_source": "",
+      "release_date_evidence": "",
+      "release_date_precision": "",
+      "release_month_day": "",
+      "analysis_meta": {
+        "rule_version": "v2-phase1-1",
+        "input_hash": "c8ce86ac53aa14c90cf31c245d2b84dd5e5cdbf43537a2357b67318db1262ad1",
+        "discovery_hash": "17d8091a5b27e141a80d026ee5335223ca00b241f4b5a9ab383dc45c4cd5bbb1"
+      }
+    },
+    {
+      "url": "https://www.notebookcheck.net/Apple-s-apparently-final-iPhone-20-Pro-display-design-leaks-on-Christmas.1488336.0.html",
+      "norm_url": "https://www.notebookcheck.net/apple-s-apparently-final-iphone-20-pro-display-design-leaks-on-christmas.1488336.0.html",
+      "title_zh": "",
+      "title_en": "Apple’s apparently final iPhone 20 Pro display design leaks on Christmas",
+      "summary": "Santa Claus brought us something different this year. A leak from the Chinese Foxconn factory shows what appears to be the final display design of the next Pro iPhone. The iPhone 18 Pro successor see…",
+      "date": "2026-12-25",
+      "date_display": "2026-12-25 CET",
+      "region": "美国",
+      "source": "Notebookcheck",
+      "category": "cat-phone",
+      "category_name": "手机",
+      "lifecycle": "new",
+      "is_featured": false,
+      "img": "https://www.notebookcheck.net/fileadmin/_processed_/webp/Notebooks/News/_nc5/Offenbar-finales-Apple-iPhone-20-Pro-Display-Design-geleakt-q82-w672-h.webp",
+      "product_stage": "upcoming",
+      "event_type": "leak",
+      "evidence_source": "article_html",
+      "evidence": [
+        "Apple’s apparently final iPhone 20 Pro display design leaks on Christmas"
+      ],
+      "reason_zh": "命中爆料、传闻或认证线索，主要报道待发布产品。",
+      "provisional": true,
+      "fetch_status": "ok",
+      "release_date": "",
+      "release_date_kind": "",
+      "release_date_source": "",
+      "release_date_evidence": "",
+      "release_date_precision": "",
+      "release_month_day": "",
+      "analysis_meta": {
+        "rule_version": "v2-phase1-1",
+        "input_hash": "26fb38796aeecada1d6f34f44b4f1e01995598e9d33722c38ac4638229dd4d29",
+        "discovery_hash": "792bf188d42e1404c12fc9dd54f5e4044e0ce3eb00d6a64f48df1d6f21776846"
+      }
+    },
+    {
+      "url": "https://www.notebookcheck.net/New-budget-smartphone-with-Android-17-6-88-inch-90-Hz-display-and-2-TB-microSD-support-unveiled.1488063.0.html",
+      "norm_url": "https://www.notebookcheck.net/new-budget-smartphone-with-android-17-6-88-inch-90-hz-display-and-2-tb-microsd-support-unveiled.1488063.0.html",
+      "title_zh": "",
+      "title_en": "New budget smartphone with Android 17, 6.88-inch 90 Hz display and 2 TB microSD support unveiled",
+      "summary": "Oscal has revealed the full specifications of its Flat 5C smartphone. The entry-level Android 17 handset features a 6.88-inch 90 Hz display, a 5,000 mAh battery and support for up to 2 TB of expandab…",
+      "date": "2026-12-25",
+      "date_display": "2026-12-25 CET",
+      "region": "美国",
+      "source": "Notebookcheck",
+      "category": "cat-ai-soft",
+      "category_name": "AI、系统与软件",
+      "lifecycle": "new",
+      "is_featured": false,
+      "img": "https://www.notebookcheck.net/fileadmin/_processed_/webp/Notebooks/News/_nc5/oscal-flat-5c-smartphone-png-q82-w672-h.webp",
+      "product_stage": "just_released",
+      "event_type": "launch",
+      "evidence_source": "article_html",
+      "evidence": [
+        "New budget smartphone with Android 17, 6.88-inch 90 Hz display and 2 TB microSD support unveiled"
+      ],
+      "reason_zh": "主要报道新型号的发布或首次开售事件。",
+      "provisional": true,
+      "fetch_status": "ok",
+      "release_date": "",
+      "release_date_kind": "",
+      "release_date_source": "",
+      "release_date_evidence": "",
+      "release_date_precision": "",
+      "release_month_day": "",
+      "analysis_meta": {
+        "rule_version": "v2-phase1-1",
+        "input_hash": "5387427d66276816a142973c71c411c96d2a169fd2660febf07a347dc2fc0d80",
+        "discovery_hash": "38633d74be84cd081ae04e88332dacc10cb48ae1263da64ed5abed13e01c38da",
+        "release_date_rule_version": "calendar-precision-v2"
       }
     },
     {

@@ -59,8 +59,10 @@ jobs:
           RELEASE_LEVEL: ${{ github.event.inputs.release_level || 'auto' }}
         run: |
           cp data/new_products.json "$RUNNER_TEMP/new-products-before.json"
+          cp data/amazon_us_listings.json "$RUNNER_TEMP/amazon-before.json"
           python scripts/update_digest.py --release-level "$RELEASE_LEVEL"
           cmp data/new_products.json "$RUNNER_TEMP/new-products-before.json"
+          cmp data/amazon_us_listings.json "$RUNNER_TEMP/amazon-before.json"
       - name: Validate generated page
         run: |
           python scripts/validate_build.py index.html
@@ -70,6 +72,7 @@ jobs:
           npm install --prefix "$RUNNER_TEMP/digest-dom" --no-audit --no-fund linkedom@0.18.15
           NODE_PATH="$RUNNER_TEMP/digest-dom/node_modules" node tests/check_interactions.cjs index.html
           NODE_PATH="$RUNNER_TEMP/digest-dom/node_modules" node tests/check_1688.cjs 1688.html
+          NODE_PATH="$RUNNER_TEMP/digest-dom/node_modules" node tests/check_product_analysis.cjs index.html
       - name: Commit data or explicit release changes
         run: |
           # Auto mode skips identical data; explicit releases also cover code/UI changes.

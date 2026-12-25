@@ -29,7 +29,7 @@ async function main() {
     analysis:{...historyRecords['https://history.example/just_released'].analysis,release_date:'',release_date_precision:'month_day',release_month_day:'12-21',release_date_evidence:'Samsung Galaxy S26 was unveiled on December 21.'}};
   store.set('tech_news_digest_favs_v2', JSON.stringify({...historyRecords,'https://history.example/expired':{...old,savedAt:Date.now()-61*86400000}}));
   const window = {document, location:{hash:''}, scrollTo(){}, requestAnimationFrame(fn){fn();}};
-  const context = vm.createContext({window,document,Date,Blob,console,
+  const context = vm.createContext({window,document,Event,Date,Blob,console,
     localStorage:{getItem(key){return store.get(key)||null;},setItem(key,value){store.set(key,value);}},
     setTimeout(fn){fn();return 1;},clearTimeout(){},
     URL:{createObjectURL(blob){blobs.push(blob);return 'blob:test';},revokeObjectURL(){}}});

@@ -1,0 +1,362 @@
+{
+  "schema_version": 1,
+  "scope": "Amazon.com model searches with delivery ZIP 10001; first search-results page, plus selected query variants and direct product-page checks. Display does not expose ZIP or check date.",
+  "results": {
+    "acer:prodesignerpe270xsmipruzx": {
+      "state": "not_found",
+      "label": "本次未搜到匹配整机",
+      "detail": "完整型号与 PE270X 简写均未找到匹配整机，未用其它 Acer 显示器替代。",
+      "links": [],
+      "search_url": "https://www.amazon.com/s?k=Acer%20ProDesigner%20PE270Xsmipruzx"
+    },
+    "anbernic:rg47g1": {
+      "state": "accessory",
+      "label": "仅见配件 · 未搜到匹配整机",
+      "detail": "商品描述提到该型号；仅作为配件线索，不证明整机上架或配件适配已通过。",
+      "links": [
+        {
+          "url": "https://www.amazon.com/dp/B0HWQZFZJD",
+          "asin": "B0HWQZFZJD",
+          "title": "3 Pack Screen Protector for ANBERNIC RG 47G1,Tempered Glass",
+          "label": "RG 47G1 贴膜（仅配件）"
+        }
+      ],
+      "search_url": "https://www.amazon.com/s?k=Anbernic%20RG%2047G1"
+    },
+    "apple:iphoneduo": {
+      "state": "found",
+      "label": "可搜到对应整机",
+      "detail": "已找到 iPhone Duo 解锁版整机商品；不等于所有容量、颜色或卖家均有货。",
+      "links": [
+        {
+          "url": "https://www.amazon.com/dp/B0HJHSLVJV",
+          "asin": "B0HJHSLVJV",
+          "title": "Apple iPhone Duo Night Sky 512GB (Unlocked)",
+          "label": "查看整机商品"
+        }
+      ],
+      "search_url": "https://www.amazon.com/s?k=Apple%20iPhone%20Duo"
+    },
+    "asus:xg259qdpgace": {
+      "state": "not_found",
+      "label": "本次未搜到匹配整机",
+      "detail": "已排除 XG248QSG、XG27ACDNG 等其它型号。",
+      "links": [],
+      "search_url": "https://www.amazon.com/s?k=Asus%20XG259QDPG%20Ace"
+    },
+    "blackview:mega10": {
+      "state": "not_found",
+      "label": "本次未搜到匹配整机",
+      "detail": "搜索结果未找到可确认的对应整机，不代表全站无售。",
+      "links": [],
+      "search_url": "https://www.amazon.com/s?k=Blackview%20Mega%2010"
+    },
+    "edifier:wh950nbpro": {
+      "state": "not_found",
+      "label": "本次未搜到匹配整机",
+      "detail": "结果中的 WH950NB Gen 2 或旧款不能自动视为 WH950NB Pro。",
+      "links": [],
+      "search_url": "https://www.amazon.com/s?k=Edifier%20WH950NB%20Pro"
+    },
+    "fevm:fnph1": {
+      "state": "not_found",
+      "label": "本次未搜到匹配整机",
+      "detail": "搜索结果未找到可确认的对应整机，不代表全站无售。",
+      "links": [],
+      "search_url": "https://www.amazon.com/s?k=FEVM%20FNPH1"
+    },
+    "fiio:gigas2": {
+      "state": "not_found",
+      "label": "本次未搜到匹配整机",
+      "detail": "搜索结果未找到可确认的对应整机，不代表全站无售。",
+      "links": [],
+      "search_url": "https://www.amazon.com/s?k=FiiO%20Gigas%202"
+    },
+    "honor:x90promax": {
+      "state": "accessory",
+      "label": "仅见配件 · 未搜到匹配整机",
+      "detail": "商品描述提到该型号；仅作为配件线索，不证明整机上架或配件适配已通过。",
+      "links": [
+        {
+          "url": "https://www.amazon.com/dp/B0HXK7YWJ1",
+          "asin": "B0HXK7YWJ1",
+          "title": "2 Pack Screen Protector for Honor X90 Pro Max",
+          "label": "X90 Pro Max 贴膜（仅配件）"
+        }
+      ],
+      "search_url": "https://www.amazon.com/s?k=Honor%20X90%20Pro%20Max"
+    },
+    "immortalprotocols:violetphone": {
+      "state": "not_found",
+      "label": "本次未搜到匹配整机",
+      "detail": "搜索结果未找到可确认的对应整机，不代表全站无售。",
+      "links": [],
+      "search_url": "https://www.amazon.com/s?k=Immortal%20Protocols%20Violet%20Phone"
+    },
+    "itel:city300i5g": {
+      "state": "accessory",
+      "label": "仅见配件 · 未搜到匹配整机",
+      "detail": "商品描述提到该型号；仅作为配件线索，不证明整机上架或配件适配已通过。",
+      "links": [
+        {
+          "url": "https://www.amazon.com/dp/B0HXDMHGM9",
+          "asin": "B0HXDMHGM9",
+          "title": "Puccy Case Cover, Compatible with itel City 300i 5G Black Waterproof Pouch Dry Bag (Not Screen Protector Film)",
+          "label": "City 300i 5G 防水袋（仅配件）"
+        }
+      ],
+      "search_url": "https://www.amazon.com/s?k=Itel%20City%20300i%205G"
+    },
+    "lenovo:legionk798mkb": {
+      "state": "not_found",
+      "label": "本次未搜到匹配整机",
+      "detail": "搜索结果未找到可确认的对应整机，不代表全站无售。",
+      "links": [],
+      "search_url": "https://www.amazon.com/s?k=Lenovo%20Legion%20K7%2098%20MKB"
+    },
+    "oneplus:turbo7": {
+      "state": "accessory",
+      "label": "仅见配件 · 未搜到匹配整机",
+      "detail": "商品描述提到该型号；仅作为配件线索，不证明整机上架或配件适配已通过。",
+      "links": [
+        {
+          "url": "https://www.amazon.com/dp/B0HWL3H3RF",
+          "asin": "B0HWL3H3RF",
+          "title": "for OnePlus Turbo 7 Tempered Glass Screen Protector,2 Pack",
+          "label": "Turbo 7 贴膜（仅配件）"
+        }
+      ],
+      "search_url": "https://www.amazon.com/s?k=OnePlus%20Turbo%207"
+    },
+    "oneplus:turbo7pro": {
+      "state": "not_found",
+      "label": "本次未搜到匹配整机",
+      "detail": "搜索结果未找到可确认的对应整机，不代表全站无售。",
+      "links": [],
+      "search_url": "https://www.amazon.com/s?k=OnePlus%20Turbo%207%20Pro"
+    },
+    "positivo:visiontab11harrypotteredition": {
+      "state": "not_found",
+      "label": "本次未搜到匹配整机",
+      "detail": "搜索结果未找到可确认的对应整机，不代表全站无售。",
+      "links": [],
+      "search_url": "https://www.amazon.com/s?k=Positivo%20Vision%20Tab%2011%20Harry%20Potter%20Edition"
+    },
+    "ulefone:armorpad4": {
+      "state": "family",
+      "label": "仅见近似版本 · 待核对",
+      "detail": "找到的是 Armor Pad 4 Ultra，未将 Ultra 自动认定为当前记录的 Armor Pad 4。",
+      "links": [
+        {
+          "url": "https://www.amazon.com/dp/B0DGGJWFV3",
+          "asin": "B0DGGJWFV3",
+          "title": "Ulefone Armor Pad 4 Ultra 5G Rugged Tablet, 16GB + 256GB/2TB Expansion Android 15, 10.36\" 2K Corning Display, IP68/69K, 11800mAh(33W), 10W Dock Charging, 50MP + 32MP, 1100LM LED Lights, NFC, Dual 5G",
+          "label": "Armor Pad 4 Ultra（近似版本）"
+        }
+      ],
+      "search_url": "https://www.amazon.com/s?k=Ulefone%20Armor%20Pad%204"
+    },
+    "xiaomi:outdoorcameracw401dual": {
+      "state": "not_found",
+      "label": "本次未搜到匹配整机",
+      "detail": "搜索结果未找到可确认的对应整机，不代表全站无售。",
+      "links": [],
+      "search_url": "https://www.amazon.com/s?k=Xiaomi%20Outdoor%20Camera%20CW401%20Dual"
+    },
+    "xiaomi:redminote18": {
+      "state": "not_found",
+      "label": "本次未搜到匹配整机",
+      "detail": "搜索结果未找到可确认的对应整机，不代表全站无售。",
+      "links": [],
+      "search_url": "https://www.amazon.com/s?k=Xiaomi%20Redmi%20Note%2018"
+    },
+    "xiaomi:redminote18pro": {
+      "state": "not_found",
+      "label": "本次未搜到匹配整机",
+      "detail": "搜索结果未找到可确认的对应整机，不代表全站无售。",
+      "links": [],
+      "search_url": "https://www.amazon.com/s?k=Xiaomi%20Redmi%20Note%2018%20Pro"
+    },
+    "xiaomi:redminote18promax": {
+      "state": "not_found",
+      "label": "本次未搜到匹配整机",
+      "detail": "搜索结果未找到可确认的对应整机，不代表全站无售。",
+      "links": [],
+      "search_url": "https://www.amazon.com/s?k=Xiaomi%20Redmi%20Note%2018%20Pro%20Max"
+    },
+    "apple:iphoneduo2": {
+      "state": "not_found",
+      "label": "本次未搜到匹配整机",
+      "detail": "搜索结果未找到可确认的对应整机，不代表全站无售。",
+      "links": [],
+      "search_url": "https://www.amazon.com/s?k=Apple%20iPhone%20Duo%202"
+    },
+    "blurams:heliocam3604glte": {
+      "state": "not_found",
+      "label": "本次未搜到匹配整机",
+      "detail": "搜索结果未找到可确认的对应整机，不代表全站无售。",
+      "links": [],
+      "search_url": "https://www.amazon.com/s?k=Blurams%20HelioCam%20360%204G%20LTE"
+    },
+    "casio:ae1200": {
+      "state": "family",
+      "label": "同系列可搜到 · 新配色待确认",
+      "detail": "找到 AE1200WH 系列现有商品，尚不能确认对应原报道中的新配色。",
+      "links": [
+        {
+          "url": "https://www.amazon.com/dp/B0094B79CI",
+          "asin": "B0094B79CI",
+          "title": "Casio AE1200WH Series | Men’s Digital Watch | 100M WR | Multi Alarms | 100 SEC Stopwatch | Countdown Timer | World Map for World Time | LED Light | LC Analog Display | 10 Year Battery",
+          "label": "AE1200WH 系列（非新配色确认）"
+        }
+      ],
+      "search_url": "https://www.amazon.com/s?k=Casio%20AE-1200"
+    },
+    "google:pixel11a": {
+      "state": "not_found",
+      "label": "本次未搜到匹配整机",
+      "detail": "搜索结果未找到可确认的对应整机，不代表全站无售。",
+      "links": [],
+      "search_url": "https://www.amazon.com/s?k=Google%20Pixel%2011a"
+    },
+    "hp:omentranscend14mini": {
+      "state": "not_found",
+      "label": "本次未搜到匹配整机",
+      "detail": "结果中有 Omen Transcend 14，未确认属于带 mini 名称的当前型号。",
+      "links": [],
+      "search_url": "https://www.amazon.com/s?k=HP%20Omen%20Transcend%2014%20mini"
+    },
+    "lg:45gx950c": {
+      "state": "not_found",
+      "label": "本次未搜到匹配整机",
+      "detail": "结果中的 45GX950A-B 不是 45GX950C，未混为同款。",
+      "links": [],
+      "search_url": "https://www.amazon.com/s?k=LG%2045GX950C"
+    },
+    "motorola:g88": {
+      "state": "not_found",
+      "label": "本次未搜到匹配整机",
+      "detail": "搜索结果未找到可确认的对应整机，不代表全站无售。",
+      "links": [],
+      "search_url": "https://www.amazon.com/s?k=Motorola%20G88"
+    },
+    "motorola:motoaipin": {
+      "state": "not_found",
+      "label": "本次未搜到匹配整机",
+      "detail": "搜索结果未找到可确认的对应整机，不代表全站无售。",
+      "links": [],
+      "search_url": "https://www.amazon.com/s?k=Motorola%20Moto%20AI%20Pin"
+    },
+    "motorola:razrflex27": {
+      "state": "not_found",
+      "label": "本次未搜到匹配整机",
+      "detail": "搜索结果未找到可确认的对应整机，不代表全站无售。",
+      "links": [],
+      "search_url": "https://www.amazon.com/s?k=Motorola%20Razr%20Flex%2027"
+    },
+    "motorola:razrx": {
+      "state": "not_found",
+      "label": "本次未搜到匹配整机",
+      "detail": "已排除 razr+、razr 2024 等不同命名与代际的机型。",
+      "links": [],
+      "search_url": "https://www.amazon.com/s?k=Motorola%20Razr%20X"
+    },
+    "nothing:phone4c": {
+      "state": "not_found",
+      "label": "本次未搜到匹配整机",
+      "detail": "已排除 Phone (4a) Pro 等近似命名机型。",
+      "links": [],
+      "search_url": "https://www.amazon.com/s?k=Nothing%20Phone%20(4c)"
+    },
+    "oppo:reno17f5g": {
+      "state": "not_found",
+      "label": "本次未搜到匹配整机",
+      "detail": "已排除 Reno16 F 等不同代产品。",
+      "links": [],
+      "search_url": "https://www.amazon.com/s?k=Oppo%20Reno%2017%20F%205G"
+    },
+    "oura:ring5max": {
+      "state": "not_found",
+      "label": "本次未搜到匹配整机",
+      "detail": "已排除 Ring 5、Ring 4 等未带 Max 的版本。",
+      "links": [],
+      "search_url": "https://www.amazon.com/s?k=Oura%20Ring%205%20Max"
+    },
+    "retroid:pocketflip3": {
+      "state": "not_found",
+      "label": "本次未搜到匹配整机",
+      "detail": "搜索结果未找到可确认的对应整机，不代表全站无售。",
+      "links": [],
+      "search_url": "https://www.amazon.com/s?k=Retroid%20Pocket%20Flip%203"
+    },
+    "samsung:galaxyfit4": {
+      "state": "accessory",
+      "label": "仅见配件 · 未搜到匹配整机",
+      "detail": "商品描述提到该型号；仅作为配件线索，不证明整机上架或配件适配已通过。",
+      "links": [
+        {
+          "url": "https://www.amazon.com/dp/B0D4DVRZDW",
+          "asin": "B0D4DVRZDW",
+          "title": "Screen Protector Compatible for Samsung Galaxy FIT 4 / FIT 3 Watch",
+          "label": "FIT 4 / FIT 3 贴膜（仅配件）"
+        }
+      ],
+      "search_url": "https://www.amazon.com/s?k=Samsung%20Galaxy%20Fit%204"
+    },
+    "samsung:galaxys27": {
+      "state": "not_found",
+      "label": "本次未搜到匹配整机",
+      "detail": "已排除 Galaxy S26 等不同代产品。",
+      "links": [],
+      "search_url": "https://www.amazon.com/s?k=Samsung%20Galaxy%20S27"
+    },
+    "samsung:galaxys27fe": {
+      "state": "not_found",
+      "label": "本次未搜到匹配整机",
+      "detail": "已排除 Galaxy S26 FE 等不同代产品。",
+      "links": [],
+      "search_url": "https://www.amazon.com/s?k=Samsung%20Galaxy%20S27%20FE"
+    },
+    "samsung:galaxys27ultra": {
+      "state": "not_found",
+      "label": "本次未搜到匹配整机",
+      "detail": "已排除 Galaxy S26 Ultra 等不同代产品。",
+      "links": [],
+      "search_url": "https://www.amazon.com/s?k=Samsung%20Galaxy%20S27%20Ultra"
+    },
+    "samsung:galaxystudio": {
+      "state": "not_found",
+      "label": "本次未搜到匹配整机",
+      "detail": "搜索中的 Music Studio 音箱不是当前记录的 Galaxy Studio 头戴式耳机。",
+      "links": [],
+      "search_url": "https://www.amazon.com/s?k=Samsung%20Galaxy%20Studio"
+    },
+    "samsung:galaxywatch10": {
+      "state": "not_found",
+      "label": "本次未搜到匹配整机",
+      "detail": "已排除 Galaxy Watch9 等不同代产品。",
+      "links": [],
+      "search_url": "https://www.amazon.com/s?k=Samsung%20Galaxy%20Watch%2010"
+    },
+    "samsung:galaxyxcover8": {
+      "state": "not_found",
+      "label": "本次未搜到匹配整机",
+      "detail": "已排除 XCover7 Pro 等不同代产品。",
+      "links": [],
+      "search_url": "https://www.amazon.com/s?k=Samsung%20Galaxy%20XCover%208"
+    },
+    "xiaomi:18t": {
+      "state": "not_found",
+      "label": "本次未搜到匹配整机",
+      "detail": "已排除 17T Pro 等不同代产品。",
+      "links": [],
+      "search_url": "https://www.amazon.com/s?k=Xiaomi%2018T"
+    }
+  },
+  "counts": {
+    "not_found": 34,
+    "accessory": 5,
+    "found": 1,
+    "family": 2
+  }
+}

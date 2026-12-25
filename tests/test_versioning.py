@@ -21,7 +21,7 @@ class VersionTests(TestCase):
         self.assertEqual(parse_version("28.10"), (28, 10))
 
     def test_minor_never_rolls_over_to_major(self):
-        for raw, expected in (("28", "28.1"), ("28.1", "28.2"), ("28.9", "28.10"), ("28.10", "28.11"), ("29", "29.1"), ("29.1", "29.2"), ("29.5", "29.6")):
+        for raw, expected in (("28", "28.1"), ("28.1", "28.2"), ("28.9", "28.10"), ("28.10", "28.11"), ("29", "29.1"), ("29.1", "29.2"), ("29.5", "29.6"), ("30.1", "30.2")):
             with self.subTest(raw=raw):
                 self.assertEqual(bump_version(raw), expected)
 

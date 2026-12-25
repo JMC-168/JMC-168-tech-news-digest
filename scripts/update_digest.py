@@ -34,6 +34,7 @@ from article_analysis import ANALYSIS_FIELDS, enrich_articles, load_config, migr
 from release_dates import date_display
 from versioning import bump_version, normalize_version
 import new_products
+import product_analysis
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 TEMPLATE_PATH = BASE_DIR / "template.html"
@@ -697,6 +698,7 @@ def render_html(items: list[dict[str, Any]], clusters: list[dict[str, Any]], ver
 
     model_table = model_table or {"products":[], "unresolved":[]}
     models = model_table["products"]
+    analyses = product_analysis.build_analyses(models)
     model_categories = ''.join(f'<button class="nm-filter-btn nm-cat-btn" data-nm-cat="{cid}" type="button" aria-pressed="false"><span>{esc(name)}</span> (<span class="nm-cat-count">0</span>)</button>' for cid,name,_ in CAT_ORDER)
     unresolved = ''.join(f'<li><a href="{esc(item["url"])}" target="_blank" rel="noopener noreferrer">{esc(item["title"])}</a> · {esc(item["source"])}</li>' for item in model_table['unresolved'] if new_products.safe_url(item['url']))
     ali_count = 0
@@ -708,6 +710,8 @@ def render_html(items: list[dict[str, Any]], clusters: list[dict[str, Any]], ver
             ali_count = 0
     replacements = {
         "__NEW_MODELS_ROWS__": new_products.render_rows(models),
+        "__PRODUCT_ANALYSIS_CARDS__": product_analysis.render_cards(models, analyses),
+        "__PRODUCT_ANALYSIS_JSON__": new_products.script_json(analyses),
         "__NEW_MODELS_JSON__": new_products.script_json(models),
         "__NEW_MODELS_HEADERS__": new_products.script_json(new_products.CSV_HEADERS),
         "__NEW_MODELS_COUNT__": str(len(models)),

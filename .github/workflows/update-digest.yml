@@ -19,7 +19,7 @@ on:
       - '.github/workflows/update-digest.yml'
   schedule:
     # UTC 01:00 = 北京时间 09:00，每天一次；调度可能延迟。
-    - cron: '0 1 * * *'
+    - cron: '17 1 * * *'
 
 # One lock spans checkout, cache writes, push and Pages deployment.
 concurrency:

@@ -15,19 +15,23 @@ jobs:
           python-version: '3.11'
           cache: pip
       - run: pip install -r requirements.txt
+      - name: Build 1688 snapshot
+        run: python scripts/build_1688_page.py
       - name: Python compile and unit tests
         run: |
-          python -m py_compile scripts/update_digest.py scripts/article_analysis.py scripts/release_dates.py scripts/new_products.py scripts/model_extraction.py scripts/import_verified_products.py scripts/product_coverage.py scripts/versioning.py scripts/validate_build.py
+          python -m py_compile scripts/update_digest.py scripts/article_analysis.py scripts/release_dates.py scripts/new_products.py scripts/model_extraction.py scripts/import_verified_products.py scripts/product_coverage.py scripts/versioning.py scripts/validate_build.py scripts/build_1688_page.py scripts/validate_1688.py
           python -m unittest discover -s tests -v
       - name: Offline dry run and static page checks
         run: |
           python scripts/update_digest.py --dry-run --output /tmp/digest-offline.html
           python scripts/validate_build.py /tmp/digest-offline.html
+          python scripts/validate_1688.py 1688.html
           git diff --exit-code -- data/cache.json data/version.txt data/new_products.json
       - name: DOM interactions (favorites, mobile controls, full CSV)
         run: |
           npm install --prefix "$RUNNER_TEMP/digest-dom" --no-audit --no-fund linkedom@0.18.15
           NODE_PATH="$RUNNER_TEMP/digest-dom/node_modules" node tests/check_interactions.cjs /tmp/digest-offline.html
+          NODE_PATH="$RUNNER_TEMP/digest-dom/node_modules" node tests/check_1688.cjs 1688.html
       - name: Isolated source preview (no translation key or deployment)
         run: |
           cp data/cache.json /tmp/digest-cache.json
@@ -45,4 +49,5 @@ jobs:
             /tmp/digest-live.html
             /tmp/digest-cache.json
             /tmp/digest-new-products.json
+            1688.html
           retention-days: 3

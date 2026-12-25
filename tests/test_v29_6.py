@@ -11,14 +11,14 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 class DailyScheduleTests(TestCase):
-    def test_daily_beijing_nine_with_manual_dispatch_and_serial_deploy(self):
+    def test_daily_beijing_nine_seventeen_with_manual_dispatch_and_serial_deploy(self):
         workflow = (ROOT / '.github/workflows/update-digest.yml').read_text(encoding='utf-8')
-        self.assertEqual(re.findall(r"cron:\s*'([^']+)'", workflow), ['0 1 * * *'])
+        self.assertEqual(re.findall(r"cron:\s*'([^']+)'", workflow), ['17 1 * * *'])
         for text in ('workflow_dispatch:', 'concurrency:', 'cancel-in-progress: false', 'actions/deploy-pages@'):
             self.assertIn(text, workflow)
         readme = (ROOT / 'README_AUTO_UPDATE.md').read_text(encoding='utf-8')
-        self.assertIn('`0 1 * * *`', readme)
-        self.assertIn('**09:00**，每天一次', readme)
+        self.assertIn('`17 1 * * *`', readme)
+        self.assertIn('**09:17**，每天一次', readme)
         self.assertNotIn('17 */12 * * *', readme)
 
 

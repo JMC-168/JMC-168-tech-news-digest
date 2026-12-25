@@ -28,15 +28,22 @@ async function main() {
   historyRecords[partialUrl]={...historyRecords['https://history.example/just_released'],url:partialUrl,
     analysis:{...historyRecords['https://history.example/just_released'].analysis,release_date:'',release_date_precision:'month_day',release_month_day:'12-21',release_date_evidence:'Samsung Galaxy S26 was unveiled on December 21.'}};
   store.set('tech_news_digest_favs_v2', JSON.stringify({...historyRecords,'https://history.example/expired':{...old,savedAt:Date.now()-61*86400000}}));
-  const window = {document, scrollTo(){}, requestAnimationFrame(fn){fn();}};
+  const window = {document, location:{hash:''}, scrollTo(){}, requestAnimationFrame(fn){fn();}};
   const context = vm.createContext({window,document,Date,Blob,console,
     localStorage:{getItem(key){return store.get(key)||null;},setItem(key,value){store.set(key,value);}},
+    setTimeout(fn){fn();return 1;},clearTimeout(){},
     URL:{createObjectURL(blob){blobs.push(blob);return 'blob:test';},revokeObjectURL(){}}});
   for (const script of document.querySelectorAll('script:not([src])')) {
     vm.runInContext(script.textContent, context, {timeout:15000});
   }
   assert.equal(typeof window.__v15State, 'function', 'App initialization was interrupted');
   const click = (el) => {assert.ok(el,'Missing clickable control');el.dispatchEvent(new Event('click',{bubbles:true,cancelable:true}));};
+  assert.equal(document.getElementById('sidebar-drawer-toggle').getAttribute('aria-expanded'),'false');
+  click(document.getElementById('sidebar-drawer-toggle'));
+  assert.ok(document.getElementById('sidebar-drawer').classList.contains('drawer-open'));
+  click(document.getElementById('sidebar-backdrop'));
+  assert.ok(!document.getElementById('sidebar-drawer').classList.contains('drawer-open'));
+  assert.match(document.getElementById('active-filter-text').textContent,/当前筛选：全部/);
   const articles = [...document.querySelectorAll('section.cat-section:not(#history-favs-section) [data-lifecycle]')];
   assert.ok(articles.length);
   for (const article of articles) {
@@ -54,6 +61,9 @@ async function main() {
     assert.equal(visibleArticles().length,articles.filter(article=>JSON.parse(article.getAttribute('data-analysis')).product_stage===stage).length);
     assert.ok(visibleArticles().every(article=>article.getAttribute('data-product-stage')===stage));
     assert.equal(stageButton(stage).getAttribute('aria-pressed'),'true');
+    assert.ok(document.getElementById('active-filter-text').textContent.includes(stageLabels[stage]));
+    assert.equal(document.getElementById('drawer-filter-badge').textContent,'1');
+    assert.ok(document.getElementById('side-group-stage').classList.contains('has-active-filter'));
     assert.ok(!document.getElementById('mobile-filter-badge').classList.contains('is-hidden'));
   }
   click(document.querySelector('.lc-btn[data-filter="new"]'));
@@ -164,6 +174,8 @@ async function main() {
   click(modelButton('data-nm-ver','pending'));
   assert.ok(visibleModels().every(row=>row.querySelector('.nm-ver-pending')));
   click(modelButton('data-nm-cat','cat-phone'));
+  assert.equal(document.getElementById('drawer-filter-badge').textContent,'3');
+  for(const value of ['即将发布','待核验','手机']) assert.ok(document.getElementById('active-filter-text').textContent.includes(value));
   assert.ok(visibleModels().every(row=>row.children[1].textContent==='手机'));
   const expectedPhoneCount=Number(modelButton('data-nm-cat','cat-phone').querySelector('.nm-cat-count').textContent);
   assert.equal(visibleModels().length,expectedPhoneCount);
@@ -194,6 +206,11 @@ async function main() {
   assert.equal(parsed.length,modelRows.length+1,'New CSV exports all products despite zero-result filter');
   assert.ok(parsed.every(row=>row.length===10));
   assert.ok(parsed.slice(1).every(row=>row[9].trim()),'Every model CSV row preserves region or the explicit unknown label');
+  click(document.getElementById('active-filter-reset'));
+  assert.equal(window.__v15State().viewMode,'newmodels','Reset stays in the model view');
+  assert.equal(nmSearch.value,'');
+  assert.equal(visibleModels().length,modelRows.length);
+  assert.equal(document.getElementById('drawer-filter-badge').textContent,'0');
   click(stageButton('upcoming'));
   assert.equal(window.__v15State().viewMode,'browse','Original sidebar stage filter still browses articles');
   click(document.getElementById('side-newmodels-btn'));

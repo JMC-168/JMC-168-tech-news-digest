@@ -14,11 +14,12 @@ on:
     paths:
       - 'scripts/**'
       - 'template.html'
+      - '1688.html'
       - 'data/**'
       - 'requirements.txt'
       - '.github/workflows/update-digest.yml'
   schedule:
-    # UTC 01:00 = 北京时间 09:00，每天一次；调度可能延迟。
+    # UTC 01:17 = 北京时间 09:17，每天一次；调度可能延迟。
     - cron: '17 1 * * *'
 
 # One lock spans checkout, cache writes, push and Pages deployment.
@@ -48,6 +49,8 @@ jobs:
       - run: pip install -r requirements.txt
       - name: Unit tests
         run: python -m unittest discover -s tests -v
+      - name: Build 1688 standalone page
+        run: python scripts/build_1688_page.py
       - name: Collect and analyze
         env:
           # Existing optional translation stays unchanged; no new key is required.
@@ -59,17 +62,24 @@ jobs:
           python scripts/update_digest.py --release-level "$RELEASE_LEVEL"
           cmp data/new_products.json "$RUNNER_TEMP/new-products-before.json"
       - name: Validate generated page
-        run: python scripts/validate_build.py index.html
+        run: |
+          python scripts/validate_build.py index.html
+          python scripts/validate_1688.py 1688.html
+      - name: Check page interactions
+        run: |
+          npm install --prefix "$RUNNER_TEMP/digest-dom" --no-audit --no-fund linkedom@0.18.15
+          NODE_PATH="$RUNNER_TEMP/digest-dom/node_modules" node tests/check_interactions.cjs index.html
+          NODE_PATH="$RUNNER_TEMP/digest-dom/node_modules" node tests/check_1688.cjs 1688.html
       - name: Commit data or explicit release changes
         run: |
           # Auto mode skips identical data; explicit releases also cover code/UI changes.
-          if git diff --quiet -- data/cache.json data/version.txt; then
+          if git diff --quiet -- index.html 1688.html data/cache.json data/version.txt data/1688_new_arrivals.json; then
             echo 'No material data change; skipping commit.'
             exit 0
           fi
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add index.html data/cache.json data/version.txt
+          git add index.html 1688.html data/cache.json data/version.txt data/1688_new_arrivals.json
           VER="$(tr -d '[:space:]' < data/version.txt)"
           git commit -m "chore: update digest articles and evidence V${VER}"
           git push origin main
@@ -79,6 +89,7 @@ jobs:
         run: |
           mkdir -p _site
           cp index.html _site/index.html
+          cp 1688.html _site/1688.html
           touch _site/.nojekyll
       - name: Upload GitHub Pages artifact
         uses: actions/upload-pages-artifact@v4

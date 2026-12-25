@@ -699,11 +699,19 @@ def render_html(items: list[dict[str, Any]], clusters: list[dict[str, Any]], ver
     models = model_table["products"]
     model_categories = ''.join(f'<button class="nm-filter-btn nm-cat-btn" data-nm-cat="{cid}" type="button" aria-pressed="false"><span>{esc(name)}</span> (<span class="nm-cat-count">0</span>)</button>' for cid,name,_ in CAT_ORDER)
     unresolved = ''.join(f'<li><a href="{esc(item["url"])}" target="_blank" rel="noopener noreferrer">{esc(item["title"])}</a> · {esc(item["source"])}</li>' for item in model_table['unresolved'] if new_products.safe_url(item['url']))
+    ali_count = 0
+    ali_json = BASE_DIR / "data" / "1688_new_arrivals.json"
+    if ali_json.exists():
+        try:
+            ali_count = int(json.loads(ali_json.read_text(encoding="utf-8")).get("total") or 0)
+        except Exception:
+            ali_count = 0
     replacements = {
         "__NEW_MODELS_ROWS__": new_products.render_rows(models),
         "__NEW_MODELS_JSON__": new_products.script_json(models),
         "__NEW_MODELS_HEADERS__": new_products.script_json(new_products.CSV_HEADERS),
         "__NEW_MODELS_COUNT__": str(len(models)),
+        "__ALI1688_COUNT__": str(ali_count),
         "__NEW_MODELS_CATEGORIES__": model_categories,
         "__NEW_MODELS_UNRESOLVED_COUNT__": str(len(model_table['unresolved'])),
         "__NEW_MODELS_UNRESOLVED__": unresolved,

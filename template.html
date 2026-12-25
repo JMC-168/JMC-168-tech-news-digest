@@ -3258,12 +3258,239 @@ section, .cat-section, .overview, .fold-panel, #overview, #search-empty {
 }
 .cl-ver { font-weight: 700; color: #0f172a; margin-right: 6px; }
 .cl-date { font-size: 12px; color: #64748b; }
+
+/* === 1688 独立页入口 & 侧栏默认隐藏抽屉（桌面/移动端统一，释放新品型号表全宽视野） === */
+.side-ali-btn {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #fff7ed;
+  border: 1px solid #fed7aa;
+  color: #c2410c;
+  text-decoration: none;
+  font-weight: 600;
+}
+.side-ali-btn:hover { background: #ffedd5; text-decoration: none; }
+.side-ali-pill {
+  font-size: 11px;
+  font-weight: 600;
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: #ffedd5;
+  color: #c2410c;
+}
+.page {
+  max-width: 1760px !important;
+  display: block !important;
+  padding-top: 12px !important;
+}
+.main {
+  width: 100% !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+}
+.nm-table {
+  min-width: 1080px !important;
+  width: 100% !important;
+}
+.drawer-toggle-bar {
+  position: sticky;
+  top: 0;
+  z-index: 880;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 0 10px;
+  margin-bottom: 6px;
+  background: rgba(250, 251, 252, 0.92);
+  backdrop-filter: blur(8px);
+}
+.drawer-toggle-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 14px;
+  border-radius: 9px;
+  border: 1px solid #cbd5e1;
+  background: #ffffff;
+  color: #0f172a;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.06);
+}
+.drawer-toggle-btn:hover { background: #f8fafc; border-color: #0f172a; }
+.drawer-quick-links {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.drawer-quick-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 11px;
+  border-radius: 8px;
+  border: 1px solid #fed7aa;
+  background: #fff7ed;
+  color: #c2410c;
+  font-size: 12.5px;
+  font-weight: 600;
+  text-decoration: none;
+}
+.drawer-quick-link:hover { background: #ffedd5; text-decoration: none; }
+.sidebar-backdrop {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.42);
+  z-index: 1100;
+}
+.sidebar-backdrop.open { display: block; }
+aside.sidebar {
+  position: fixed !important;
+  top: 0 !important;
+  left: 0 !important;
+  bottom: 0 !important;
+  width: 276px !important;
+  max-width: 86vw !important;
+  max-height: 100vh !important;
+  border-radius: 0 14px 14px 0 !important;
+  z-index: 1200 !important;
+  transform: translateX(-104%);
+  transition: transform .22s ease;
+  box-shadow: 0 16px 40px rgba(15, 23, 42, 0.18);
+  display: block !important;
+}
+aside.sidebar.drawer-open { transform: translateX(0); }
+.sidebar-drawer-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+.sidebar-drawer-close {
+  border: 1px solid #cbd5e1;
+  background: #fff;
+  color: #475569;
+  border-radius: 7px;
+  padding: 3px 9px;
+  font-size: 12px;
+  cursor: pointer;
+}
+.sidebar-drawer-close:hover { background: #f8fafc; color: #0f172a; }
+
+
+/* === 当前筛选状态条 & 侧栏高亮增强 === */
+.active-filter-strip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 8px 14px;
+  margin-bottom: 12px;
+  background: #f0f9ff;
+  border: 1px solid #bae6fd;
+  border-radius: 10px;
+  font-size: 13px;
+  color: #0c4a6e;
+  line-height: 1.5;
+}
+.active-filter-strip.is-clean {
+  background: #f8fafc;
+  border-color: #e2e8f0;
+  color: #475569;
+}
+.active-filter-text strong {
+  color: #0f172a;
+  font-weight: 700;
+}
+.active-filter-reset {
+  border: 1px solid #7dd3fc;
+  background: #ffffff;
+  color: #0369a1;
+  border-radius: 7px;
+  padding: 3px 10px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.active-filter-reset:hover { background: #e0f2fe; }
+.active-filter-reset.is-hidden { display: none !important; }
+
+.drawer-filter-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 19px;
+  height: 19px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: #0f766e;
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 700;
+  margin-left: 2px;
+}
+.drawer-filter-badge.is-hidden { display: none !important; }
+
+/* 侧栏折叠组有激活筛选时高亮外框与标题 */
+details.side-group.has-active-filter {
+  border-color: #0f766e !important;
+  box-shadow: inset 3px 0 0 #0f766e;
+}
+details.side-group.has-active-filter > summary.side-group-summary {
+  background: #f0fdfa !important;
+  color: #0f766e !important;
+}
+details.side-group.has-active-filter > summary.side-group-summary .side-group-meta {
+  color: #0f766e !important;
+  font-weight: 700 !important;
+}
+
+/* 侧栏选项选中态强对比高亮 */
+.side-action-btn.is-active,
+.side-lc-btn.is-active,
+.stage-btn.is-active,
+.side-date-btn.is-active,
+.side-geo-btn.is-active,
+.nav-link.is-active {
+  background: #0f766e !important;
+  border-color: #0f766e !important;
+  color: #ffffff !important;
+  font-weight: 700 !important;
+}
+.side-action-btn.is-active .side-nm-pill,
+.side-lc-btn.is-active .nav-count,
+.stage-btn.is-active .nav-count,
+.side-date-btn.is-active .nav-count,
+.side-geo-btn.is-active .nav-count,
+.nav-link.is-active .nav-count {
+  background: rgba(255, 255, 255, 0.24) !important;
+  color: #ffffff !important;
+}
+.side-lc-btn.is-active > span:first-child::before,
+.stage-btn.is-active > span:first-child::before,
+.side-date-btn.is-active > span:first-child::before,
+.side-geo-btn.is-active > span:first-child::before,
+.nav-link.is-active > span:first-child::before {
+  content: "✓ ";
+  font-weight: 700;
+}
+
 </style>
 </head>
 <body id="top">
+<div class="sidebar-backdrop" id="sidebar-backdrop"></div>
 <div class="page">
-<aside aria-label="产品分类导航" class="sidebar">
-<div class="brand">分类导航</div>
+<div class="drawer-toggle-bar"><button type="button" class="drawer-toggle-btn" id="sidebar-drawer-toggle" aria-controls="sidebar-drawer" aria-expanded="false">☰ 导航 / 筛选 <span class="drawer-filter-badge is-hidden" id="drawer-filter-badge">0</span></button><div class="drawer-quick-links"><a class="drawer-quick-link" href="1688.html">1688 关注上新（__ALI1688_COUNT__ 款）↗</a></div></div>
+<div class="active-filter-strip is-clean" id="active-filter-strip" aria-live="polite"><span class="active-filter-text" id="active-filter-text">当前筛选：全部</span><button type="button" class="active-filter-reset is-hidden" id="active-filter-reset">重置筛选</button></div>
+<aside aria-label="产品分类导航" class="sidebar" id="sidebar-drawer">
+<div class="sidebar-drawer-head"><div class="brand" style="margin:0;">分类导航</div><button type="button" class="sidebar-drawer-close" id="sidebar-drawer-close">收起 ×</button></div>
 <nav class="side-nav">
 <div class="side-top-bar"><div aria-label="实时搜索" class="side-search-box" id="search-bar" role="search">
 <div class="side-search-field">
@@ -3284,6 +3511,7 @@ section, .cat-section, .overview, .fold-panel, #overview, #search-empty {
 </div>
 <button aria-pressed="false" class="side-action-btn side-hot-btn" id="side-hot-btn" title="查看跨站多报与同款热点话题簇" type="button"><span>热点 / 多站报道</span><span class="side-hot-pill" id="side-hot-count">__HOT_CLUSTER_COUNT__ 簇</span></button>
 <button aria-pressed="false" class="side-action-btn side-nm-btn" id="side-newmodels-btn" type="button"><span>新品型号表</span><span class="side-nm-pill">__NEW_MODELS_COUNT__ 款</span></button>
+<a class="side-action-btn side-ali-btn" id="side-ali1688-btn" href="1688.html" title="打开 1688 关注上新独立页面"><span>1688 关注上新</span><span class="side-ali-pill">__ALI1688_COUNT__ 款</span></a>
 <button class="side-action-btn side-export-btn" id="side-export-csv" title="导出全部文章与历史收藏（UTF-8 BOM CSV，17 列）" type="button">导出全部 CSV</button>
 <button class="side-action-btn side-reset-btn is-hidden" id="side-reset-btn" type="button">重置筛选</button>
 <div class="side-fav-ttl-note">收藏自动保存快照，保留 60 天到期清理</div>
@@ -4124,6 +4352,20 @@ __CAT_SECTIONS_HTML__
       );
     }
 
+    function updateNewModelFilterSummary() {
+      var parts = [];
+      if (nmStage !== "all") parts.push("发布阶段：" + ({just_released:"刚刚发布", upcoming:"即将发布"}[nmStage] || nmStage));
+      if (nmVerification !== "all") parts.push("核验状态：" + ({verified:"已核验", pending:"待核验"}[nmVerification] || nmVerification));
+      if (nmCategory !== "all") parts.push("类目：" + getCatLabel(nmCategory));
+      if (parseTokens(nmQuery).length) parts.push("搜索：" + nmQuery.trim());
+      document.getElementById("active-filter-text").textContent = parts.length ? "当前筛选：新品型号表 · " + parts.join(" · ") : "当前筛选：全部（新品型号表）";
+      document.getElementById("active-filter-strip").classList.toggle("is-clean", parts.length === 0);
+      document.getElementById("active-filter-reset").classList.toggle("is-hidden", parts.length === 0);
+      var badge = document.getElementById("drawer-filter-badge");
+      badge.textContent = String(parts.length);
+      badge.classList.toggle("is-hidden", parts.length === 0);
+    }
+
     function renderNewModels() {
       if (!nmSection) return;
       nmSection.classList.toggle("is-view-hidden", viewMode !== "newmodels");
@@ -4150,6 +4392,7 @@ __CAT_SECTIONS_HTML__
       nmData.forEach(function (p) { p.sources.forEach(function (s) { sourceSet[s.url.toLowerCase()] = true; }); });
       document.getElementById("nm-stats").textContent = "显示 " + Object.keys(ids).length + " / " + nmData.length + " 款 · 合并 " + Object.keys(sourceSet).length + " 篇报道 · 已核验 " + nmData.filter(function (p) { return p.verified; }).length + " 款";
       document.getElementById("nm-empty").classList.toggle("is-hidden", Object.keys(ids).length > 0);
+      if (viewMode === "newmodels") updateNewModelFilterSummary();
     }
 
     function renderAll() {
@@ -4195,8 +4438,15 @@ __CAT_SECTIONS_HTML__
         browseBar.classList.toggle("is-view-hidden", !showBrowseBar);
         browseBar.style.display = "";
         if (browseLabel) {
-          var scopeLabel = selectedCatId !== "all" ? getCatLabel(selectedCatId) : "全部类目";
-          browseLabel.textContent = "当前浏览：" + scopeLabel;
+          var bParts = [];
+          if (currentStage !== "all") bParts.push("产品阶段：" + ((analysisLabels.stage_labels && analysisLabels.stage_labels[currentStage]) || currentStage));
+          if (currentFilter !== "all") bParts.push("新老产品：" + (lcShortLabels[currentFilter] || currentFilter));
+          if (currentDate !== "all") bParts.push("时间：" + currentDate);
+          if (currentSource !== "all") bParts.push("网站：" + currentSource);
+          else if (currentRegion !== "all") bParts.push("地区：" + currentRegion);
+          if (selectedCatId !== "all") bParts.push("分类：" + getCatLabel(selectedCatId));
+          if (currentQuery.length > 0) bParts.push("搜索：" + currentQuery);
+          browseLabel.textContent = bParts.length ? ("当前筛选：" + bParts.join(" · ")) : "当前筛选：全部（全部类目）";
         }
         if (browseAllCatsBtn) {
           browseAllCatsBtn.classList.toggle("is-hidden", selectedCatId === "all");
@@ -4405,6 +4655,60 @@ __CAT_SECTIONS_HTML__
           sideMetaCat.textContent = visibleCatCount + " 类 · " + totalMatchingAllCats;
         }
       }
+      // 同步顶部全局「当前筛选」文本条、抽屉按钮计数角标与侧栏折叠组高亮
+      var afParts = [];
+      if (currentStage !== "all") afParts.push("产品阶段：" + ((analysisLabels.stage_labels && analysisLabels.stage_labels[currentStage]) || currentStage));
+      if (currentFilter !== "all") afParts.push("新老产品：" + (lcShortLabels[currentFilter] || currentFilter));
+      if (currentDate !== "all") afParts.push("时间：" + currentDate);
+      if (currentSource !== "all") afParts.push("地区/网站：" + currentSource);
+      else if (currentRegion !== "all") afParts.push("地区/网站：" + currentRegion);
+      if (selectedCatId !== "all" && viewMode === "browse") afParts.push("分类：" + getCatLabel(selectedCatId));
+      if (viewMode === "fav" && favCountry !== "all") afParts.push("收藏地区：" + favCountry);
+      if (viewMode === "hot" && hotScope === "cross") afParts.push("热点范围：多站报道");
+      if (parseTokens(currentQuery).length > 0) afParts.push("搜索：" + currentQuery.trim());
+      var afCount = afParts.length;
+      if (viewMode === "newmodels") {
+        updateNewModelFilterSummary();
+      } else {
+        var afStrip = document.getElementById("active-filter-strip");
+        var afText = document.getElementById("active-filter-text");
+        var afReset = document.getElementById("active-filter-reset");
+        var viewPrefix = viewMode === "fav" ? "我的收藏 · " : (viewMode === "hot" ? "热点报道 · " : "");
+        var countTail = viewMode === "browse" ? (" · 共 " + displayedInViewCount + " 篇") : (viewMode === "home" ? (" · 共 " + totalMatchingAllCats + " 篇") : "");
+        if (afText) {
+          afText.textContent = afParts.length
+            ? (viewPrefix + "当前筛选：" + afParts.join(" · ") + countTail)
+            : (viewPrefix + "当前筛选：全部" + countTail);
+        }
+        if (afStrip) afStrip.classList.toggle("is-clean", afParts.length === 0);
+        if (afReset) afReset.classList.toggle("is-hidden", afParts.length === 0);
+        var dBadge = document.getElementById("drawer-filter-badge");
+        if (dBadge) {
+          dBadge.textContent = String(afCount);
+          dBadge.classList.toggle("is-hidden", afCount === 0);
+        }
+      }
+      // 给侧栏折叠组加高亮状态
+      var gStage = document.getElementById("side-group-stage");
+      if (gStage) gStage.classList.toggle("has-active-filter", currentStage !== "all");
+      var gLc = document.getElementById("side-group-lc");
+      if (gLc) gLc.classList.toggle("has-active-filter", currentFilter !== "all");
+      var gDate = document.getElementById("side-group-date");
+      if (gDate) gDate.classList.toggle("has-active-filter", currentDate !== "all");
+      var gGeo = document.getElementById("side-group-region") || document.getElementById("side-group-geo");
+      if (gGeo) gGeo.classList.toggle("has-active-filter", currentRegion !== "all" || currentSource !== "all");
+      var gCat = document.getElementById("side-group-cat");
+      if (gCat) gCat.classList.toggle("has-active-filter", selectedCatId !== "all" && viewMode === "browse");
+      // 同步侧栏分类链接高亮
+      document.querySelectorAll(".nav-link").forEach(function (a) {
+        var href = a.getAttribute("href") || "";
+        a.classList.toggle("is-active", viewMode === "browse" && selectedCatId !== "all" && href === ("#" + selectedCatId));
+      });
+      // 如果在浏览模式里筛选，也在 #browse-context-label 后追加篇数
+      if (browseLabel && viewMode === "browse") {
+        browseLabel.textContent = browseLabel.textContent + " · 共 " + displayedInViewCount + " 篇";
+      }
+
       if (homeSearchInput && homeSearchInput.value !== currentQuery) {
         homeSearchInput.value = currentQuery;
       }
@@ -4494,6 +4798,8 @@ __CAT_SECTIONS_HTML__
       currentQuery = "";
       selectedCatId = "all";
       favCountry = "all";
+      hotScope = "all";
+      hotHighlightIdx = -1;
       if (searchInput) searchInput.value = "";
       viewMode = targetView || "home";
       renderAll();
@@ -4850,6 +5156,15 @@ __CAT_SECTIONS_HTML__
       if (drawerBtn) { drawerBtn.classList.remove("is-open"); drawerBtn.setAttribute("aria-expanded","false"); }
     });
     document.getElementById("nm-back-home").addEventListener("click", function () { resetAllFilters("home"); });
+    document.getElementById("active-filter-reset").addEventListener("click", function () {
+      if (viewMode === "newmodels") {
+        nmStage = "all"; nmVerification = "all"; nmCategory = "all"; nmQuery = "";
+        document.getElementById("nm-search-input").value = "";
+        renderNewModels();
+      } else {
+        resetAllFilters(viewMode);
+      }
+    });
     [["data-nm-stage",function (v) { nmStage=v; }],["data-nm-ver",function (v) { nmVerification=v; }],["data-nm-cat",function (v) { nmCategory=v; }]].forEach(function (pair) {
       Array.prototype.forEach.call(document.querySelectorAll("["+pair[0]+"]"), function (btn) { btn.addEventListener("click", function () { pair[1](btn.getAttribute(pair[0])); renderNewModels(); }); });
     });
@@ -5064,7 +5379,7 @@ __CAT_SECTIONS_HTML__
       <button type="button" class="cl-close" id="cl-close" aria-label="关闭">×</button>
     </div>
     <div class="cl-major">
-      <h4 id="cl-major-title">V29 主要更新</h4>
+      <h4 id="cl-major-title">V30 主要更新</h4>
       <ul id="cl-major-list"></ul>
     </div>
     <div id="cl-history"></div>
@@ -5073,15 +5388,16 @@ __CAT_SECTIONS_HTML__
 <script>
 (function () {
   var MAJOR_NOTES = {
-    title: 'V29 主要更新（大版本）',
+    title: 'V30 主要更新（大版本）',
     items: [
-      '新增独立「新品型号表」标签页，精确 9 列并保留原有 10 个分类',
-      '支持 release_region 发布国家/地区标注，避免中国/美国新品混淆',
-      '完成型号去重、阶段修正与 42 款外部核验数据接入，支持导出新品表 CSV',
-      '「发现来源」默认折叠下拉，保持表格行紧凑'
+      '新增「1688 关注上新」独立页面，型号与商品标题为可复制纯文本',
+      '桌面和移动端导航默认收起，通过「☰ 导航 / 筛选」展开',
+      '全视图显示当前筛选与重置入口，抽屉按钮显示生效条件数量',
+      '保留 10 个分类、新闻收藏、热点、9 列新品型号表与原有 CSV 导出'
     ]
   };
   var HISTORY = [
+    { ver: 'V30', date: '2026-12-25', text: '合入 1688 独立上新页、独立拉取时间和统一导航筛选抽屉。' },
     { ver: 'V29.7', date: '2026-12-24', text: '保留最新采集数据与新品型号表核验结果。' },
     { ver: 'V29.5', date: '2026-12-24', text: '合入 42 款核验数据与发布地区标注，移出芯片 Exynos 2700，合并重复型号。' },
     { ver: 'V29.3', date: '2026-12-24', text: '修复 Motorola Razr Flex 27 阶段误判与热点 Top 5 徽章折行。' },
@@ -5133,5 +5449,56 @@ __CAT_SECTIONS_HTML__
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeModal(); });
 })();
 </script>
+
+<script>
+(function () {
+  var drawer = document.getElementById('sidebar-drawer');
+  var backdrop = document.getElementById('sidebar-backdrop');
+  var btn = document.getElementById('sidebar-drawer-toggle');
+  var closeBtn = document.getElementById('sidebar-drawer-close');
+  if (!drawer || !backdrop || !btn) return;
+  function openDrawer() {
+    drawer.classList.add('drawer-open');
+    backdrop.classList.add('open');
+    btn.setAttribute('aria-expanded', 'true');
+  }
+  function closeDrawer() {
+    drawer.classList.remove('drawer-open');
+    backdrop.classList.remove('open');
+    btn.setAttribute('aria-expanded', 'false');
+  }
+  btn.addEventListener('click', function () {
+    if (drawer.classList.contains('drawer-open')) closeDrawer();
+    else openDrawer();
+  });
+  if (closeBtn) closeBtn.addEventListener('click', closeDrawer);
+  backdrop.addEventListener('click', closeDrawer);
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') closeDrawer();
+  });
+  // 选择侧栏导航或视图切换按钮后自动收起抽屉，保持宽屏视野
+  ['side-home-btn', 'side-fav-filter', 'side-hot-btn', 'side-newmodels-btn'].forEach(function (id) {
+    var el = document.getElementById(id);
+    if (el) el.addEventListener('click', function () { setTimeout(closeDrawer, 80); });
+  });
+  drawer.querySelectorAll('.nav-link').forEach(function (a) {
+    a.addEventListener('click', function () { setTimeout(closeDrawer, 80); });
+  });
+
+  // 支持从 1688.html 携带 #fav / #hot / #newmodels 跳转回来
+  var h = (window.location.hash || '').toLowerCase();
+  if (h === '#newmodels') {
+    var nm = document.getElementById('side-newmodels-btn');
+    if (nm) setTimeout(function () { nm.click(); }, 50);
+  } else if (h === '#hot') {
+    var hb = document.getElementById('side-hot-btn');
+    if (hb) setTimeout(function () { hb.click(); }, 50);
+  } else if (h === '#fav') {
+    var fv = document.getElementById('side-fav-filter');
+    if (fv) setTimeout(function () { fv.click(); }, 50);
+  }
+})();
+</script>
+
 </body>
 </html>

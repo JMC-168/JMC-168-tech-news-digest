@@ -42,9 +42,10 @@ def model_matches(product, text):
 
 def extract_models(item, text, config):
     title = item.get("title_en") or item.get("title_zh", "")
-    for entry in config["known_products"]:
-        if any(marker in item.get("url", "") for marker in entry.get("article_ids", [])):
-            return [make_model(entry["brand"], entry["model"], config)]
+    known = [make_model(entry["brand"], entry["model"], config) for entry in config["known_products"]
+             if any(marker in item.get("url", "") for marker in entry.get("article_ids", []))]
+    if known:
+        return known
 
     explicit_brands = {rule["brand"] for rule in config["model_rules"] if re.search(r"\b" + re.escape(rule["brand"]) + r"\b", title, re.I)}
     brand_mentions = [(match.start(), rule["brand"]) for rule in config["model_rules"] for match in re.finditer(r"\b" + re.escape(rule["brand"]) + r"\b", text[:650], re.I)]

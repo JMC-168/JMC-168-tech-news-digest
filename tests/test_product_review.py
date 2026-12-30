@@ -41,3 +41,10 @@ class ProductReviewTests(TestCase):
             result=extract_models({'title_en':'Huawei Nova 17 '+suffix+' gets a launch date'},'',config)
             self.assertEqual([p['id'] for p in result],['huawei:nova17'+suffix.lower()])
             self.assertFalse(model_matches({'aliases':['Nova 17']},'Nova 17 '+suffix+' launches'))
+
+    def test_two_vivo_tablets_are_not_replaced_by_collateral_phone_mention(self):
+        config=json.loads(models.MODEL_CONFIG_PATH.read_text(encoding='utf-8'))
+        result=extract_models({'url':'https://www.notebookcheck.net/Tablets.1489966.0.html',
+            'title_en':'Vivo officially reveals two new Android tablets before January 2027 launch'},
+            'Vivo Pad 6 and Pad SE 2 launch alongside the Vivo Y700 Pro Max.',config)
+        self.assertEqual({p['id'] for p in result},{'vivo:pad6','vivo:padse2'})

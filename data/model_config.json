@@ -173,6 +173,18 @@
   ],
   "known_products": [
     {
+      "brand": "Vivo",
+      "model": "Pad 6",
+      "article_ids": ["1489966.0.html"],
+      "aliases": []
+    },
+    {
+      "brand": "Vivo",
+      "model": "Pad SE 2",
+      "article_ids": ["1489966.0.html"],
+      "aliases": []
+    },
+    {
       "brand": "Positivo",
       "model": "Vision Tab 11 Harry Potter Edition",
       "article_ids": [

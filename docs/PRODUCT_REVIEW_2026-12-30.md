@@ -57,3 +57,17 @@
 | Huawei Nova 17 View | 标准版、宽屏View、SE为不同型号，拆分维护；报道转述华为预订与1月5日发布；完整官方规格未公布。 不将View宽屏规格套给标准版。 | [GSMArena 标准/View/SE区分](https://www.gsmarena.com/huawei_nova_17_nova_17_view_and_nova_17_se_chipsets_and_battery_capacities_leak-news-76096.php) / [Notebookcheck View预订/日期原文](https://www.notebookcheck.net/Huawei-s-third-widescreen-smartphone-gets-a-launch-date.1489206.0.html) |
 | Apple iPhone 20 Pro | 2027周年机仅为传闻，平屏/四曲面及Pro/ProMax命名未定，不将某一玻璃样件当整机最终设计。 | [MacRumors 多版本命名传闻](https://www.macrumors.com/2026/12/11/four-iphones-20th-anniversary-pro-models/) |
 | Google Pixel 11 | 非新品：2026-08-12已发布；当前发现报道是印度旧机涨价传闻，不是新增硬件发布。 | [Google 官方发布公告](https://blog.google/products-and-platforms/devices/pixel/google-pixel-11-pro-xl/) / [PhoneArena 本条为印度涨价报道](https://www.phonearena.com/news/rumor-says-google-will-soon-do-something-unusual-to-the-pixel-11-line_id185779) |
+
+## 部署期间新增候选的补核
+
+自动采集额外发现5条，逐条补核并从平板报道拆出Pad6、PadSE2。最终55条维护记录：31条已核验、24条待核验；6条非新品/非整机/错误截断不进新品视图。
+
+| 型号 | 修正 | 来源 |
+|---|---|---|
+| LG gram Pro 17 | 官方17Z90VR/17Z90V为不同配置；不混用16/14英寸OLED或前代尺寸，展示不等于开售。 | [核验来源](https://www.lg.com/us/newsroom/media-entertainment/lg-electronics-to-unveil-lg-gram-pro-lineup-led-by-worlds-lightest-17-inch-aerominum-laptop-at-ces-2027) |
+| Samsung Galaxy S26 Ultra | 非新品：此发现来源比较S27与旧S26 Ultra，不是S26 Ultra新增发布。 | [核验来源](https://www.notebookcheck.net/Samsung-Galaxy-S27-Ultra-3x-zoom-quality-reportedly-worse-than-on-the-Galaxy-S26-Ultra.1490949.0.html) |
+| Vivo Y700 Pro | 非有效候选：原文提及陪同发布的Y700 Pro Max手机，被截断为Y700 Pro并误归平板；报道主角是Pad6和PadSE2。 | [核验来源](https://www.notebookcheck.net/Vivo-officially-reveals-two-new-Android-tablets-before-January-2027-launch.1489966.0.html) |
+| Motorola Razr 27 | 翻盖Razr27与横向折叠Flex27是不同机型；Qi2.2.1/EPP认证不能证明内置磁铁。 | [核验来源](https://www.thetechoutlook.com/tech-whispers/motorola-razr-27-flip-smartphone-spotted-on-the-wpc-certification-database-renders-and-wireless-charging-spec-revealed/) |
+| Vivo X500 Ultra | 目前是相机爆料，不与已发布X500 Pro Max或X300 Ultra共用参数。 | [核验来源](https://www.phonearena.com/news/vivo-x500-ultra-leaks-paint-the-galaxy-s27-ultra-downfall-even-sadder_id185834) |
+| Vivo Pad 6 | 标准Pad6与2026年4月的Pad6 Pro不同；目前预订/预热，不能标刚刚发布。 | [核验来源](https://www.notebookcheck.net/Vivo-officially-reveals-two-new-Android-tablets-before-January-2027-launch.1489966.0.html) |
+| Vivo Pad SE 2 | Pad SE 2不能套用旧Pad SE的12.3英寸/电池；与Pad6分开维护。 | [核验来源](https://www.notebookcheck.net/Vivo-officially-reveals-two-new-Android-tablets-before-January-2027-launch.1489966.0.html) |

@@ -1198,8 +1198,8 @@
     "早期传闻/待核验": 18
   },
   "after_counts": {
-    "已核验": 28,
-    "早期传闻/待核验": 20
+    "已核验": 31,
+    "早期传闻/待核验": 24
   },
   "merges": {
     "motorola:razrflex": "motorola:razrflex27",
@@ -1871,6 +1871,83 @@
           "https://www.phonearena.com/news/rumor-says-google-will-soon-do-something-unusual-to-the-pixel-11-line_id185779"
         ]
       ]
+    },
+    "lg:grampro17": {
+      "name": "LG gram Pro 17",
+      "conclusion": "官方17Z90VR/17Z90V为不同配置；不混用16/14英寸OLED或前代尺寸，展示不等于开售。",
+      "sources": [
+        [
+          "核验来源",
+          "https://www.lg.com/us/newsroom/media-entertainment/lg-electronics-to-unveil-lg-gram-pro-lineup-led-by-worlds-lightest-17-inch-aerominum-laptop-at-ces-2027"
+        ]
+      ],
+      "late_candidate": true
+    },
+    "samsung:galaxys26ultra": {
+      "name": "Samsung Galaxy S26 Ultra",
+      "conclusion": "非新品：此发现来源比较S27与旧S26 Ultra，不是S26 Ultra新增发布。",
+      "sources": [
+        [
+          "核验来源",
+          "https://www.notebookcheck.net/Samsung-Galaxy-S27-Ultra-3x-zoom-quality-reportedly-worse-than-on-the-Galaxy-S26-Ultra.1490949.0.html"
+        ]
+      ],
+      "late_candidate": true
+    },
+    "vivo:y700pro": {
+      "name": "Vivo Y700 Pro",
+      "conclusion": "非有效候选：原文提及陪同发布的Y700 Pro Max手机，被截断为Y700 Pro并误归平板；报道主角是Pad6和PadSE2。",
+      "sources": [
+        [
+          "核验来源",
+          "https://www.notebookcheck.net/Vivo-officially-reveals-two-new-Android-tablets-before-January-2027-launch.1489966.0.html"
+        ]
+      ],
+      "late_candidate": true
+    },
+    "motorola:razr27": {
+      "name": "Motorola Razr 27",
+      "conclusion": "翻盖Razr27与横向折叠Flex27是不同机型；Qi2.2.1/EPP认证不能证明内置磁铁。",
+      "sources": [
+        [
+          "核验来源",
+          "https://www.thetechoutlook.com/tech-whispers/motorola-razr-27-flip-smartphone-spotted-on-the-wpc-certification-database-renders-and-wireless-charging-spec-revealed/"
+        ]
+      ],
+      "late_candidate": true
+    },
+    "vivo:x500ultra": {
+      "name": "Vivo X500 Ultra",
+      "conclusion": "目前是相机爆料，不与已发布X500 Pro Max或X300 Ultra共用参数。",
+      "sources": [
+        [
+          "核验来源",
+          "https://www.phonearena.com/news/vivo-x500-ultra-leaks-paint-the-galaxy-s27-ultra-downfall-even-sadder_id185834"
+        ]
+      ],
+      "late_candidate": true
+    },
+    "vivo:pad6": {
+      "name": "Vivo Pad 6",
+      "conclusion": "标准Pad6与2026年4月的Pad6 Pro不同；目前预订/预热，不能标刚刚发布。",
+      "sources": [
+        [
+          "核验来源",
+          "https://www.notebookcheck.net/Vivo-officially-reveals-two-new-Android-tablets-before-January-2027-launch.1489966.0.html"
+        ]
+      ],
+      "late_candidate": true
+    },
+    "vivo:padse2": {
+      "name": "Vivo Pad SE 2",
+      "conclusion": "Pad SE 2不能套用旧Pad SE的12.3英寸/电池；与Pad6分开维护。",
+      "sources": [
+        [
+          "核验来源",
+          "https://www.notebookcheck.net/Vivo-officially-reveals-two-new-Android-tablets-before-January-2027-launch.1489966.0.html"
+        ]
+      ],
+      "late_candidate": true
     }
   },
   "changes": {
@@ -5560,6 +5637,403 @@
         "display_note": "标准版、宽屏View、SE为不同型号，拆分维护；报道转述华为预订与1月5日发布；完整官方规格未公布。 不将View宽屏规格套给标准版。",
         "is_new_hardware": null
       }
+    },
+    "lg:grampro17": {
+      "name": "LG gram Pro 17",
+      "before": null,
+      "after": {
+        "name": "LG gram Pro 17",
+        "aliases": [],
+        "category": "cat-pc",
+        "stage": "upcoming",
+        "product_stage": "upcoming",
+        "stage_time": "2026-12-29 官方公告；CES2027展示；开售日未公布",
+        "release_region": "美国展示",
+        "dimensions": "",
+        "screen": "",
+        "dimensions_screen": "暂无可靠整机尺寸；17英寸2880×1800 IPS；17Z90VR为RTX5060版，17Z90V为另一配置",
+        "is_new_hardware": true,
+        "verification_status": "已核验",
+        "verification_note": "官方17Z90VR/17Z90V为不同配置；不混用16/14英寸OLED或前代尺寸，展示不等于开售。",
+        "display_note": "官方17Z90VR/17Z90V为不同配置；不混用16/14英寸OLED或前代尺寸，展示不等于开售。",
+        "last_reviewed_at": "2026-12-30",
+        "verification_sources": [
+          {
+            "label": "LG 官方美国公告",
+            "url": "https://www.lg.com/us/newsroom/media-entertainment/lg-electronics-to-unveil-lg-gram-pro-lineup-led-by-worlds-lightest-17-inch-aerominum-laptop-at-ces-2027"
+          }
+        ],
+        "us_opportunity": "★★☆☆☆（美国官方公告可观察；开售/实机未确认，暂不开专用模）",
+        "preferred_accessories": "内胆包、通用电脑支架（待量尺）",
+        "dev_advice": "先确认精确SKU、实机尺寸及地区版本；不按系列名推定共模。无美区渠道时不针对美国站开发。",
+        "verified_fields": [
+          "硬件性质/型号范围，详见说明"
+        ],
+        "verified_at": "2026-12-30",
+        "development_advice": "先确认精确SKU、实机尺寸及地区版本；不按系列名推定共模。无美区渠道时不针对美国站开发。"
+      },
+      "fields": [
+        "name",
+        "aliases",
+        "category",
+        "stage",
+        "product_stage",
+        "stage_time",
+        "release_region",
+        "dimensions",
+        "screen",
+        "dimensions_screen",
+        "is_new_hardware",
+        "verification_status",
+        "verification_note",
+        "display_note",
+        "last_reviewed_at",
+        "verification_sources",
+        "us_opportunity",
+        "preferred_accessories",
+        "dev_advice",
+        "verified_fields",
+        "verified_at",
+        "development_advice"
+      ]
+    },
+    "samsung:galaxys26ultra": {
+      "name": "Samsung Galaxy S26 Ultra",
+      "before": null,
+      "after": {
+        "name": "Samsung Galaxy S26 Ultra",
+        "aliases": [],
+        "category": "cat-phone",
+        "stage": "existing",
+        "product_stage": "existing",
+        "stage_time": "既有已上市产品；本条为S27 Ultra爆料中的对比对象",
+        "release_region": "发布地区未注明",
+        "dimensions": "",
+        "screen": "",
+        "dimensions_screen": "暂无可靠整机尺寸（本次不从对比报道抽取尺寸）",
+        "is_new_hardware": false,
+        "verification_status": "已核验",
+        "verification_note": "非新品：此发现来源比较S27与旧S26 Ultra，不是S26 Ultra新增发布。",
+        "display_note": "非新品：此发现来源比较S27与旧S26 Ultra，不是S26 Ultra新增发布。",
+        "last_reviewed_at": "2026-12-30",
+        "verification_sources": [
+          {
+            "label": "核验报道（限制见说明）",
+            "url": "https://www.notebookcheck.net/Samsung-Galaxy-S27-Ultra-3x-zoom-quality-reportedly-worse-than-on-the-Galaxy-S26-Ultra.1490949.0.html"
+          }
+        ],
+        "us_opportunity": "★☆☆☆☆（非新品新闻，不据此开发）",
+        "preferred_accessories": "既有通用配件",
+        "dev_advice": "先确认精确SKU、实机尺寸及地区版本；不按系列名推定共模。无美区渠道时不针对美国站开发。",
+        "verified_fields": [
+          "硬件性质/型号范围，详见说明"
+        ],
+        "verified_at": "2026-12-30",
+        "development_advice": "先确认精确SKU、实机尺寸及地区版本；不按系列名推定共模。无美区渠道时不针对美国站开发。"
+      },
+      "fields": [
+        "name",
+        "aliases",
+        "category",
+        "stage",
+        "product_stage",
+        "stage_time",
+        "release_region",
+        "dimensions",
+        "screen",
+        "dimensions_screen",
+        "is_new_hardware",
+        "verification_status",
+        "verification_note",
+        "display_note",
+        "last_reviewed_at",
+        "verification_sources",
+        "us_opportunity",
+        "preferred_accessories",
+        "dev_advice",
+        "verified_fields",
+        "verified_at",
+        "development_advice"
+      ]
+    },
+    "vivo:y700pro": {
+      "name": "Vivo Y700 Pro",
+      "before": null,
+      "after": {
+        "name": "Vivo Y700 Pro",
+        "aliases": [],
+        "category": "cat-phone",
+        "stage": "existing",
+        "product_stage": "existing",
+        "stage_time": "发布时间暂未知（本条为错误截断型号）",
+        "release_region": "中国",
+        "dimensions": "",
+        "screen": "",
+        "dimensions_screen": "暂无可靠整机尺寸",
+        "is_new_hardware": false,
+        "verification_status": "已核验",
+        "verification_note": "非有效候选：原文提及陪同发布的Y700 Pro Max手机，被截断为Y700 Pro并误归平板；报道主角是Pad6和PadSE2。",
+        "display_note": "非有效候选：原文提及陪同发布的Y700 Pro Max手机，被截断为Y700 Pro并误归平板；报道主角是Pad6和PadSE2。",
+        "last_reviewed_at": "2026-12-30",
+        "verification_sources": [
+          {
+            "label": "核验报道（限制见说明）",
+            "url": "https://www.notebookcheck.net/Vivo-officially-reveals-two-new-Android-tablets-before-January-2027-launch.1489966.0.html"
+          }
+        ],
+        "us_opportunity": "★☆☆☆☆（误抽取，不开发）",
+        "preferred_accessories": "不适用：先确认完整型号",
+        "dev_advice": "先确认精确SKU、实机尺寸及地区版本；不按系列名推定共模。无美区渠道时不针对美国站开发。",
+        "verified_fields": [
+          "硬件性质/型号范围，详见说明"
+        ],
+        "verified_at": "2026-12-30",
+        "development_advice": "先确认精确SKU、实机尺寸及地区版本；不按系列名推定共模。无美区渠道时不针对美国站开发。"
+      },
+      "fields": [
+        "name",
+        "aliases",
+        "category",
+        "stage",
+        "product_stage",
+        "stage_time",
+        "release_region",
+        "dimensions",
+        "screen",
+        "dimensions_screen",
+        "is_new_hardware",
+        "verification_status",
+        "verification_note",
+        "display_note",
+        "last_reviewed_at",
+        "verification_sources",
+        "us_opportunity",
+        "preferred_accessories",
+        "dev_advice",
+        "verified_fields",
+        "verified_at",
+        "development_advice"
+      ]
+    },
+    "motorola:razr27": {
+      "name": "Motorola Razr 27",
+      "before": null,
+      "after": {
+        "name": "Motorola Razr 27",
+        "aliases": [],
+        "category": "cat-phone",
+        "stage": "upcoming",
+        "product_stage": "upcoming",
+        "stage_time": "发布时间暂未知（认证不是上市）",
+        "release_region": "发布地区未注明",
+        "dimensions": "",
+        "screen": "",
+        "dimensions_screen": "暂无可靠整机尺寸；内外屏尺寸为传闻，未官宣",
+        "is_new_hardware": null,
+        "verification_status": "早期传闻/待核验",
+        "verification_note": "翻盖Razr27与横向折叠Flex27是不同机型；Qi2.2.1/EPP认证不能证明内置磁铁。",
+        "display_note": "翻盖Razr27与横向折叠Flex27是不同机型；Qi2.2.1/EPP认证不能证明内置磁铁。",
+        "last_reviewed_at": "2026-12-30",
+        "verification_sources": [
+          {
+            "label": "核验报道（限制见说明）",
+            "url": "https://www.thetechoutlook.com/tech-whispers/motorola-razr-27-flip-smartphone-spotted-on-the-wpc-certification-database-renders-and-wireless-charging-spec-revealed/"
+          }
+        ],
+        "us_opportunity": "★★☆☆☆（未官宣美国上市，暂不开模）",
+        "preferred_accessories": "翻盖保护壳、外屏膜（待实机）",
+        "dev_advice": "先确认精确SKU、实机尺寸及地区版本；不按系列名推定共模。无美区渠道时不针对美国站开发。",
+        "verified_fields": [],
+        "development_advice": "先确认精确SKU、实机尺寸及地区版本；不按系列名推定共模。无美区渠道时不针对美国站开发。"
+      },
+      "fields": [
+        "name",
+        "aliases",
+        "category",
+        "stage",
+        "product_stage",
+        "stage_time",
+        "release_region",
+        "dimensions",
+        "screen",
+        "dimensions_screen",
+        "is_new_hardware",
+        "verification_status",
+        "verification_note",
+        "display_note",
+        "last_reviewed_at",
+        "verification_sources",
+        "us_opportunity",
+        "preferred_accessories",
+        "dev_advice",
+        "verified_fields",
+        "development_advice"
+      ]
+    },
+    "vivo:x500ultra": {
+      "name": "Vivo X500 Ultra",
+      "before": null,
+      "after": {
+        "name": "Vivo X500 Ultra",
+        "aliases": [],
+        "category": "cat-phone",
+        "stage": "upcoming",
+        "product_stage": "upcoming",
+        "stage_time": "预计2027年（媒体传闻，未官宣）",
+        "release_region": "发布地区未注明",
+        "dimensions": "",
+        "screen": "",
+        "dimensions_screen": "暂无可靠整机尺寸；屏幕最终规格未官宣",
+        "is_new_hardware": null,
+        "verification_status": "早期传闻/待核验",
+        "verification_note": "目前是相机爆料，不与已发布X500 Pro Max或X300 Ultra共用参数。",
+        "display_note": "目前是相机爆料，不与已发布X500 Pro Max或X300 Ultra共用参数。",
+        "last_reviewed_at": "2026-12-30",
+        "verification_sources": [
+          {
+            "label": "核验报道（限制见说明）",
+            "url": "https://www.phonearena.com/news/vivo-x500-ultra-leaks-paint-the-galaxy-s27-ultra-downfall-even-sadder_id185834"
+          }
+        ],
+        "us_opportunity": "★☆☆☆☆（无美区官方渠道确认，不建议美国站开发）",
+        "preferred_accessories": "通用收纳袋，壳膜待实机",
+        "dev_advice": "先确认精确SKU、实机尺寸及地区版本；不按系列名推定共模。无美区渠道时不针对美国站开发。",
+        "verified_fields": [],
+        "development_advice": "先确认精确SKU、实机尺寸及地区版本；不按系列名推定共模。无美区渠道时不针对美国站开发。"
+      },
+      "fields": [
+        "name",
+        "aliases",
+        "category",
+        "stage",
+        "product_stage",
+        "stage_time",
+        "release_region",
+        "dimensions",
+        "screen",
+        "dimensions_screen",
+        "is_new_hardware",
+        "verification_status",
+        "verification_note",
+        "display_note",
+        "last_reviewed_at",
+        "verification_sources",
+        "us_opportunity",
+        "preferred_accessories",
+        "dev_advice",
+        "verified_fields",
+        "development_advice"
+      ]
+    },
+    "vivo:pad6": {
+      "name": "Vivo Pad 6",
+      "before": null,
+      "after": {
+        "name": "Vivo Pad 6",
+        "aliases": [],
+        "category": "cat-tablet",
+        "stage": "upcoming",
+        "product_stage": "upcoming",
+        "stage_time": "2027-01-05 中国发布（媒体转述官方预热）",
+        "release_region": "中国",
+        "dimensions": "",
+        "screen": "",
+        "dimensions_screen": "暂无可靠整机尺寸；预热11英寸、475g",
+        "is_new_hardware": null,
+        "verification_status": "早期传闻/待核验",
+        "verification_note": "标准Pad6与2026年4月的Pad6 Pro不同；目前预订/预热，不能标刚刚发布。",
+        "display_note": "标准Pad6与2026年4月的Pad6 Pro不同；目前预订/预热，不能标刚刚发布。",
+        "last_reviewed_at": "2026-12-30",
+        "verification_sources": [
+          {
+            "label": "核验报道（限制见说明）",
+            "url": "https://www.notebookcheck.net/Vivo-officially-reveals-two-new-Android-tablets-before-January-2027-launch.1489966.0.html"
+          }
+        ],
+        "us_opportunity": "★☆☆☆☆（中国机型，未见美区官方渠道，不建议美国站开发）",
+        "preferred_accessories": "平板收纳袋、屏幕膜（待量尺）",
+        "dev_advice": "先确认精确SKU、实机尺寸及地区版本；不按系列名推定共模。无美区渠道时不针对美国站开发。",
+        "verified_fields": [],
+        "development_advice": "先确认精确SKU、实机尺寸及地区版本；不按系列名推定共模。无美区渠道时不针对美国站开发。"
+      },
+      "fields": [
+        "name",
+        "aliases",
+        "category",
+        "stage",
+        "product_stage",
+        "stage_time",
+        "release_region",
+        "dimensions",
+        "screen",
+        "dimensions_screen",
+        "is_new_hardware",
+        "verification_status",
+        "verification_note",
+        "display_note",
+        "last_reviewed_at",
+        "verification_sources",
+        "us_opportunity",
+        "preferred_accessories",
+        "dev_advice",
+        "verified_fields",
+        "development_advice"
+      ]
+    },
+    "vivo:padse2": {
+      "name": "Vivo Pad SE 2",
+      "before": null,
+      "after": {
+        "name": "Vivo Pad SE 2",
+        "aliases": [],
+        "category": "cat-tablet",
+        "stage": "upcoming",
+        "product_stage": "upcoming",
+        "stage_time": "2027-01-05 中国发布（媒体转述官方预热）",
+        "release_region": "中国",
+        "dimensions": "",
+        "screen": "",
+        "dimensions_screen": "暂无可靠整机尺寸；屏幕未公布",
+        "is_new_hardware": null,
+        "verification_status": "早期传闻/待核验",
+        "verification_note": "Pad SE 2不能套用旧Pad SE的12.3英寸/电池；与Pad6分开维护。",
+        "display_note": "Pad SE 2不能套用旧Pad SE的12.3英寸/电池；与Pad6分开维护。",
+        "last_reviewed_at": "2026-12-30",
+        "verification_sources": [
+          {
+            "label": "核验报道（限制见说明）",
+            "url": "https://www.notebookcheck.net/Vivo-officially-reveals-two-new-Android-tablets-before-January-2027-launch.1489966.0.html"
+          }
+        ],
+        "us_opportunity": "★☆☆☆☆（中国机型，未见美区官方渠道，不建议美国站开发）",
+        "preferred_accessories": "平板收纳袋，保护套须实机确认",
+        "dev_advice": "先确认精确SKU、实机尺寸及地区版本；不按系列名推定共模。无美区渠道时不针对美国站开发。",
+        "verified_fields": [],
+        "development_advice": "先确认精确SKU、实机尺寸及地区版本；不按系列名推定共模。无美区渠道时不针对美国站开发。"
+      },
+      "fields": [
+        "name",
+        "aliases",
+        "category",
+        "stage",
+        "product_stage",
+        "stage_time",
+        "release_region",
+        "dimensions",
+        "screen",
+        "dimensions_screen",
+        "is_new_hardware",
+        "verification_status",
+        "verification_note",
+        "display_note",
+        "last_reviewed_at",
+        "verification_sources",
+        "us_opportunity",
+        "preferred_accessories",
+        "dev_advice",
+        "verified_fields",
+        "development_advice"
+      ]
     }
   }
 }

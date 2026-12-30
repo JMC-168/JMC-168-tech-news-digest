@@ -121,8 +121,12 @@ async function main() {
     assert.ok(document.getElementById('hot-section') && !document.getElementById('hot-section').classList.contains('is-view-hidden'));
   }
   const en = document.querySelector('.row-en,.feat-en');
-  click(en);
-  assert.ok(en.classList.contains('is-expanded'));
+  if (en) {
+    click(en);
+    assert.ok(en.classList.contains('is-expanded'));
+  } else {
+    assert.ok(document.querySelector('.row-title,.feat-title'),'Single-title articles must remain readable');
+  }
   click(document.getElementById('mobile-filter-btn'));
   assert.equal(document.getElementById('mobile-filter-btn').getAttribute('aria-expanded'),'true');
   click(document.querySelector('.hq-lc-btn[data-home-lc="new"]'));

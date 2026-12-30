@@ -15,7 +15,7 @@ def product_id(brand, model):
 def model_pattern(model):
     parts = re.findall(r"[A-Za-z0-9]+|\+", model)
     return (r"(?<![A-Za-z0-9])" + r"[\s()_\-‑–]*".join(re.escape(part) for part in parts)
-            + r"(?![A-Za-z0-9]|\+|\s+(?:Pro|Max|Plus|Ultra|Lite|mini|FE|Air|\d)\b)")
+            + r"(?![A-Za-z0-9]|\+|\s+(?:Pro|Max|Plus|Ultra|Lite|mini|FE|Air|SE|View|\d)\b)")
 
 def known_entry(config, brand, model):
     key = product_id(brand, model)

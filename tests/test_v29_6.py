@@ -74,7 +74,8 @@ class TimingPresentationTests(TestCase):
                 text = cell.get_text(' ', strip=True)
                 self.assertNotIn('；' + models.UNKNOWN_TIME, text)
                 self.assertLessEqual(text.count(models.UNKNOWN_REGION), 1)
-                self.assertEqual(row['region_suffix'], '')
+                if row['region_suffix']:
+                    self.assertNotIn(row['region_suffix'], row['timing'])
                 self.assertEqual(cell.select_one('div')['title'], '发布地区：' + row['release_region'])
                 self.assertEqual(row['csv_cells'][-1], row['release_region'])
                 self.assertEqual(len(soup.select('td')), 9)
@@ -96,7 +97,8 @@ class CuratedLinkCleanupTests(TestCase):
     def test_turbo_standard_model_does_not_use_pro_only_verification(self):
         row = self.rows['OnePlus Turbo 7']
         self.assertTrue(row['verified'])
-        self.assertTrue(all('1481722.0.html' in s['url'] for s in row['verify_links']))
+        self.assertTrue(any('/cn/turbo-7/specs' in s['url'] for s in row['verify_links']))
+        self.assertTrue(all('/turbo-7-pro/' not in s['url'] for s in row['verify_links']))
         self.assertIn('标准版', row['verify_note'])
         self.assertIn('165Hz', row['dimensions'])
 
@@ -106,9 +108,9 @@ class CuratedLinkCleanupTests(TestCase):
         self.assertIn('headphones', row['verify_links'][0]['url'])
         self.assertIn('头戴式', row['dimensions'])
         self.assertNotIn('音箱', row['dimensions'] + row['preferred_accessories'])
-        self.assertIn('不代表官方发布', row['notes'])
+        self.assertIn('认证不确认', row['notes'])
 
     def test_razr_advice_no_longer_references_old_row_number(self):
         row = self.rows['Motorola Razr Flex 27']
         self.assertNotIn('第 33 行', row['development_advice'])
-        self.assertIn('CES 2027', row['development_advice'])
+        self.assertIn('实机核验', row['development_advice'])

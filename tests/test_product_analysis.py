@@ -22,7 +22,9 @@ class ProductAnalysisTests(TestCase):
                 'ulefone:armorpad4':'family','oneplus:turbo7':'accessory','samsung:galaxystudio':'not_found'}
         saved={'results':{key:{'state':state,'label':state,'links':[] if state=='not_found' else
                 [{'url':'https://www.amazon.com/dp/B0HJHSLVJV'}]} for key,state in states.items()}}
-        contexts=analysis.build_analyses(self.products,saved)
+        # Market-result behavior must also work for retired curated products.
+        products=self.products+[dict(self.products[0],id='casio:ae1200',name='Casio AE-1200')]
+        contexts=analysis.build_analyses(products,saved)
         self.assertEqual(contexts['apple:iphoneduo']['amazon']['state'],'found')
         self.assertEqual(contexts['apple:iphoneduo']['amazon']['links'][0]['url'],'https://www.amazon.com/dp/B0HJHSLVJV')
         self.assertEqual(contexts['apple:iphoneduo2']['amazon']['state'],'not_found')

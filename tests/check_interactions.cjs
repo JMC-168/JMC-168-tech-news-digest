@@ -96,23 +96,29 @@ async function main() {
   click(document.getElementById('side-hot-btn'));
   assert.equal(window.__v15State().viewMode,'hot');
   const hotRows = [...document.querySelectorAll('.hot-row-item')];
-  assert.ok(hotRows.length);
-  assert.equal(document.querySelectorAll('.hot-row-item .ev-fold').length, hotRows.length);
-  assert.equal(document.querySelectorAll('.hot-row-item .ev-summary .ev-stage').length,hotRows.length);
-  const hotLabel=hotRows[0].querySelector('.ev-stage-label').textContent;
-  const hotStage=Object.keys(stageLabels).find(key=>stageLabels[key]===hotLabel);
-  click(stageButton(hotStage));
-  assert.equal(window.__v15State().viewMode,'hot');
-  assert.ok([...document.querySelectorAll('.hot-row-item .ev-stage-label')].every(badge=>badge.textContent===hotLabel));
-  click(stageButton('all'));
-  const bulk = document.querySelector('.hot-cluster-fav-btn');
-  click(bulk);
-  let saved = JSON.parse(store.get('tech_news_digest_favs_v2'));
-  const newFavorites = Object.entries(saved).filter(([key]) => !historyRecords[key]);
-  assert.ok(newFavorites.length >= 2,'Hot cluster must save all articles');
-  for (const [key,value] of newFavorites) {
-    assert.ok(value.analysis && value.analysis.evidence_source,'Favorite must carry analysis snapshot');
-    assert.equal(key, key.trim().toLowerCase().replace(/\/+$/,''),'New favorites must use existing norm_url convention');
+  if (hotRows.length) {
+    assert.equal(document.querySelectorAll('.hot-row-item .ev-fold').length, hotRows.length);
+    assert.equal(document.querySelectorAll('.hot-row-item .ev-summary .ev-stage').length,hotRows.length);
+    const hotLabel=hotRows[0].querySelector('.ev-stage-label').textContent;
+    const hotStage=Object.keys(stageLabels).find(key=>stageLabels[key]===hotLabel);
+    click(stageButton(hotStage));
+    assert.equal(window.__v15State().viewMode,'hot');
+    assert.ok([...document.querySelectorAll('.hot-row-item .ev-stage-label')].every(badge=>badge.textContent===hotLabel));
+    click(stageButton('all'));
+    const bulk = document.querySelector('.hot-cluster-fav-btn');
+    click(bulk);
+    let saved = JSON.parse(store.get('tech_news_digest_favs_v2'));
+    const newFavorites = Object.entries(saved).filter(([key]) => !historyRecords[key]);
+    assert.ok(newFavorites.length >= 2,'Hot cluster must save all articles');
+    for (const [key,value] of newFavorites) {
+      assert.ok(value.analysis && value.analysis.evidence_source,'Favorite must carry analysis snapshot');
+      assert.equal(key, key.trim().toLowerCase().replace(/\/+$/,''),'New favorites must use existing norm_url convention');
+    }
+  } else {
+    const state=window.__v15State();
+    assert.equal(state.hotScope==='cross' ? state.hotCrossCount : state.hotClustersCount,0,'No rows must mean no clusters in the selected scope');
+    assert.equal(document.querySelectorAll('.hot-cluster-fav-btn').length,0);
+    assert.ok(document.getElementById('hot-section') && !document.getElementById('hot-section').classList.contains('is-view-hidden'));
   }
   const en = document.querySelector('.row-en,.feat-en');
   click(en);

@@ -165,7 +165,7 @@ def extract_first_img(html_fragment: str) -> str:
     return ""
 
 
-def fetch_rss(source_name: str, url: str, timeout: int = 25) -> tuple[list[dict[str, Any]], str | None]:
+def fetch_rss(source_name: str, url: str, timeout: int = 25, *, known_urls=(), not_before="") -> tuple[list[dict[str, Any]], str | None]:
     headers = {"User-Agent": USER_AGENT, "Accept": "application/rss+xml, application/xml, text/xml;q=0.9, */*;q=0.8"}
     try:
         resp = requests.get(url, headers=headers, timeout=timeout)
@@ -180,13 +180,18 @@ def fetch_rss(source_name: str, url: str, timeout: int = 25) -> tuple[list[dict[
         "media": "http://search.yahoo.com/mrss/",
     }
     items_out: list[dict[str, Any]] = []
+    known_urls = set(known_urls)
     for item in root.findall(".//item"):
-        title_en = clean_text(item.findtext("title") or "", max_len=300)
         link = (item.findtext("link") or "").strip()
-        if not title_en or not link.startswith("http"):
+        if not link.startswith("http") or norm_url(link) in known_urls:
             continue
         pub_raw = item.findtext("pubDate") or ""
         date_iso, date_disp, _ = parse_pubdate(pub_raw)
+        if pub_raw and not_before and date_iso < not_before:
+            continue
+        title_en = clean_text(item.findtext("title") or "", max_len=300)
+        if not title_en:
+            continue
         desc_raw = item.findtext("description") or ""
         content_encoded = item.findtext("content:encoded", default="", namespaces=ns) or ""
 
@@ -786,8 +791,13 @@ def main() -> int:
         migrate_legacy(item)
 
     if not args.dry_run:
+        source_dates = dict(cache.get("source_latest_dates", {}))
         for source, policy in ANALYSIS_CONFIG["sources"].items():
-            fetched, error = fetch_rss(source, policy["feed"])
+            latest = max([source_dates.get(source, "")] + [it.get("date", "") for it in by_url.values() if it.get("source") == source])
+            # Keep a one-day overlap for delayed/same-day feed entries; URL identity
+            # decides whether a report is new. Do not use the build timestamp.
+            boundary = (datetime.strptime(latest, "%Y-%m-%d") - timedelta(days=1)).strftime("%Y-%m-%d") if latest else ""
+            fetched, error = fetch_rss(source, policy["feed"], known_urls=by_url, not_before=boundary)
             if error:
                 warnings.append(f"{source} RSS 受阻（{error}），已保留缓存。")
                 continue
@@ -795,18 +805,18 @@ def main() -> int:
             for item in fetched:
                 key = item["norm_url"]
                 if key in by_url:
-                    old = by_url[key]
-                    # Preserve normalized URL, translated titles and user-confirmed presentation.
-                    for field in ("img", "summary"):
-                        if not old.get(field) and item.get(field):
-                            old[field] = item[field]
-                    for field in ("_rss_fulltext", "_rss_summary"):
-                        old[field] = item[field]
+                    continue
                 else:
                     by_url[key] = item
                     new_items.append(item)
                     added += 1
-            print(f"[OK] {source}: RSS={len(fetched)}, new={added}")
+            newest = max([latest] + [it.get("date", "") for it in fetched])
+            if newest:
+                source_dates[source] = newest
+            print(f"[OK] {source}: boundary={boundary or 'initial'}, candidates={len(fetched)}, new={added}")
+
+        if new_items or cache.get("source_latest_dates"):
+            cache["source_latest_dates"] = source_dates
 
         # Retain the V19 seven-day article window (including its CET boundary).
         all_dates = sorted(item["date"] for item in by_url.values() if item.get("date"))
@@ -815,7 +825,7 @@ def main() -> int:
             by_url = {key: item for key, item in by_url.items() if item.get("date", "") >= cutoff}
         with requests.Session() as session:
             session.headers.update({"User-Agent": USER_AGENT})
-            status = enrich_articles(list(by_url.values()), ANALYSIS_CONFIG, session,
+            status = enrich_articles([it for it in new_items if it["norm_url"] in by_url], ANALYSIS_CONFIG, session,
                                      new_urls=[item["norm_url"] for item in new_items],
                                      html_limit=args.analysis_limit, budget_seconds=args.analysis_budget)
         print(f"[ANALYSIS] changed={status['changed']}, HTML requests={status['html_requests']}")

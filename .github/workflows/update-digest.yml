@@ -63,6 +63,10 @@ jobs:
           python scripts/update_digest.py --release-level "$RELEASE_LEVEL"
           cmp data/new_products.json "$RUNNER_TEMP/new-products-before.json"
           cmp data/amazon_us_listings.json "$RUNNER_TEMP/amazon-before.json"
+      - name: Review upcoming release dates once per Beijing day
+        run: |
+          python scripts/review_release_dates.py
+          cmp data/new_products.json "$RUNNER_TEMP/new-products-before.json"
       - name: Validate generated page
         run: |
           python scripts/validate_build.py index.html
@@ -76,13 +80,13 @@ jobs:
       - name: Commit data or explicit release changes
         run: |
           # Auto mode skips identical data; explicit releases also cover code/UI changes.
-          if git diff --quiet -- index.html 1688.html data/cache.json data/version.txt data/1688_new_arrivals.json; then
+          if git diff --quiet -- index.html 1688.html data/cache.json data/version.txt data/1688_new_arrivals.json data/release_review.json; then
             echo 'No material data change; skipping commit.'
             exit 0
           fi
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add index.html 1688.html data/cache.json data/version.txt data/1688_new_arrivals.json
+          git add index.html 1688.html data/cache.json data/version.txt data/1688_new_arrivals.json data/release_review.json
           VER="$(tr -d '[:space:]' < data/version.txt)"
           git commit -m "chore: update digest articles and evidence V${VER}"
           git push origin main

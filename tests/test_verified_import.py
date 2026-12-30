@@ -194,7 +194,8 @@ class ReleaseRegionTests(TestCase):
             def refresh(rows,*args,**kwargs):
                 rows[0]['region']='美国';rows[0]['summary']='Automated feed refresh must not replace curated release geography.'
                 return {'changed':1,'html_requests':0}
-            with patch.object(sys,'argv',argv),patch.object(digest,'fetch_rss',return_value=([],None)),patch.object(digest,'enrich_articles',side_effect=refresh),redirect_stdout(io.StringIO()):
+            fresh=item(url='https://example.org/fresh-regional-report')
+            with patch.object(sys,'argv',argv),patch.object(digest,'fetch_rss',return_value=([fresh],None)),patch.object(digest,'enrich_articles',side_effect=refresh),redirect_stdout(io.StringIO()):
                 self.assertEqual(digest.main(),0)
             self.assertEqual(review.read_bytes(),original)
             self.assertEqual(version.read_text().strip(),'29.4')

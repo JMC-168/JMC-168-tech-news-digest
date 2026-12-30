@@ -20,6 +20,7 @@ jobs:
       - name: Python compile and unit tests
         run: |
           python -m py_compile scripts/update_digest.py scripts/article_analysis.py scripts/release_dates.py scripts/new_products.py scripts/model_extraction.py scripts/import_verified_products.py scripts/product_coverage.py scripts/versioning.py scripts/validate_build.py scripts/build_1688_page.py scripts/validate_1688.py scripts/product_analysis.py
+          python -m py_compile scripts/review_release_dates.py
           python -m unittest discover -s tests -v
       - name: Offline dry run and static page checks
         run: |

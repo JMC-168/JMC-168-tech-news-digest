@@ -112,6 +112,13 @@ V19 字号、可展开英文原题、16:10 缩略图、固定收藏按钮、热�
 
 ## 验证
 
+1688 插件导出的 JSON 可先运行 `python scripts/import_1688_export.py "导出文件.json"`，
+再运行 `python scripts/build_1688_page.py`。导入按商品 ID 合并历史 CSV：新增商品加入，
+重合商品刷新价格等字段，未出现在本次导出的历史商品保留；上新日期固定为绝对日期，
+避免历史“今日/昨日”随着新快照漂移。`data/1688_meta.json` 的独立拉取时间取自导出文件，
+而非构建时间；重复导入同一文件不再改写数据。GitHub Actions 负责构建和发布现有数据，
+不会运行本机的 1688 浏览器插件。
+
 ```sh
 pip install -r requirements.txt
 python3 -m py_compile scripts/update_digest.py scripts/article_analysis.py scripts/release_dates.py scripts/new_products.py scripts/model_extraction.py scripts/versioning.py scripts/validate_build.py

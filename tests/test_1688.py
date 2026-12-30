@@ -22,6 +22,10 @@ class ArrivalsTests(TestCase):
             with self.subTest(label=label):self.assertEqual(build.parse_date(label,snapshot)[1],expected)
         self.assertEqual(build.parse_date('12月31日',date(2027,1,2)),('2026-12-31',2))
 
+    def test_absolute_dates_survive_later_snapshot_and_year(self):
+        self.assertEqual(build.parse_date('2026-12-25',date(2026,12,30)),('2026-12-25',5))
+        self.assertEqual(build.parse_date('2026-12-25',date(2028,1,1)),('2026-12-25',372))
+
     def test_model_extraction_chinese_english_and_repeated_names(self):
         for title,expected in [('适用荣耀 X90 Pro Max钢化膜','荣耀 X90 Pro Max'),('适用于OnePlus Turbo7手机壳','OnePlus Turbo7'),('爱国者T600爱国者T600保护膜','爱国者T600')]:
             with self.subTest(title=title):self.assertEqual(build.extract_model(title),expected)

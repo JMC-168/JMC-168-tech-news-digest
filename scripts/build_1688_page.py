@@ -134,6 +134,11 @@ def parse_pulled_at(csv_path: Path) -> str:
 
 def parse_date(raw_str: str, snapshot_date) -> tuple[str, int]:
     s = (raw_str or "").strip()
+    # Merged exports use absolute dates so historical today/yesterday labels
+    # cannot move forward when a later export advances the snapshot.
+    if re.fullmatch(r"\d{4}-\d{2}-\d{2}", s):
+        dt = datetime.strptime(s, "%Y-%m-%d").date()
+        return dt.isoformat(), (snapshot_date - dt).days
     if s == "今日上新":
         return snapshot_date.strftime("%Y-%m-%d"), 0
     if s == "昨日上新":

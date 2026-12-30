@@ -1,6 +1,16 @@
 {
-  "pulled_at": "2026-12-25 10:43",
+  "pulled_at": "2026-12-30 18:20",
   "timezone": "北京时间",
-  "source_file": "1688关注上新_近30天_2026-12-25_1043.csv",
-  "note": "该时间独立于主站科技资讯日报的每日自动更新；后续手动替换 data/1688_new_arrivals.csv 时同步修改 pulled_at 即可。"
+  "source_file": "1688_follow_2026-12-30_1820.json",
+  "note": "插件导出与历史数据按商品ID合并；日期已固定为绝对日期。拉取时间独立于主站日报自动更新。",
+  "source_sha256": "71ece532eca059dd54f50392ef72dc09c23d388ebc8320157bb3161799f64377",
+  "last_import": {
+    "exported_rows": 1116,
+    "unique_exported": 1116,
+    "added": 321,
+    "refreshed": 795,
+    "retained_history": 780,
+    "total": 1896,
+    "shops": 65
+  }
 }

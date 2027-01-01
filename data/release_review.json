@@ -4,7 +4,7 @@
   "models": {
     "blurams:heliocam3604glte": {
       "name": "Blurams HelioCam 360 4G LTE",
-      "checked_on": "2026-12-31",
+      "checked_on": "2027-01-01",
       "record_signature": "039d54bc058c3c393b679aea96758bbc6398253449d5ff89cf264a3b0cd9d204",
       "maintained_stage_time": "官方预售；预计2027-01发货（非已交付）",
       "status": "checked",
@@ -23,7 +23,7 @@
     },
     "lg:45gx950c": {
       "name": "LG 45GX950C",
-      "checked_on": "2026-12-31",
+      "checked_on": "2027-01-01",
       "record_signature": "213fe0d1291297bf75d9ef21575005e6aee291d9d6bf8d8edfaee7068cee9cba",
       "maintained_stage_time": "2026-12-17 官方公告；CES2027美国展示；零售日未公布",
       "status": "unavailable",
@@ -40,7 +40,7 @@
     },
     "samsung:galaxys27": {
       "name": "Samsung Galaxy S27",
-      "checked_on": "2026-12-31",
+      "checked_on": "2027-01-01",
       "record_signature": "8bf08880e3554349767c29ab52090ced18239cbb49af5ec3fca7a9d509087b8b",
       "maintained_stage_time": "预计2027年初（媒体推测，未官宣日期）",
       "status": "checked",
@@ -49,7 +49,7 @@
       "sources": {
         "https://m.gsmarena.com/samsung_galaxy_s27_pro_dimensions_and_screen_size_leak_viaproduction_cad_files-news-75959.php": {
           "status": "ok",
-          "content_hash": "c6ef631fefc61e777255211b3e439ea5bb8847c6fe2af2c60a7732529f2ffe35",
+          "content_hash": "27d0101598e44c5502d2e63aab3a29c4db2047b33ebb5ab6f460cb9f5558defb",
           "etag": "",
           "last_modified": "",
           "date_clues": []
@@ -59,7 +59,7 @@
     },
     "samsung:galaxywatch10": {
       "name": "Samsung Galaxy Watch 10",
-      "checked_on": "2026-12-31",
+      "checked_on": "2027-01-01",
       "record_signature": "2a7ee89d0711a15be4c370f025f38bd450be35c3884520f0c8bde47d462b0565",
       "maintained_stage_time": "预计2027-07（媒体按历代推测，未官宣）",
       "status": "unavailable",
@@ -76,7 +76,7 @@
     },
     "apple:iphoneduo2": {
       "name": "Apple iPhone Duo 2",
-      "checked_on": "2026-12-31",
+      "checked_on": "2027-01-01",
       "record_signature": "834b6e8fc068b28bcac0287df813047af282e995d4cad2010795c0228656da1a",
       "maintained_stage_time": "预计2027年秋季（媒体传闻，未官宣）",
       "status": "checked",
@@ -86,7 +86,7 @@
         "https://www.macrumors.com/2026/12/23/iphone-duo-2-rumored-to-get-new-camera-plateau/": {
           "status": "ok",
           "content_hash": "deedeac41d2dbb685aabe791c84c6bc22c142255cc1350c996fdd77b3e23ab12",
-          "etag": "\"2812984-1798702685;gz\"",
+          "etag": "\"3027859-1798790884;gz\"",
           "last_modified": "",
           "date_clues": []
         }
@@ -95,7 +95,7 @@
     },
     "google:pixel11a": {
       "name": "Google Pixel 11a",
-      "checked_on": "2026-12-31",
+      "checked_on": "2027-01-01",
       "record_signature": "89efbc354baa4bf8c7173d9dc51c3ee586ce1029638f956bed68e704142d064d",
       "maintained_stage_time": "预计2027年春季（媒体推测，未官宣）",
       "status": "checked",
@@ -114,7 +114,7 @@
     },
     "honor:x90promax": {
       "name": "Honor X90 Pro Max",
-      "checked_on": "2026-12-31",
+      "checked_on": "2027-01-01",
       "record_signature": "8d2212fd1d9d4eb49977db11ec7bd4318902fbaeace8827829eaf544ec435fdf",
       "maintained_stage_time": "2027-01-04 14:30 中国发布（已预告，目前预订）",
       "status": "checked",
@@ -125,14 +125,14 @@
       "sources": {
         "https://www.honor.com/cn/shop/notice-18344": {
           "status": "ok",
-          "content_hash": "b2bcc0d5dbb64602d7aea079fa18b6faa84b402ed0a08ca48dcb9acb2eeb009f",
+          "content_hash": "66fd675839bff7d41bf1997395391ad002197537c1e2a395fe7120c1557e3cd9",
           "etag": "",
           "last_modified": "",
           "date_clues": []
         },
         "https://www.gsmarena.com/honor_x90_pro_max_with_7inch_display_and_13500mah_battery_launching_january_4-news-76081.php": {
           "status": "ok",
-          "content_hash": "30a2461ef33e04577063f287c930f89a8686a31ca52cd82127541c3ae1951b1f",
+          "content_hash": "4e9066ba39d9db85605f030a4b3073567c0e3edc5da3be0425c09eed07d772fb",
           "etag": "",
           "last_modified": "",
           "date_clues": [
@@ -144,7 +144,7 @@
     },
     "hp:omentranscend14mini": {
       "name": "HP Omen Transcend 14 mini",
-      "checked_on": "2026-12-31",
+      "checked_on": "2027-01-01",
       "record_signature": "c24284fbdf9dd0632747775b24d353cabcba8aa78fbc58592c2ff47fff2bb8e0",
       "maintained_stage_time": "预计CES2027公布更多信息（媒体推测，未官宣）",
       "status": "checked",
@@ -152,7 +152,7 @@
       "unconfirmed_date_clues": [],
       "sources": {
         "https://www.notebookcheck.net/HP-Omen-Transcend-14-mini-gaming-laptop-leaks-with-ARM-chip.1485390.0.html": {
-          "status": "ok",
+          "status": "not_modified",
           "content_hash": "ca0fb9b4cdcb9d356ad527c80962868a784a1e513545099cf59cbf369e450888",
           "etag": "",
           "last_modified": "Wed, 30 Dec 2026 19:33:03 GMT",
@@ -163,7 +163,7 @@
     },
     "motorola:g88": {
       "name": "Motorola G88",
-      "checked_on": "2026-12-31",
+      "checked_on": "2027-01-01",
       "record_signature": "aa2c27385b98c3d6993820678ee9a5207dd987013d0ea886f89a37c13a1370b3",
       "maintained_stage_time": "发布时间暂未知（尚未官宣）",
       "status": "checked",
@@ -172,7 +172,7 @@
       "sources": {
         "https://www.gsmarena.com/moto_g88s_complete_specs_and_colors_revealed_in_new_leak-news-76045.php": {
           "status": "ok",
-          "content_hash": "b158c34f75cbc23851d24cad616a755fcdc4f4b1704441d4340ee0d2c7d47614",
+          "content_hash": "59c43ddfe21b3bb9b9ef25f1ab5edd0428b1382052a3aa2ddef33ec13c3c8cdf",
           "etag": "",
           "last_modified": "",
           "date_clues": []
@@ -182,7 +182,7 @@
     },
     "motorola:motoaipin": {
       "name": "Motorola Moto AI Pin",
-      "checked_on": "2026-12-31",
+      "checked_on": "2027-01-01",
       "record_signature": "48200ddcebb6e102e6ce95e7ee8da3981364d9bed4ede774164824a3efd49c64",
       "maintained_stage_time": "预计2027年初（媒体传闻，准确发布日未知）",
       "status": "unavailable",
@@ -198,7 +198,7 @@
     },
     "motorola:razrflex27": {
       "name": "Motorola Razr Flex 27",
-      "checked_on": "2026-12-31",
+      "checked_on": "2027-01-01",
       "record_signature": "f94e9e06f2d92bca1c967da996994a2b0c6f3b317198b8476ae68dd2723014ab",
       "maintained_stage_time": "2027-01-06 发布预热（媒体转述）；具体开售日未确认",
       "status": "checked",
@@ -228,7 +228,7 @@
     },
     "oura:ring5max": {
       "name": "Oura Ring 5 Max",
-      "checked_on": "2026-12-31",
+      "checked_on": "2027-01-01",
       "record_signature": "3c167683a708ef10e02bf9c7e65b2c2fb97c03e2b5f49e7c5292e9c674e086b4",
       "maintained_stage_time": "发布时间暂未知（仅充电器线索，不能推定戒指发布）",
       "status": "checked",
@@ -247,26 +247,24 @@
     },
     "samsung:galaxyfit4": {
       "name": "Samsung Galaxy Fit 4",
-      "checked_on": "2026-12-31",
+      "checked_on": "2027-01-01",
       "record_signature": "17911a5ed2588c167de25454c06e138c8af1f7ed83dc0ff7551ba378f1804cd9",
       "maintained_stage_time": "发布时间暂未知（认证线索非上市确认）",
-      "status": "checked",
+      "status": "unavailable",
       "date_clues": [],
       "unconfirmed_date_clues": [],
       "sources": {
         "https://www.sammobile.com/news/galaxy-fit-4-design-upgraded-bluetooth-version/": {
-          "status": "ok",
-          "content_hash": "5cab359a6d6b776c51c82de625d3a558c2694928f6d0b83660ffde6a43a30881",
-          "etag": "",
-          "last_modified": "Thu, 31 Dec 2026 08:00:53 GMT",
+          "status": "blocked",
+          "http_status": 403,
           "date_clues": []
         }
       },
-      "note": "仅复核日期线索；不以网页更新时间代替发布日期，不自动覆盖已核验日期。"
+      "note": "本轮来源未能可靠读取，保留原日期；不代表发布日期已获确认。"
     },
     "samsung:galaxys27fe": {
       "name": "Samsung Galaxy S27 FE",
-      "checked_on": "2026-12-31",
+      "checked_on": "2027-01-01",
       "record_signature": "5c64148a5de2e9ddc600caa1d546114411b0abbd3cd29520d570275680404297",
       "maintained_stage_time": "发布时间暂未知（早期开发传闻）",
       "status": "checked",
@@ -275,7 +273,7 @@
       "sources": {
         "https://www.whatmobile.com.pk/samsung-galaxy-s27-fe-model-number-surfaces-in-early-leak-development-underway-news-7742": {
           "status": "ok",
-          "content_hash": "a25f5d4c3537ba052bfc543d85686a2a009e64192ec5aae8a064c5015071c7f0",
+          "content_hash": "b738e07694e262c9a34cec5c6e86edd754db138fde3ae929b378458a2555a3fa",
           "etag": "",
           "last_modified": "",
           "date_clues": []
@@ -285,7 +283,7 @@
     },
     "samsung:galaxys27ultra": {
       "name": "Samsung Galaxy S27 Ultra",
-      "checked_on": "2026-12-31",
+      "checked_on": "2027-01-01",
       "record_signature": "dcb332379e696a553a9196724fd639787c39afc867a1742cbe221c84fddc2623",
       "maintained_stage_time": "预计2027年初（媒体传闻，未官宣）",
       "status": "checked",
@@ -298,7 +296,7 @@
         },
         "https://m.gsmarena.com/samsung_galaxy_s27_pro_dimensions_and_screen_size_leak_viaproduction_cad_files-news-75959.php": {
           "status": "ok",
-          "content_hash": "c6ef631fefc61e777255211b3e439ea5bb8847c6fe2af2c60a7732529f2ffe35",
+          "content_hash": "27d0101598e44c5502d2e63aab3a29c4db2047b33ebb5ab6f460cb9f5558defb",
           "etag": "",
           "last_modified": "",
           "date_clues": []
@@ -308,7 +306,7 @@
     },
     "samsung:galaxystudio": {
       "name": "Samsung Galaxy Studio",
-      "checked_on": "2026-12-31",
+      "checked_on": "2027-01-01",
       "record_signature": "e03d2712c39f6fc6f2ae6db5315b510c5ab3ed71780c2e5ccce64010310b10b1",
       "maintained_stage_time": "预计2027年初（媒体推测，未官宣）",
       "status": "checked",
@@ -316,17 +314,15 @@
       "unconfirmed_date_clues": [],
       "sources": {
         "https://www.sammobile.com/news/galaxy-studio-headphones-flexible-design/": {
-          "status": "ok",
-          "content_hash": "109d289d1e659e943f89a07c3dfe398b81cb93d0392a6eea995ebf7104add7d8",
-          "etag": "",
-          "last_modified": "Thu, 31 Dec 2026 08:00:54 GMT",
+          "status": "blocked",
+          "http_status": 403,
           "date_clues": []
         },
         "https://www.droid-life.com/2026/12/28/samsung-galaxy-studio-headphones-show-up/": {
           "status": "ok",
           "content_hash": "68ddf3a55867d115c6f2d9d81389897ec9a7e6684ee9ef76dce0f037a517e11a",
           "etag": "",
-          "last_modified": "Thu, 31 Dec 2026 01:48:15 GMT",
+          "last_modified": "Fri, 01 Jan 2027 03:59:54 GMT",
           "date_clues": []
         }
       },
@@ -334,7 +330,7 @@
     },
     "samsung:galaxyxcover8": {
       "name": "Samsung Galaxy XCover 8",
-      "checked_on": "2026-12-31",
+      "checked_on": "2027-01-01",
       "record_signature": "10ea442906173ce8b7b010ae437722a1ddbedc8127cb8eb38c0a88516e86bb4c",
       "maintained_stage_time": "发布时间暂未知（未官宣）",
       "status": "checked",
@@ -353,7 +349,7 @@
     },
     "xiaomi:18t": {
       "name": "Xiaomi 18T",
-      "checked_on": "2026-12-31",
+      "checked_on": "2027-01-01",
       "record_signature": "1f177de05f211822a0c187a8bbb6e714628ff2975f6e957d04dec9c5fa8b525a",
       "maintained_stage_time": "预计2027年（媒体窗口分歧，准确发布日未知）",
       "status": "checked",
@@ -362,9 +358,9 @@
       "sources": {
         "https://www.91mobiles.com/hub/xiaomi-18t-18t-pro-more-devices-eec-listing/amp/": {
           "status": "ok",
-          "content_hash": "b767e4068b750b5a3b251b083be30b44096d09250458d1b6fb00c5b1b0dd3742",
+          "content_hash": "81956c850c6ef335529973ff55568ae4ba76121820d5ef6e75fa9fcabfacbb1a",
           "etag": "",
-          "last_modified": "Thu, 31 Dec 2026 08:00:55 GMT",
+          "last_modified": "Fri, 01 Jan 2027 08:31:09 GMT",
           "date_clues": []
         },
         "https://www.xiaomiplanet.com/xiaomi-18t-185-hz-display/": {
@@ -377,7 +373,7 @@
     },
     "apple:iphone18": {
       "name": "Apple iPhone 18",
-      "checked_on": "2026-12-31",
+      "checked_on": "2027-01-01",
       "record_signature": "ac05a6a8367a2d2e936af4f3493c18ae4fe3db50b273a031b2fb6b0cb26748d0",
       "maintained_stage_time": "预计2027年春季；2027-03-10为未证实爆料",
       "status": "checked",
@@ -385,10 +381,10 @@
       "unconfirmed_date_clues": [],
       "sources": {
         "https://www.notebookcheck.net/iPhone-18-A-leaker-has-a-launch-date-for-Apple-s-cheaper-2027-iPhones.1488673.0.html": {
-          "status": "not_modified",
-          "content_hash": "2f9c10955fb9f0250df446ecee33c8ad8e7970807dae05ef66359c44f7202580",
+          "status": "ok",
+          "content_hash": "2b343cc97ad00019fc6af6ba361c72283a74a3dee678974724c0b72c53f3c65c",
           "etag": "",
-          "last_modified": "Tue, 29 Dec 2026 14:00:23 GMT",
+          "last_modified": "Fri, 01 Jan 2027 04:45:02 GMT",
           "date_clues": []
         }
       },
@@ -396,7 +392,7 @@
     },
     "huawei:nova17": {
       "name": "Huawei Nova 17",
-      "checked_on": "2026-12-31",
+      "checked_on": "2027-01-01",
       "record_signature": "9537acf61c889e40e3b530bfed25167d432b98f05c31b35295d7c53a5bc25fea",
       "maintained_stage_time": "2027-01-05 中国发布（媒体转述官方预订，非已上市）",
       "status": "checked",
@@ -405,13 +401,13 @@
       "sources": {
         "https://www.gsmarena.com/huawei_nova_17_nova_17_view_and_nova_17_se_chipsets_and_battery_capacities_leak-news-76096.php": {
           "status": "ok",
-          "content_hash": "c0bb96e05aab269142a3e512103d28efdc6dcb5c1c59c91b676af1edca9e57d4",
+          "content_hash": "ad01115fcef9eecedc7ab3e195aafa825273bc38e19b441aa2777b7a2350670e",
           "etag": "",
           "last_modified": "",
           "date_clues": []
         },
         "https://www.notebookcheck.net/Huawei-s-third-widescreen-smartphone-gets-a-launch-date.1489206.0.html": {
-          "status": "ok",
+          "status": "not_modified",
           "content_hash": "740075cb65d669842970dd433d1154f0e0e3fbc14430dba747e5e600b2552c44",
           "etag": "",
           "last_modified": "Thu, 31 Dec 2026 02:45:02 GMT",
@@ -422,7 +418,7 @@
     },
     "huawei:nova17se": {
       "name": "Huawei Nova 17 SE",
-      "checked_on": "2026-12-31",
+      "checked_on": "2027-01-01",
       "record_signature": "2d4f2bff0596898f1c73074ae1c9c7a3cace953325d9a08fdc5dc8fb0f5f0b39",
       "maintained_stage_time": "发布时间暂未知（SE未确认）",
       "status": "checked",
@@ -431,13 +427,13 @@
       "sources": {
         "https://www.gsmarena.com/huawei_nova_17_nova_17_view_and_nova_17_se_chipsets_and_battery_capacities_leak-news-76096.php": {
           "status": "ok",
-          "content_hash": "c0bb96e05aab269142a3e512103d28efdc6dcb5c1c59c91b676af1edca9e57d4",
+          "content_hash": "ad01115fcef9eecedc7ab3e195aafa825273bc38e19b441aa2777b7a2350670e",
           "etag": "",
           "last_modified": "",
           "date_clues": []
         },
         "https://www.notebookcheck.net/Huawei-s-third-widescreen-smartphone-gets-a-launch-date.1489206.0.html": {
-          "status": "ok",
+          "status": "not_modified",
           "content_hash": "740075cb65d669842970dd433d1154f0e0e3fbc14430dba747e5e600b2552c44",
           "etag": "",
           "last_modified": "Thu, 31 Dec 2026 02:45:02 GMT",
@@ -448,7 +444,7 @@
     },
     "apple:iphone20pro": {
       "name": "Apple iPhone 20 Pro",
-      "checked_on": "2026-12-31",
+      "checked_on": "2027-01-01",
       "record_signature": "8b417533966bec82641892fd7cf513e4a5fbc7cab41b6b0a285bab7d16bd7119",
       "maintained_stage_time": "预计2027年秋季（媒体传闻，未官宣）",
       "status": "checked",
@@ -458,7 +454,7 @@
         "https://www.macrumors.com/2026/12/11/four-iphones-20th-anniversary-pro-models/": {
           "status": "ok",
           "content_hash": "229f5020403f0925706b1b51489e7bc768e768cbc991e997a289c36ed695dd3f",
-          "etag": "\"2616904-1798621326;gz\"",
+          "etag": "\"2828482-1798709406;gz\"",
           "last_modified": "",
           "date_clues": []
         }
@@ -467,7 +463,7 @@
     },
     "huawei:nova17view": {
       "name": "Huawei Nova 17 View",
-      "checked_on": "2026-12-31",
+      "checked_on": "2027-01-01",
       "record_signature": "9df547a8ad5b4ae6626d42f803b246a7d079f00268cc31cac956c3dc229bc401",
       "maintained_stage_time": "2027-01-05 中国发布（媒体转述官方预订，非已上市）",
       "status": "checked",
@@ -476,13 +472,13 @@
       "sources": {
         "https://www.gsmarena.com/huawei_nova_17_nova_17_view_and_nova_17_se_chipsets_and_battery_capacities_leak-news-76096.php": {
           "status": "ok",
-          "content_hash": "c0bb96e05aab269142a3e512103d28efdc6dcb5c1c59c91b676af1edca9e57d4",
+          "content_hash": "ad01115fcef9eecedc7ab3e195aafa825273bc38e19b441aa2777b7a2350670e",
           "etag": "",
           "last_modified": "",
           "date_clues": []
         },
         "https://www.notebookcheck.net/Huawei-s-third-widescreen-smartphone-gets-a-launch-date.1489206.0.html": {
-          "status": "ok",
+          "status": "not_modified",
           "content_hash": "740075cb65d669842970dd433d1154f0e0e3fbc14430dba747e5e600b2552c44",
           "etag": "",
           "last_modified": "Thu, 31 Dec 2026 02:45:02 GMT",
@@ -493,7 +489,7 @@
     },
     "lg:grampro17": {
       "name": "LG gram Pro 17",
-      "checked_on": "2026-12-31",
+      "checked_on": "2027-01-01",
       "record_signature": "0ede6c5f8655318115c0caf4929d8f28c904c6a3d27b193d6fa743884c6ee47c",
       "maintained_stage_time": "2026-12-29 官方公告；CES2027展示；开售日未公布",
       "status": "checked",
@@ -502,8 +498,8 @@
       "sources": {
         "https://www.lg.com/us/newsroom/media-entertainment/lg-electronics-to-unveil-lg-gram-pro-lineup-led-by-worlds-lightest-17-inch-aerominum-laptop-at-ces-2027": {
           "status": "ok",
-          "content_hash": "58ef560bd55ca2fa9cb077839a0f19b38da2184ee220ffec61f4765740a51f25",
-          "etag": "\"ufb9ksesz1xd3x\"",
+          "content_hash": "6dd08276212c69b989ff1a185f179ed23efa0b97be84d904912ed7bb0e8a110d",
+          "etag": "\"13pf3ldo2r0xe0j\"",
           "last_modified": "",
           "date_clues": []
         }
@@ -512,7 +508,7 @@
     },
     "motorola:razr27": {
       "name": "Motorola Razr 27",
-      "checked_on": "2026-12-31",
+      "checked_on": "2027-01-01",
       "record_signature": "2e1d6ee764c2e6f9b3e3f930f4170b527ed56cd8d84206227a75f37ddacbc935",
       "maintained_stage_time": "发布时间暂未知（认证不是上市）",
       "status": "new_date_clues",
@@ -525,9 +521,9 @@
       "sources": {
         "https://www.thetechoutlook.com/tech-whispers/motorola-razr-27-flip-smartphone-spotted-on-the-wpc-certification-database-renders-and-wireless-charging-spec-revealed/": {
           "status": "ok",
-          "content_hash": "4a84f61d59493529a8b87db2d6907ca2f434ca2d695fadf0516b9d1eec12a630",
+          "content_hash": "fb3485c4be3811711a8f3054f75d5c6c94020ce8015a757996096c01e6e75a0c",
           "etag": "",
-          "last_modified": "Thu, 31 Dec 2026 07:56:08 GMT",
+          "last_modified": "Fri, 01 Jan 2027 08:03:47 GMT",
           "date_clues": [
             "预计 CES 2027（未官宣）"
           ]
@@ -537,7 +533,7 @@
     },
     "vivo:x500ultra": {
       "name": "Vivo X500 Ultra",
-      "checked_on": "2026-12-31",
+      "checked_on": "2027-01-01",
       "record_signature": "6ad986f7d5be76cc1d2d5870f7b857aa9c971abe44195987b0ef088c3b83fe75",
       "maintained_stage_time": "预计2027年（媒体传闻，未官宣）",
       "status": "unavailable",
@@ -554,7 +550,7 @@
     },
     "vivo:pad6": {
       "name": "Vivo Pad 6",
-      "checked_on": "2026-12-31",
+      "checked_on": "2027-01-01",
       "record_signature": "871f1fb1537c4aedd632283913a277a155c01082c0cc4f62fd58aa73fd3e199a",
       "maintained_stage_time": "2027-01-05 中国发布（媒体转述官方预热）",
       "status": "checked",
@@ -562,10 +558,10 @@
       "unconfirmed_date_clues": [],
       "sources": {
         "https://www.notebookcheck.net/Vivo-officially-reveals-two-new-Android-tablets-before-January-2027-launch.1489966.0.html": {
-          "status": "not_modified",
-          "content_hash": "22bc0ced840ce7d14968bedd94ea7a5662434350a64f9c8532e7a128b9f70a7f",
+          "status": "ok",
+          "content_hash": "dd536268cbea2903ddf1a49259dbf073a1fe9fce4c1811474aea4d3ffc527c5e",
           "etag": "",
-          "last_modified": "Wed, 30 Dec 2026 09:15:47 GMT",
+          "last_modified": "Fri, 01 Jan 2027 05:45:18 GMT",
           "date_clues": []
         }
       },
@@ -573,7 +569,7 @@
     },
     "vivo:padse2": {
       "name": "Vivo Pad SE 2",
-      "checked_on": "2026-12-31",
+      "checked_on": "2027-01-01",
       "record_signature": "ee11a0d43a49626ccd4117f979390db59a5284d1461db4a095777e1d7dcc4ea3",
       "maintained_stage_time": "2027-01-05 中国发布（媒体转述官方预热）",
       "status": "checked",
@@ -581,10 +577,10 @@
       "unconfirmed_date_clues": [],
       "sources": {
         "https://www.notebookcheck.net/Vivo-officially-reveals-two-new-Android-tablets-before-January-2027-launch.1489966.0.html": {
-          "status": "not_modified",
-          "content_hash": "22bc0ced840ce7d14968bedd94ea7a5662434350a64f9c8532e7a128b9f70a7f",
+          "status": "ok",
+          "content_hash": "dd536268cbea2903ddf1a49259dbf073a1fe9fce4c1811474aea4d3ffc527c5e",
           "etag": "",
-          "last_modified": "Wed, 30 Dec 2026 09:15:47 GMT",
+          "last_modified": "Fri, 01 Jan 2027 05:45:18 GMT",
           "date_clues": []
         }
       },
